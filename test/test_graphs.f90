@@ -1,7 +1,7 @@
 module test_graphs
 !! Graphs, from a small project on real files, through the whole program.
 use testdrive, only: new_unittest, unittest_type, error_type, check
-use fdoc, only: run
+use test_run, only: run_fdoc
 use fdoc_util, only: string_t, read_whole_file, write_whole_file
 use fdoc_shell, only: make_directory, remove_directory
 implicit none
@@ -48,7 +48,7 @@ subroutine test_drawn(error)
     args(2)%s = '--config'
     args(3)%s = "graph_dir='"//ROOT//"/kept'"
     args(4)%s = ROOT//'/ford.md'
-    call check(error, run(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
 
     call read_whole_file(ROOT//'/doc/module/high.html', text, stat, errmsg)
@@ -97,7 +97,7 @@ subroutine test_cut(error)
     if (allocated(error)) return
     args(1)%s = '-q'
     args(2)%s = HERE//'/ford.md'
-    call check(error, run(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     call read_whole_file(HERE//'/doc/proc/a.html', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the first procedure')

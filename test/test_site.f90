@@ -1,7 +1,7 @@
 module test_site
 !! The pages of a small project on real files, through the whole program.
 use testdrive, only: new_unittest, unittest_type, error_type, check
-use fdoc, only: run
+use test_run, only: run_fdoc
 use fdoc_util, only: string_t, read_whole_file, write_whole_file
 use fdoc_shell, only: make_directory, remove_directory
 use fdoc_stats, only: file_stats_t, count_source
@@ -55,7 +55,7 @@ subroutine run_site(root, error)
 
     args(1)%s = '-q'
     args(2)%s = root//'/ford.md'
-    call check(error, run(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
 end subroutine run_site
 
 !> Checks: the logo goes in the site, and on the main page.
@@ -169,7 +169,7 @@ subroutine test_external(error)
     if (allocated(error)) return
     args(1)%s = '-q'
     args(2)%s = ROOT//'/ford.md'
-    call check(error, run(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/module/m.html', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the module')
@@ -209,7 +209,7 @@ subroutine test_type_uses(error)
     if (allocated(error)) return
     args(1)%s = '-q'
     args(2)%s = ROOT//'/ford.md'
-    call check(error, run(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/type/thing.html', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the type')
@@ -256,7 +256,7 @@ subroutine test_index_tree(error)
                           'subroutine apply()'//NL//'end subroutine apply'//NL//'end module zeta'//NL, stat, errmsg)
     args(1)%s = '-q'
     args(2)%s = ROOT//'/ford.md'
-    call check(error, run(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
 
     call read_whole_file(ROOT//'/doc/lists/names.html', text, stat, errmsg)
@@ -306,7 +306,7 @@ subroutine test_late_options(error)
     args(2)%s = '--config'
     args(3)%s = 'fpp_extensions = ["fypp", "F90"]'
     args(4)%s = ROOT//'/ford.md'
-    call check(error, run(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     inquire (file=ROOT//'/doc/module/upper.html', exist=found)
     call check(error, found, 'the file of an extension from the command line is read')
@@ -350,7 +350,7 @@ subroutine test_bound_private(error)
     if (allocated(error)) return
     args(1)%s = '-q'
     args(2)%s = ROOT//'/ford.md'
-    call check(error, run(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     inquire (file=ROOT//'/doc/interface/geo.html', exist=found)
     call check(error, .not. found, 'no page of the interface alone')
