@@ -1,8 +1,6 @@
 module fdoc_shell
 !! What standard Fortran cannot do with the file system, through the shell of the platform: `cmd.exe` on
-!! Windows, and `sh` elsewhere. All commands that differ between them are here. The platform is the one
-!! fdoc was built for, which decides the shell of `execute_command_line`: Windows where the compilers
-!! define `_WIN32` (gfortran with MinGW-w64, ifx, flang), as in `ffmt_fs`. The tests call these
+!! Windows, and `sh` elsewhere. All commands that differ between them are here. The tests call these
 !! from several threads, so they do not return deferred-length strings (see `example/slen_race.f90`).
 use ffmt_fs, only: is_directory
 implicit none
@@ -10,12 +8,6 @@ private
 
 public :: quoted, quoted_path, make_directory, remove_directory, copy_file, copy_path
 public :: temporary_directory, run_command
-
-#ifdef _WIN32
-logical, parameter :: WINDOWS = .true.  !! whether this is a build for Windows
-#else
-logical, parameter :: WINDOWS = .false. !! whether this is a build for Windows
-#endif
 
 contains
 
@@ -31,12 +23,30 @@ subroutine run_command(command, stat)
     stat = merge(exit_status, command_status, command_status == 0)
 end subroutine run_command
 
+!> True on Windows, where `execute_command_line` runs `cmd.exe`. This is found at run time, as gfortran
+!> does not define `_WIN32` for the preprocessor. Windows sets `OS` to `Windows_NT`, `ComSpec` to the path
+!> of `cmd.exe`, and `SystemRoot`; an environment may leave out some of them, as the build of a conda
+!> package does with `OS`, but `cmd.exe` needs the last two.
+logical function is_windows()
+    character(len=*), parameter :: NAMES(*) = [character(len=10) :: 'ComSpec', 'SystemRoot']
+    character(len=16) :: value
+    integer :: k, n, status
+
+    call get_environment_variable('OS', value, status=status)
+    is_windows = status == 0 .and. value == 'Windows_NT'
+    do k = 1, size(NAMES)
+        if (is_windows) exit
+        call get_environment_variable(trim(NAMES(k)), length=n, status=status)
+        is_windows = status == 0 .and. n > 0
+    end do
+end function is_windows
+
 !> `text` in quotes, as one argument of a command.
 function quoted(text) result(out)
     character(len=*), intent(in) :: text    !! the text
     character(len=len(text) + 2) :: out
 
-    if (WINDOWS) then
+    if (is_windows()) then
         out = '"'//text//'"'
     else
         out = "'"//text//"'"
@@ -51,7 +61,7 @@ function quoted_path(path) result(out)
     integer :: k
 
     native = path
-    if (WINDOWS) then
+    if (is_windows()) then
         do k = 1, len(native)
             if (native(k:k) == '/') native(k:k) = '\'
         end do
@@ -65,7 +75,7 @@ subroutine make_directory(path, stat)
     character(len=*), intent(in) :: path    !! the directory
     integer, intent(out) :: stat            !! nonzero on failure
 
-    if (WINDOWS) then
+    if (is_windows()) then
         call run_command('if not exist '//quoted_path(path)//' mkdir '//quoted_path(path), stat)
     else
         call run_command('mkdir -p '//quoted_path(path), stat)
@@ -78,7 +88,7 @@ subroutine remove_directory(path)
     character(len=*), intent(in) :: path    !! the directory
     integer :: stat
 
-    if (WINDOWS) then
+    if (is_windows()) then
         call run_command('if exist '//quoted_path(path)//' rmdir /s /q '//quoted_path(path), stat)
     else
         call run_command('rm -rf '//quoted_path(path), stat)
@@ -91,7 +101,7 @@ subroutine copy_file(from, to, stat)
     character(len=*), intent(in) :: to      !! the copy
     integer, intent(out) :: stat            !! nonzero on failure
 
-    if (WINDOWS) then
+    if (is_windows()) then
         call run_command('copy /y '//quoted_path(from)//' '//quoted_path(to)//' >nul', stat)
     else
         call run_command('cp '//quoted_path(from)//' '//quoted_path(to), stat)
@@ -106,7 +116,7 @@ subroutine copy_path(from, to, stat)
 
     if (.not. is_directory(from)) then
         call copy_file(from, to, stat)
-    else if (WINDOWS) then
+    else if (is_windows()) then
         call run_command('xcopy '//quoted_path(from)//' '//quoted_path(to)//' /e /i /y /q >nul', stat)
     else
         call run_command('cp -R '//quoted_path(from)//' '//quoted_path(to), stat)
@@ -126,7 +136,7 @@ subroutine temporary_directory(path)
         call get_environment_variable(trim(NAMES(k)), path)
         return
     end do
-    path = merge('.   ', '/tmp', WINDOWS)
+    path = merge('.   ', '/tmp', is_windows())
     path = trim(path)
 end subroutine temporary_directory
 
