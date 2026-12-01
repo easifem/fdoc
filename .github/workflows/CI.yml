@@ -14,10 +14,6 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
 
-    # fdoc does not run on Windows yet (see M9 in plans/fdoc-plan.md), so that job shows how
-    # far it gets without failing the workflow. Remove this when it passes.
-    continue-on-error: ${{ matrix.os == 'windows-latest' }}
-
     steps:
 
     - name: Checkout code

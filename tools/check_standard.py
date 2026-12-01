@@ -22,8 +22,8 @@ def main():
     problems = 0
     with tempfile.TemporaryDirectory() as scratch:
         includes = [f"-I{build}" for build in reversed(builds)]
-        files = [path for folder in ("src", "app", "example") for path in sorted((ROOT / folder).glob("*.f90"))]
-        tests = sorted((ROOT / "test").glob("*.f90"), key=lambda path: (not path.name.startswith("test_"), path.name))
+        files = [path for folder in ("src", "app", "example") for path in sorted((ROOT / folder).glob("*.[fF]90"))]
+        tests = sorted((ROOT / "test").glob("*.[fF]90"), key=lambda path: (not path.name.startswith("test_"), path.name))
         for path in files + tests:
             command = ["gfortran", "-std=f2018", "-fopenmp", "-fsyntax-only", f"-I{scratch}", f"-J{scratch}"]
             result = subprocess.run(command + includes + [str(path)], capture_output=True, text=True, cwd=ROOT)

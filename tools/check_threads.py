@@ -56,7 +56,7 @@ def main() -> int:
     bad = 0
     for module in PARALLEL:
         objects = sorted(
-            (ROOT / "build").glob(f"gfortran_*/fdoc/*{module}.f90.o"),
+            (ROOT / "build").glob(f"gfortran_*/fdoc/*{module}.[fF]90.o"),
             key=lambda p: p.stat().st_mtime,
         )
         if not objects:

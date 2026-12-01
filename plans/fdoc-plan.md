@@ -296,7 +296,7 @@ What is not supported stops with an error naming it, and the file is read as it 
   has no Python. Provide `ford` as a pixi task or symlink for scripts that call it by name.
 - Platforms: Windows, macOS and Linux are all required, and the bar for swapping includes the tests
   and `pixi run test-projects` on each, in CI, where Windows does not count yet. Known work:
-  - File system commands are in `fdoc_shell`, which picks the command for the platform at run time, as
+  - File system commands are in `fdoc_shell`, which picks the command for the platform fdoc was built for, as
     standard Fortran cannot create or copy directories. `curl` for external projects is still needed.
   - POSIX functions: `isatty` in fdoc, and `opendir`, `readdir`, `closedir` and `getcwd`
     in fformat, need checking on Windows.
