@@ -20,7 +20,7 @@ compare = { cmd = "python tools/compare.py", description = "Compare fdoc with FO
 
 [dependencies]
 gfortran = "16.*"
-fpm = ">=0.13.0,<0.14"
+fpm = ">=0.14.0,<0.15"
 python = "3.13.*"
 ford = ">=7.0"
 
