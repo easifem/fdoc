@@ -50,7 +50,7 @@ end subroutine make_site
 subroutine test_markdown_output(error)
     type(error_type), allocatable, intent(out) :: error     !! the failure, if any
     character(len=*), parameter :: ROOT = 'build/test site markdown'
-    type(string_t) :: args(6)
+    type(string_t) :: args(4)
     character(len=:), allocatable :: text, errmsg
     logical :: exists
     integer :: first, stat
@@ -72,11 +72,9 @@ subroutine test_markdown_output(error)
     call check(error, stat, 0, 'the source')
     if (allocated(error)) return
     args(1)%s = '-q'
-    args(2)%s = '--output_format'
-    args(3)%s = 'markdown'
-    args(4)%s = '--markdown_formatter'
-    args(5)%s = ''
-    args(6)%s = ROOT//'/ford.md'
+    args(2)%s = '--markdown_formatter'
+    args(3)%s = ''
+    args(4)%s = ROOT//'/ford.md'
     call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/index.md', text, stat, errmsg)
@@ -117,7 +115,7 @@ subroutine test_markdown_formatter(error)
     type(error_type), allocatable, intent(out) :: error     !! the failure, if any
     character(len=*), parameter :: ROOT = 'build/test site formatter'
     character(len=*), parameter :: MARK = "sh -c 'test ! -e ""$0/media/a.md"" && echo done > ""$0/formatted""'"
-    type(string_t) :: args(6)
+    type(string_t) :: args(4)
     character(len=:), allocatable :: errmsg
     character(len=16) :: system
     logical :: exists
@@ -139,11 +137,9 @@ subroutine test_markdown_formatter(error)
     call check(error, stat, 0, 'the source')
     if (allocated(error)) return
     args(1)%s = '-q'
-    args(2)%s = '--output_format'
-    args(3)%s = 'markdown'
-    args(4)%s = '--markdown_formatter'
-    args(5)%s = MARK
-    args(6)%s = ROOT//'/ford.md'
+    args(2)%s = '--markdown_formatter'
+    args(3)%s = MARK
+    args(4)%s = ROOT//'/ford.md'
     call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     inquire (file=ROOT//'/doc/formatted', exist=exists)
@@ -153,7 +149,7 @@ subroutine test_markdown_formatter(error)
     call check(error, exists, 'the media were copied')
     if (allocated(error)) return
 
-    args(5)%s = 'exit 3 ;'
+    args(3)%s = 'exit 3 ;'
     call check(error, run_fdoc(args), 0, 'the run with a formatter that fails')
     if (allocated(error)) return
     inquire (file=ROOT//'/doc/module/m.md', exist=exists)

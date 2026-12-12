@@ -125,10 +125,8 @@ logical function is_input_directory(s, directory)
     type(settings_t), intent(in) :: s           !! the settings
     character(len=*), intent(in) :: directory   !! the directory
 
-    is_input_directory = contains_string(s%src_dir, directory) .or. contains_string(s%html_template_dir, directory) .or. &
-                         directory == s%output_dir
+    is_input_directory = contains_string(s%src_dir, directory) .or. directory == s%output_dir
     if (allocated(s%media_dir)) is_input_directory = is_input_directory .or. directory == s%media_dir
-    if (allocated(s%graph_dir)) is_input_directory = is_input_directory .or. directory == s%graph_dir
 end function is_input_directory
 
 !> Read and render one page, adding it to `pages`.

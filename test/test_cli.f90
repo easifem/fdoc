@@ -51,7 +51,7 @@ subroutine test_forms(error)
     character(len=:), allocatable :: msg
     integer :: stat
 
-    call parse_args([string_t('--output_dir=out'), string_t('-Iinc'), string_t('--no-search'), string_t('p')], &
+    call parse_args([string_t('--output_dir=out'), string_t('-Iinc'), string_t('-q'), string_t('p')], &
                     a, stat, msg)
     call check(error, stat, 0)
     if (allocated(error)) return
@@ -61,9 +61,9 @@ subroutine test_forms(error)
     if (allocated(error)) return
     call check(error, a%options(2)%values(1)%s, 'inc')
     if (allocated(error)) return
-    call check(error, a%options(3)%key, 'search')
+    call check(error, a%options(3)%key, 'quiet')
     if (allocated(error)) return
-    call check(error, a%options(3)%values(1)%s, 'false')
+    call check(error, a%options(3)%values(1)%s, 'true')
 end subroutine test_forms
 
 !> Checks: errors.

@@ -128,7 +128,7 @@ subroutine test_toml_refused(error)
 end subroutine test_toml_refused
 
 !> Checks: the settings that `--dump-settings` prints are a project file that gives the same settings, with
-!> lists, maps and file types on continuation lines.
+!> lists and maps on continuation lines, and without the options that fdoc ignores.
 subroutine test_dump_round_trip(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
     character(len=*), parameter :: DIRECTORY = 'build/test_project_file_dump'
@@ -139,10 +139,10 @@ subroutine test_dump_round_trip(error)
     call make_directory(DIRECTORY, stat)
     call write_whole_file(DIRECTORY//'/ford.md', 'project: Mine'//NL//'summary: One line,'//NL//'    and the next.'//NL// &
                           'src_dir: ./a'//NL//'    ./b'//NL// &
-                          'graph: true'//NL//'graph_maxdepth: 5'//NL// &
+                          'source: true'//NL//'parallel: 3'//NL//'graph: true'//NL// &
                           'alias: one = https://one.org'//NL//'    two = https://two.org'//NL// &
                           'extra_mods: tomlf: https://toml-f.github.io'//NL// &
-                          'extra_filetypes: inc ! fortran'//NL//'    sh #'//NL//NL//'Body'//NL, stat, msg)
+                          'extra_filetypes: inc ! fortran'//NL//NL//'Body'//NL, stat, msg)
     call check(error, stat, 0)
     if (allocated(error)) return
     call load_project(DIRECTORY//'/ford.md', DIRECTORY, s, body, stat, msg)
@@ -157,10 +157,10 @@ subroutine test_dump_round_trip(error)
     if (allocated(error)) return
     call check(error, index(first, 'extra_mods: tomlf: https://toml-f.github.io'//NL) > 0, 'a module elsewhere')
     if (allocated(error)) return
-    call check(error, index(first, 'extra_filetypes: inc ! fortran'//NL//'    sh #'//NL) > 0, 'file types')
-    if (allocated(error)) return
-    call check(error, index(first, 'graph: true'//NL) > 0 .and. index(first, 'graph_maxdepth: 5'//NL) > 0, &
+    call check(error, index(first, 'source: true'//NL) > 0 .and. index(first, 'parallel: 3'//NL) > 0, &
                'a logical and a number')
+    if (allocated(error)) return
+    call check(error, index(first, 'graph') == 0 .and. index(first, 'extra_filetypes') == 0, 'not the options fdoc ignores')
     if (allocated(error)) return
 
     call write_whole_file(DIRECTORY//'/again.md', first//NL//'Body'//NL, stat, msg)

@@ -117,8 +117,6 @@ subroutine warn_unsupported(s)
     type(settings_t), intent(in) :: s   !! the settings
     integer :: k
 
-    if (size(s%html_template_dir) > 0) call warn('html_template_dir has no effect: fdoc does not use templates')
-    if (s%graph) call warn('graph has no effect: Markdown output has no graphs')
     if (size(s%external) > 0) call warn('external: the projects are not read, so their modules are not linked; '// &
                                         'extra_mods can link them')
     do k = 1, size(s%md_extensions)

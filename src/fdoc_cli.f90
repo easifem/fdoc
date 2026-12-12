@@ -1,5 +1,5 @@
 module fdoc_cli
-!! The command line. Options are those of FORD, and override the project file.
+!! The command line. Options are those of FORD that fdoc uses, and override the project file.
 use ffmt_fs, only: parent_directory
 use fdoc_util
 use fdoc_settings, only: settings_t, set_option
@@ -41,24 +41,16 @@ function usage() result(text)
            '  -d, --src_dir DIR        directory of source files (repeatable; default ./src)'//NL// &
            '  -p, --page_dir DIR       directory of static pages'//NL// &
            '  -o, --output_dir DIR     output directory (default ./doc)'//NL// &
-           '      --output_format FMT  what to write: markdown (the only one)'//NL// &
            '      --markdown_formatter CMD'//NL// &
            '                           command to format Markdown output, given the output'//NL// &
            '                           directory (default rumdl; empty for none)'//NL// &
-           '  -s, --css FILE           custom style sheet'//NL// &
-           '  -r, --revision REV       version or revision of the project'//NL// &
            '      --exclude FILE       file to leave out (repeatable)'//NL// &
            '      --exclude_dir DIR    directory to leave out (repeatable)'//NL// &
            '  -e, --extensions EXT     extension to scan (repeatable)'//NL// &
            '  -m, --macro MACRO        preprocessor macro (repeatable)'//NL// &
            '  -I, --include DIR        directory for include files (repeatable)'//NL// &
-           '  -w, --warn               warn about undocumented items'//NL// &
-           '  -f, --force              continue reading files after fatal errors'//NL// &
-           '  -g, --graph              generate graphs'//NL// &
-           '      --no-search          do not build the search index'//NL// &
            '  -q, --quiet              suppress normal output'//NL// &
            '      --progress-lines     report progress as lines for another program to read'//NL// &
-           '      --debug              show details of fatal errors'//NL// &
            '      --dump-settings      print the settings, as in a project file, and stop'//NL// &
            '  -V, --version            print the version'//NL// &
            '  -h, --help               print this help'//NL
@@ -112,19 +104,11 @@ subroutine parse_args(args, parsed, stat, errmsg)
         case ('-V', '--version'); parsed%action = ACTION_VERSION
         case ('--progress-lines'); parsed%progress_lines = .true.
         case ('--dump-settings'); parsed%action = ACTION_DUMP
-        case ('-w', '--warn'); call flag('warn', 'true')
-        case ('-f', '--force'); call flag('force', 'true')
-        case ('-g', '--graph'); call flag('graph', 'true')
         case ('-q', '--quiet'); call flag('quiet', 'true')
-        case ('--debug'); call flag('dbg', 'true')
-        case ('--no-search'); call flag('search', 'false')
         case ('-d', '--src_dir'); call valued('src_dir', .true.)
         case ('-p', '--page_dir'); call valued('page_dir', .false.)
         case ('-o', '--output_dir'); call valued('output_dir', .false.)
-        case ('--output_format'); call valued('output_format', .false.)
         case ('--markdown_formatter'); call valued('markdown_formatter', .false.)
-        case ('-s', '--css'); call valued('css', .false.)
-        case ('-r', '--revision'); call valued('revision', .false.)
         case ('--exclude'); call valued('exclude', .true.)
         case ('--exclude_dir'); call valued('exclude_dir', .true.)
         case ('-e', '--extensions'); call valued('extensions', .true.)

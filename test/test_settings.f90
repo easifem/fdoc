@@ -20,12 +20,11 @@ subroutine collect_settings(testsuite)
                 new_unittest("logical options", test_logical), &
                 new_unittest("text options join values", test_text), &
                 new_unittest("map options", test_map), &
-                new_unittest("extra_filetypes", test_filetypes), &
+                new_unittest("FORD options that fdoc ignores", test_ignored), &
                 new_unittest("defaults are completed by the checks", test_checks), &
                 new_unittest("equal doc markers are rejected", test_docmarks), &
                 new_unittest("option names", test_names), &
                 new_unittest("paths", test_paths), &
-                new_unittest("project graph limit", test_project_nodes), &
                 new_unittest("threads default to every core", test_threads), &
                 new_unittest("Fypp files are recognized", test_fypp), &
                 new_unittest("name index", test_name_index), &
@@ -107,22 +106,6 @@ subroutine test_threads(error)
     call check(error, s%parallel, 2)
 end subroutine test_threads
 
-!> Checks: the limit on graphs of a whole project.
-subroutine test_project_nodes(error)
-    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    type(settings_t) :: s
-    character(len=:), allocatable :: msg
-    integer :: stat
-
-    s = new_settings()
-    call check(error, s%graph_project_maxnodes, 1000)
-    if (allocated(error)) return
-    call set_option(s, 'graph_project_maxnodes', [string_t('5000')], stat, msg)
-    call check(error, stat, 0)
-    if (allocated(error)) return
-    call check(error, s%graph_project_maxnodes, 5000)
-end subroutine test_project_nodes
-
 !> Checks: logical options.
 subroutine test_logical(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
@@ -131,12 +114,12 @@ subroutine test_logical(error)
     integer :: stat
 
     s = new_settings()
-    call set_option(s, 'graph', [string_t('TRUE')], stat, msg)
+    call set_option(s, 'source', [string_t('TRUE')], stat, msg)
     call check(error, stat, 0)
     if (allocated(error)) return
-    call check(error, s%graph)
+    call check(error, s%source)
     if (allocated(error)) return
-    call set_option(s, 'graph', [string_t('yes')], stat, msg)
+    call set_option(s, 'source', [string_t('yes')], stat, msg)
     call check(error, stat /= 0)
 end subroutine test_logical
 
@@ -173,25 +156,6 @@ subroutine test_map(error)
     call check(error, stat /= 0)
 end subroutine test_map
 
-!> Checks: extra_filetypes.
-subroutine test_filetypes(error)
-    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    type(settings_t) :: s
-    character(len=:), allocatable :: msg
-    integer :: stat
-
-    s = new_settings()
-    call set_option(s, 'extra_filetypes', [string_t('.inc ! fortran')], stat, msg)
-    call check(error, stat, 0)
-    if (allocated(error)) return
-    call check(error, s%extra_filetypes(1)%extension, '.inc')
-    if (allocated(error)) return
-    call check(error, s%extra_filetypes(1)%lexer, 'fortran')
-    if (allocated(error)) return
-    call set_option(s, 'extra_filetypes', [string_t('.inc')], stat, msg)
-    call check(error, stat /= 0)
-end subroutine test_filetypes
-
 !> Checks: defaults are completed by the checks.
 subroutine test_checks(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
@@ -202,8 +166,6 @@ subroutine test_checks(error)
     s = new_settings()
     call check_settings(s, stat, msg)
     call check(error, stat, 0)
-    if (allocated(error)) return
-    call check(error, s%relative)
     if (allocated(error)) return
     call check(error, s%exclude_dir(1)%s, './doc')
     if (allocated(error)) return
@@ -242,6 +204,24 @@ subroutine test_names(error)
     if (allocated(error)) return
     call check(error, .not. is_option('src_dir graph'))
 end subroutine test_names
+
+!> Checks: FORD's options that fdoc ignores are options, so that FORD's project files are read, and any
+!> value is taken without a look, even one that would not be valid.
+subroutine test_ignored(error)
+    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
+    type(settings_t) :: s
+    character(len=:), allocatable :: msg
+    integer :: stat
+
+    call check(error, is_option('graph') .and. is_option('css') .and. is_option('extra_filetypes'), 'they are options')
+    if (allocated(error)) return
+    s = new_settings()
+    call set_option(s, 'graph', [string_t('not a bool')], stat, msg)
+    call check(error, stat, 0, 'a value that would not be valid')
+    if (allocated(error)) return
+    call set_option(s, 'extra_filetypes', [string_t('.inc')], stat, msg)
+    call check(error, stat, 0, 'a value that FORD would refuse')
+end subroutine test_ignored
 
 !> Checks: paths.
 subroutine test_paths(error)
