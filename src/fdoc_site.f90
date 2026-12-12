@@ -16,7 +16,7 @@ private
 
 public :: assign_pages
 public :: site_t, prepare_site, copy_project_files, page_directories, children_of, has_page, display_name, entity_word
-public :: wants_source, logo_name, repeats_module
+public :: wants_source, logo_name, repeats_module, sort_ids
 
 integer, parameter, public :: LIST_FILES = 1, LIST_MODULES = 2, LIST_PROCEDURES = 3, LIST_ABSINT = 4, LIST_TYPES = 5
 integer, parameter, public :: LIST_PROGRAMS = 6, LIST_BLOCKDATA = 7, LIST_NAMELISTS = 8

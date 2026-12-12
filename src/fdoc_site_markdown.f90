@@ -11,11 +11,11 @@ use fdoc_model
 use fdoc_settings, only: settings_t
 use fdoc_project, only: project_t
 use fdoc_pages, only: page_t
-use fdoc_urls, only: entity_url, entity_anchor, markdown_url, is_shown
+use fdoc_urls, only: entity_url, entity_anchor, markdown_url, is_shown, page_entity
 use fdoc_progress, only: progress_start, progress_tick, progress_finish, warn
 use fdoc_shell, only: make_directory, quoted_path, run_command
 use fdoc_site, only: site_t, prepare_site, copy_project_files, page_directories, children_of, has_page, display_name, &
-                     entity_word, wants_source, logo_name, repeats_module, LIST_MODULES, LIST_PROCEDURES, LIST_ABSINT, &
+                     entity_word, wants_source, logo_name, repeats_module, sort_ids, LIST_MODULES, LIST_PROCEDURES, LIST_ABSINT, &
                      LIST_TYPES, LIST_PROGRAMS, LIST_BLOCKDATA, LIST_NAMELISTS, NUM_LISTS, LIST_FILE, LIST_TITLE, LIST_NOUN
 implicit none
 private
@@ -65,11 +65,15 @@ subroutine link_to(site, id, name, b)
     character(len=*), intent(in) :: name    !! the text
     type(buffer_t), intent(inout) :: b      !! the Markdown
     character(len=:), allocatable :: url, link
+    integer :: shown
 
     url = ''
+    shown = 0
     if (id > 0) then
-        associate (e => site%p%list%box(id)%e)
-            if (is_shown(site%p%list, id) .or. allocated(e%external_url)) call entity_url(site%p%list, id, url)
+        ! the body of a separate module procedure may be shown on the page of its interface
+        shown = page_entity(site%p%list, id)
+        associate (e => site%p%list%box(shown)%e)
+            if (is_shown(site%p%list, shown) .or. allocated(e%external_url)) call entity_url(site%p%list, shown, url)
         end associate
     end if
     if (len(url) == 0) then
@@ -78,7 +82,7 @@ subroutine link_to(site, id, name, b)
     end if
     call add(b, '[')
     call add_code(name, b)
-    if (allocated(site%p%list%box(id)%e%external_url)) then
+    if (allocated(site%p%list%box(shown)%e%external_url)) then
         call add(b, ']('//url//')')
     else
         call markdown_url(url, link)
@@ -356,7 +360,7 @@ subroutine binding_table(site, ids, b)
             else if (allocated(t%more%binding_ids) .and. .not. t%deferred) then
                 do j = 1, size(t%more%binding_ids)
                     if (j > 1) call add(cell, ', ')
-                    call link_to(site, t%more%binding_ids(j), t%more%bindings(j)%s, cell)
+                    call link_to(site, bound_target(site, t%more%binding_ids(j)), t%more%bindings(j)%s, cell)
                 end do
             end if
             call add_buffer_cell(cell, b)
@@ -377,6 +381,23 @@ subroutine binding_table(site, ids, b)
     end do
     call add(b, NL)
 end subroutine binding_table
+
+!> What a generic binding to `id` links to: `id`, or if it is a specific binding that is not shown, the
+!> procedure it is bound to.
+pure integer function bound_target(site, id) result(item)
+    type(site_t), intent(in) :: site    !! the site
+    integer, intent(in) :: id           !! what the generic binding names, or 0
+
+    item = id
+    if (id <= 0) return
+    if (is_shown(site%p%list, id)) return
+    associate (e => site%p%list%box(id)%e)
+        if (e%kind /= E_BOUNDPROC .or. e%generic .or. e%deferred) return
+        if (.not. allocated(e%more%binding_ids)) return
+        if (size(e%more%binding_ids) /= 1) return
+        if (e%more%binding_ids(1) > 0) item = e%more%binding_ids(1)
+    end associate
+end function bound_target
 
 !> Write a short entry for entity `id`.
 subroutine summary_item(site, id, b)
@@ -512,6 +533,7 @@ subroutine procedure_body(site, id, b)
     type(buffer_t), intent(inout) :: b      !! the Markdown
 
     associate (e => site%p%list%box(id)%e)
+        call implementation_lines(site, id, b)
         if (allocated(e%more%arg_ids)) then
             if (size(e%more%arg_ids) > 0) then
                 call add_heading('Arguments', b)
@@ -522,15 +544,79 @@ subroutine procedure_body(site, id, b)
             call add_heading('Result', b)
             call argument_table(site, [e%result], .true., b)
         end if
-        if (e%implements > 0) then
-            call add(b, merge('Implements  ', 'Implemented ', e%kind == E_MODPROC)//' ')
-            call link_to(site, e%implements, site%p%list%box(e%implements)%e%name, b)
-            call add(b, NL//NL)
-        end if
         call uses_section(site, id, b)
         call calls_section(site, id, b)
     end associate
 end subroutine procedure_body
+
+!> The body of separate module procedure `id`, if its page is that of both, or 0.
+pure integer function merged_body(site, id) result(body)
+    type(site_t), intent(in) :: site    !! the site
+    integer, intent(in) :: id           !! the procedure
+
+    body = 0
+    if (.not. is_separate_interface(site%p%list, id)) return
+    if (page_entity(site%p%list, site%p%list%box(id)%e%implements) == id) body = site%p%list%box(id)%e%implements
+end function merged_body
+
+!> Write where the interface and the body of separate module procedure `id` are, if it is one.
+subroutine implementation_lines(site, id, b)
+    type(site_t), intent(in) :: site        !! the site
+    integer, intent(in) :: id               !! the procedure
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    integer :: other
+
+    other = site%p%list%box(id)%e%implements
+    if (other <= 0) return
+    if (merged_body(site, id) > 0) then
+        call add(b, '- **Interface:** ')
+        call unit_and_file(site, id, b)
+        call add(b, NL//'- **Implementation:** ')
+        call unit_and_file(site, other, b)
+    else
+        if (is_separate_body(site%p%list, id)) then
+            call add(b, '- **Implements:** ')
+        else
+            call add(b, '- **Implemented by:** ')
+        end if
+        call link_to(site, other, site%p%list%box(other)%e%name, b)
+        call add(b, ' in ')
+        call unit_and_file(site, other, b)
+    end if
+    call add(b, NL//NL)
+end subroutine implementation_lines
+
+!> Write the program unit that holds entity `id`, and its file, as links.
+subroutine unit_and_file(site, id, b)
+    type(site_t), intent(in) :: site        !! the site
+    integer, intent(in) :: id               !! the entity
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    integer :: unit, file
+
+    unit = site%p%list%box(id)%e%parent
+    do while (unit > 0)
+        select case (site%p%list%box(unit)%e%kind)
+        case (E_MODULE, E_SUBMODULE, E_PROGRAM, E_FILE)
+            exit
+        end select
+        unit = site%p%list%box(unit)%e%parent
+    end do
+    if (unit > 0) then
+        if (site%p%list%box(unit)%e%kind /= E_FILE) then
+            if (site%p%list%box(unit)%e%kind == E_SUBMODULE) then
+                call add(b, 'submodule ')
+            else if (site%p%list%box(unit)%e%kind == E_MODULE) then
+                call add(b, 'module ')
+            else
+                call add(b, 'program ')
+            end if
+            call link_to(site, unit, site%p%list%box(unit)%e%name, b)
+            call add(b, ' in ')
+        end if
+    end if
+    file = site%p%list%box(id)%e%file
+    if (file > 0) call link_to(site, file, display_name(site%p%list%box(file)%e), b)
+end subroutine unit_and_file
 
 !> Write what is specific to a generic interface: the procedures in it.
 subroutine interface_body(site, id, b)
@@ -702,6 +788,7 @@ subroutine source_section(site, id, b)
     type(site_t), intent(in) :: site        !! the site
     integer, intent(in) :: id               !! the entity
     type(buffer_t), intent(inout) :: b      !! the Markdown
+    integer :: body
 
     associate (e => site%p%list%box(id)%e)
         select case (e%kind)
@@ -711,11 +798,32 @@ subroutine source_section(site, id, b)
                 call code_block(e%source_text, b)
             end if
         case (E_SUBROUTINE, E_FUNCTION, E_MODPROC, E_TYPE)
-            if (.not. wants_source(site, id) .or. e%source_first == 0) return
+            body = merged_body(site, id)
+            if (body == 0) then
+                if (.not. wants_source(site, id) .or. e%source_first == 0) return
+                call add_heading('Source', b)
+                call code_block(site%p%list%box(e%file)%e%source_text(e%source_first:e%source_last), b)
+                return
+            end if
+            if (.not. wants_source(site, id) .and. .not. wants_source(site, body)) return
             call add_heading('Source', b)
-            call code_block(site%p%list%box(e%file)%e%source_text(e%source_first:e%source_last), b)
+            if (wants_source(site, id)) call code_part(id, 'Interface')
+            if (wants_source(site, body)) call code_part(body, 'Implementation')
         end select
     end associate
+
+contains
+
+    !> Write the code of entity `k` under `title`, if it was found.
+    subroutine code_part(k, title)
+        integer, intent(in) :: k                !! the entity
+        character(len=*), intent(in) :: title   !! the heading
+        associate (c => site%p%list%box(k)%e)
+            if (c%source_first == 0) return
+            call add(b, '### '//title//NL//NL)
+            call code_block(site%p%list%box(c%file)%e%source_text(c%source_first:c%source_last), b)
+        end associate
+    end subroutine code_part
 end subroutine source_section
 
 !> Write the entities that hold entity `id`, if any, as a path of links.
@@ -782,6 +890,12 @@ subroutine entity_title(site, id, word, b)
         if (allocated(e%html)) then
             if (len(e%html) > 0) call add(b, e%html//NL//NL)
         end if
+        k = merged_body(site, id)
+        if (k > 0) then
+            if (allocated(site%p%list%box(k)%e%html)) then
+                if (len(site%p%list%box(k)%e%html) > 0) call add(b, site%p%list%box(k)%e%html//NL//NL)
+            end if
+        end if
     end associate
 end subroutine entity_title
 
@@ -807,6 +921,7 @@ subroutine entity_page(site, id, text)
     call children_of(site, id, 10, blocks)
     call children_of(site, id, 11, enums)
     call children_of(site, id, 12, implementations)
+    call implemented_here(site, id, implementations)
 
     associate (e => site%p%list%box(id)%e)
         call entity_word(e, word)
@@ -848,6 +963,30 @@ subroutine entity_page(site, id, text)
     end associate
     call finish_page(b, text)
 end subroutine entity_page
+
+!> Add to `ids` the procedures whose bodies are in unit `id` but are shown on the pages of their interfaces
+!> in other units. An interface in `id` itself is already listed there.
+subroutine implemented_here(site, id, ids)
+    type(site_t), intent(in) :: site                !! the site
+    integer, intent(in) :: id                       !! the unit
+    integer, allocatable, intent(inout) :: ids(:)   !! the procedures
+    integer :: k, shown, unit
+
+    associate (e => site%p%list%box(id)%e)
+        if (e%kind /= E_MODULE .and. e%kind /= E_SUBMODULE) return
+        do k = 1, size(e%children)
+            shown = page_entity(site%p%list, e%children(k))
+            if (shown == e%children(k)) cycle
+            unit = site%p%list%box(shown)%e%parent
+            do while (unit > 0)
+                if (site%p%list%box(unit)%e%kind == E_MODULE .or. site%p%list%box(unit)%e%kind == E_SUBMODULE) exit
+                unit = site%p%list%box(unit)%e%parent
+            end do
+            if (unit /= id .and. all(ids /= shown)) call push_int(ids, shown)
+        end do
+    end associate
+    call sort_ids(site, ids)
+end subroutine implemented_here
 
 !> The text of a finished page, ending in one line break.
 subroutine finish_page(b, text)

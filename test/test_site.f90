@@ -26,7 +26,8 @@ subroutine collect_site(testsuite)
                  new_unittest("command line before the checks", test_late_options), &
                  new_unittest("Markdown output", test_markdown_output), &
                  new_unittest("Markdown formatter", test_markdown_formatter), &
-                 new_unittest("private procedures bound to a public type", test_bound_private)]
+                 new_unittest("private procedures bound to a public type", test_bound_private), &
+                 new_unittest("separate procedure in one module", test_separate_in_module)]
 end subroutine collect_site
 
 !> Write a project with the setting `logo: small.svg` in `root`, and run fdoc on it.
@@ -370,10 +371,27 @@ subroutine test_bound_private(error)
     call check(error, index(text, 'Summary of the interface.') < index(text, '## Arguments'), &
                'the summary, then the arguments')
     if (allocated(error)) return
+    call check(error, index(text, 'Text of the body.') > index(text, 'Summary of the interface.') .and. &
+               index(text, 'Text of the body.') < index(text, '## Arguments'), 'the documentation of the body')
+    if (allocated(error)) return
+    call check(error, index(text, '- **Implementation:** submodule [`s`](../module/s.md) in [`s.f90`](../sourcefile/s.f90.md)') &
+               > 0, 'where the body is')
+    if (allocated(error)) return
+    call check(error, index(text, '### Interface') > 0 .and. index(text, '### Implementation') > 0 .and. &
+               index(text, 'module procedure geo') > index(text, '### Implementation'), 'the code of both')
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/module/s.md', text, stat, errmsg)
+    call check(error, stat, 0, 'the page of the submodule')
+    if (allocated(error)) return
+    call check(error, index(text, '[`geo`](../proc/geo.md)') > 0, 'the submodule lists the procedure')
+    if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/type/ctx.md', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the type')
     if (allocated(error)) return
     call check(error, index(text, '[`geo`](../proc/geo.md)') > 0, 'the binding links to the procedure')
+    if (allocated(error)) return
+    call check(error, index(text, '`both` | [`one`](../proc/one.md)') > 0, &
+               'the generic binding links to the procedure of a binding that is not shown')
     if (allocated(error)) return
     inquire (file=ROOT//'/doc/proc/one.md', exist=found)
     call check(error, found, 'a procedure reached through a generic binding')
@@ -382,5 +400,38 @@ subroutine test_bound_private(error)
     call check(error, .not. found, 'a private procedure that is not bound')
     call remove_directory(ROOT)
 end subroutine test_bound_private
+
+!> Checks: a separate module procedure whose interface and body are in the same module is listed once
+!> on the page of the module.
+subroutine test_separate_in_module(error)
+    type(error_type), allocatable, intent(out) :: error     !! the failure, if any
+    character(len=*), parameter :: ROOT = 'build/test site separate'
+    character(len=:), allocatable :: text, errmsg
+    integer :: stat
+
+    call remove_directory(ROOT)
+    call make_directory(ROOT//'/src', stat)
+    call write_whole_file(ROOT//'/ford.md', 'project: separate'//NL//'src_dir: ./src'//NL//'output_dir: ./doc'//NL// &
+                          NL//'The project.'//NL, stat, errmsg)
+    call write_whole_file(ROOT//'/src/m.f90', &
+                          'module m'//NL//'interface'//NL//'!> The interface.'//NL//'module subroutine geo()'//NL// &
+                          'end subroutine geo'//NL//'end interface'//NL//'contains'//NL//'!> The body.'//NL// &
+                          'module procedure geo'//NL//'end procedure geo'//NL//'end module m'//NL, stat, errmsg)
+    call check(error, stat, 0, 'the module')
+    if (allocated(error)) return
+    call run_site(ROOT, error)
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/module/m.md', text, stat, errmsg)
+    call check(error, stat, 0, 'the page of the module')
+    if (allocated(error)) return
+    call check(error, index(text, '[`geo`]') > 0 .and. index(text, '[`geo`]', back=.true.) == index(text, '[`geo`]'), &
+               'listed once')
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/proc/geo.md', text, stat, errmsg)
+    call check(error, stat, 0, 'the page of the procedure')
+    if (allocated(error)) return
+    call check(error, index(text, 'The interface.') > 0 .and. index(text, 'The body.') > 0, 'the documentation of both')
+    call remove_directory(ROOT)
+end subroutine test_separate_in_module
 
 end module test_site

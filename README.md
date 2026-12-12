@@ -174,7 +174,7 @@ A few things to keep in mind:
 * **Fypp is built in, in part.** A `preprocessor` of `fypp` uses a port in Fortran of what the Fortran standard library needs, so Python isn't involved. A file using anything else, such as `#:del`, `@:` or Python beyond what stdlib uses, is read without preprocessing, with a warning naming what's missing. Other `preprocessor` commands run as given.
 * **A few page paths differ.** A generic interface named after its only procedure gets its own page in `interface/`, where FORD uses `proc/`, and that can shift the `~2` numbers of other pages with the same name.
 * **Private procedures that a shown type binds to are shown.** Whoever can see the type can call them through it, so each gets a page, which the binding links to. FORD lists the interface under the binding but gives it no page.
-* **A separate module procedure has one page,** in `proc/`, where FORD puts the interface in `interface/` and the body, if it is shown, in `proc/`. A specific procedure of a generic interface stays on the page of the generic. Its page doesn't yet show the body's documentation and source, or link to the submodule.
+* **A separate module procedure has one page,** in `proc/`, with the documentation and code of both its interface and its body, and links to the module and submodule of each. FORD puts the interface in `interface/` and the body, if it is shown, in `proc/`. The page of a submodule lists the procedures whose bodies it has, and links to these pages. A specific procedure of a generic interface stays on the page of the generic.
 * **Calls are found from tokens,** so fdoc finds a few that FORD's regular expressions miss.
 
 ## How it works
