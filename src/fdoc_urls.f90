@@ -17,7 +17,6 @@ type :: link_context_t
     type(entity_list_t), pointer :: list => null()  !! the entities
     integer :: entity = 0                           !! the entity being documented, or 0
     character(len=:), allocatable :: prefix         !! from the page to the root of the site
-    logical :: markdown = .false.                   !! true if links go to Markdown files, not to HTML pages
 end type link_context_t
 
 contains
@@ -407,11 +406,8 @@ subroutine resolve_link(data, name, entity, child, child_entity, url, text, foun
         if (len(url) == 0) return
         if (.not. data%list%box(item)%e%visible .and. index(url, '#') > 0) url = url(:index(url, '#') - 1)
         if (.not. allocated(data%list%box(item)%e%external_url)) then
-            if (data%markdown) then
-                call markdown_url(url, quoted)
-                url = quoted
-            end if
-            url = data%prefix//url
+            call markdown_url(url, quoted)
+            url = data%prefix//quoted
         end if
         text = label
         found = .true.

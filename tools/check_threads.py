@@ -24,7 +24,6 @@ PARALLEL = [
     "fdoc_docs",
     "fdoc_site",
     "fdoc_site_markdown",
-    "fdoc_highlight",
     "fdoc_buffer",
     "fdoc_progress",
     "ffmt_lexer",

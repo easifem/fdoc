@@ -1,8 +1,8 @@
 module test_markdown
-!! Markdown. The real check is `pixi run compare markdown`, against FORD; these pin down the cases where
-!! fdoc is meant to differ from it, and the features that documentation in the corpus does not use.
+!! The Markdown of doc comments, made ready for a Markdown site: what fdoc replaces, and what it leaves
+!! for the site generator.
 use testdrive, only: new_unittest, unittest_type, error_type, check
-use fdoc_markdown, only: markdown_to_html, markdown_options_t
+use fdoc_markdown, only: markdown_to_markdown, markdown_options_t
 use fdoc_settings, only: map_entry_t
 implicit none
 private
@@ -17,17 +17,13 @@ contains
 subroutine collect_markdown(testsuite)
     type(unittest_type), allocatable, intent(out) :: testsuite(:)   !! the tests
     testsuite = [ &
-                new_unittest("a less-than sign keeps the text after it", test_less_than), &
-                new_unittest("lists, tight and loose", test_lists), &
-                new_unittest("emphasis", test_emphasis), &
+                new_unittest("plain Markdown is left as it is", test_plain), &
                 new_unittest("aliases", test_aliases), &
                 new_unittest("admonitions", test_admonitions), &
-                new_unittest("fenced code", test_fenced), &
-                new_unittest("tables", test_tables), &
-                new_unittest("footnotes", test_footnotes), &
                 new_unittest("math", test_math), &
-                new_unittest("table of contents", test_toc), &
-                new_unittest("typographic punctuation", test_smarty) &
+                new_unittest("ids of headings", test_heading_ids), &
+                new_unittest("links between pages", test_links), &
+                new_unittest("fenced code is left as it is", test_fenced) &
                 ]
 end subroutine collect_markdown
 
@@ -35,133 +31,80 @@ end subroutine collect_markdown
 subroutine expect(error, source, expected, options)
     type(error_type), allocatable, intent(out) :: error         !! the failure, if any
     character(len=*), intent(in) :: source                      !! the Markdown
-    character(len=*), intent(in) :: expected                    !! the HTML
+    character(len=*), intent(in) :: expected                    !! the result
     type(markdown_options_t), intent(in), optional :: options   !! the options
     type(markdown_options_t) :: defaults
-    character(len=:), allocatable :: html
+    character(len=:), allocatable :: markdown
 
     if (present(options)) then
-        call markdown_to_html(source, options, html)
+        call markdown_to_markdown(source, options, markdown)
     else
-        call markdown_to_html(source, defaults, html)
+        call markdown_to_markdown(source, defaults, markdown)
     end if
-    call check(error, html, expected)
+    call check(error, markdown, expected)
 end subroutine expect
 
-!> Checks: a less-than sign keeps the text after it.
-subroutine test_less_than(error)
+!> Checks: text, emphasis and a less-than sign are left for the site generator.
+subroutine test_plain(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    call expect(error, 'ensure f(a)<f(b) holds', '<p>ensure f(a)&lt;f(b) holds</p>')
-end subroutine test_less_than
+    call expect(error, 'ensure f(a)<f(b) holds *x* and **y**', 'ensure f(a)<f(b) holds *x* and **y**')
+end subroutine test_plain
 
-!> Checks: lists, tight and loose.
-subroutine test_lists(error)
-    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    call expect(error, '* a'//NL//'* b', '<ul>'//NL//'<li>a</li>'//NL//'<li>b</li>'//NL//'</ul>')
-    if (allocated(error)) return
-    call expect(error, '1. a'//NL//NL//'2. b', '<ol>'//NL//'<li>'//NL//'<p>a</p>'//NL//'</li>'//NL// &
-                '<li>'//NL//'<p>b</p>'//NL//'</li>'//NL//'</ol>')
-end subroutine test_lists
-
-!> Checks: emphasis.
-subroutine test_emphasis(error)
-    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    call expect(error, '**a** *b* snake_case_name a * b * c D*f = g * h', &
-                '<p><strong>a</strong> <em>b</em> snake_case_name a * b * c D*f = g * h</p>')
-    if (allocated(error)) return
-    call expect(error, '**`x`**', '<p><strong><code>x</code></strong></p>')
-end subroutine test_emphasis
-
-!> Checks: aliases.
+!> Checks: aliases are replaced, in text, in links and in code, as FORD does.
 subroutine test_aliases(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
     type(markdown_options_t) :: options
-    options%aliases = [map_entry_t('url', 'U')]
-    call expect(error, '|url| \|url| |other|', '<p>U |url| |other|</p>', options)
+
+    options%aliases = [map_entry_t('url', '..'), map_entry_t('media', '../media')]
+    call expect(error, 'See |url|/lists and ![x](|media|/a.png).', 'See ../lists and ![x](../media/a.png).', options)
+    if (allocated(error)) return
+    call expect(error, '```'//NL//'x = "|url|"'//NL//'```', '```'//NL//'x = ".."'//NL//'```', options)
 end subroutine test_aliases
 
-!> Checks: admonitions.
+!> Checks: admonitions become quotes with a title, as a block or on one line.
 subroutine test_admonitions(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    call expect(error, '@warning careful'//NL//'more'//NL//'@endwarning', &
-                '<div class="alert alert-warning">'//NL//'<p class="alert-title h4">Warning</p>'//NL// &
-                '<p>careful'//NL//'more</p>'//NL//'</div>')
+    call expect(error, '@note'//NL//'Text here.'//NL//'@endnote', &
+                NL//'> **Note**'//NL//'>'//NL//'> Text here.'//NL)
+    if (allocated(error)) return
+    call expect(error, '@warning Careful.', NL//'> **Warning**'//NL//'>'//NL//'> Careful.'//NL)
 end subroutine test_admonitions
 
-!> Checks: fenced code.
-subroutine test_fenced(error)
-    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    call expect(error, '```fortran'//NL//'a < b'//NL//'```', &
-                '<div class="codehilite"><pre><code class="language-fortran">a &lt; b'//NL//'</code></pre></div>')
-    if (allocated(error)) return
-    call expect(error, '```mermaid'//NL//'graph LR'//NL//'a --> b'//NL//'```', &
-                '<pre class="mermaid">graph LR'//NL//'a --&gt; b'//NL//'</pre>')
-    if (allocated(error)) return
-    call expect(error, '```json'//NL//'{"a": "b:c", "n": -1.5e3, "t": true, "z": null}'//NL//'```', &
-                '<div class="codehilite"><pre><code class="language-json">{<span class="k">"a"</span>: '// &
-                '<span class="s">"b:c"</span>, <span class="k">"n"</span>: '// &
-                '<span class="n">-1.5e3</span>, <span class="k">"t"</span>: <span class="n">true</span>, '// &
-                '<span class="k">"z"</span>: <span class="n">null</span>}'//NL//'</code></pre></div>')
-    if (allocated(error)) return
-    call expect(error, '```toml'//NL//'[extra.fdoc] # here'//NL//'graph = true'//NL//'src_dir = ["./src"]'//NL// &
-                'a.b = 2024-01-01'//NL//'x = { y = 1 }'//NL//'```', &
-                '<div class="codehilite"><pre><code class="language-toml"><span class="p">[extra.fdoc]</span> '// &
-                '<span class="c"># here</span>'//NL//'<span class="k">graph</span> = <span class="n">true</span>'//NL// &
-                '<span class="k">src_dir</span> = [<span class="s">"./src"</span>]'//NL// &
-                '<span class="k">a.b</span> = <span class="n">2024-01-01</span>'//NL// &
-                '<span class="k">x</span> = { <span class="k">y</span> = <span class="n">1</span> }'//NL// &
-                '</code></pre></div>')
-end subroutine test_fenced
-
-!> Checks: tables.
-subroutine test_tables(error)
-    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    call expect(error, 'a|b'//NL//':-|-:'//NL//'1|2', &
-                '<table>'//NL//'<thead>'//NL//'<tr>'//NL//'<th style="text-align: left;">a</th>'//NL// &
-                '<th style="text-align: right;">b</th>'//NL//'</tr>'//NL//'</thead>'//NL//'<tbody>'//NL//'<tr>'//NL// &
-                '<td style="text-align: left;">1</td>'//NL//'<td style="text-align: right;">2</td>'//NL//'</tr>'//NL// &
-                '</tbody>'//NL//'</table>')
-end subroutine test_tables
-
-!> Checks: footnotes.
-subroutine test_footnotes(error)
-    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    character(len=:), allocatable :: html
-    type(markdown_options_t) :: options
-    call markdown_to_html('x[^n]'//NL//NL//'[^n]: note', options, html)
-    call check(error, index(html, 'href="#fn:n"') > 0 .and. index(html, '<li id="fn:n">') > 0)
-end subroutine test_footnotes
-
-!> Checks: math.
+!> Checks: math in `\( \)` and `\[ \]` is written with dollar signs.
 subroutine test_math(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    call expect(error, 'a \(x_1*y*z\) b', '<p>a <script type="math/tex">x_1*y*z</script> b</p>')
+    call expect(error, 'Inline \(x^2\) and'//NL//'\['//NL//'y = 1'//NL//'\]', &
+                'Inline $x^2$ and'//NL//'$$'//NL//'y = 1'//NL//'$$')
 end subroutine test_math
 
-!> Checks: table of contents.
-subroutine test_toc(error)
+!> Checks: a heading has an anchor with the id that links use: one given with `{#id}`, or with the `toc`
+!> extension one made from its text, unique on the page; `[TOC]` is removed.
+subroutine test_heading_ids(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    type(markdown_options_t) :: options
-    options%toc = .true.
-    call expect(error, '[TOC]'//NL//NL//'# One Two', '<div class="toc">'//NL//'<ul>'//NL// &
-                '<li><a href="#one-two">One Two</a></li>'//NL//'</ul>'//NL//'</div>'//NL// &
-                '<h1 id="one-two">One Two</h1>', options)
-    if (allocated(error)) return
-    call expect(error, '# `and` - bitwise', '<h1 id="and-bitwise"><code>and</code> - bitwise</h1>', options)
-    if (allocated(error)) return
-    call expect(error, '# C++ & co!', '<h1 id="c-co">C++ &amp; co!</h1>', options)
-    if (allocated(error)) return
-    call expect(error, '# a  --  b', '<h1 id="a-b">a  --  b</h1>', options)
-    if (allocated(error)) return
-    call expect(error, '# x_y - Z', '<h1 id="x_y-z">x_y - Z</h1>', options)
-end subroutine test_toc
+    type(markdown_options_t) :: toc
 
-!> Checks: typographic punctuation.
-subroutine test_smarty(error)
+    call expect(error, '# A title'//NL//NL//'## Given {#mine}', '# A title'//NL//NL//'## <a id="mine"></a>Given')
+    if (allocated(error)) return
+    toc%toc = .true.
+    call expect(error, '# A title'//NL//NL//'## Given {#mine}'//NL//NL//'[TOC]'//NL//NL//'## A title', &
+                '# <a id="a-title"></a>A title'//NL//NL//'## <a id="mine"></a>Given'//NL//NL//NL//NL// &
+                '## <a id="a-title_1"></a>A title', toc)
+end subroutine test_heading_ids
+
+!> Checks: a link to an HTML page of the project goes to its Markdown file, also when it is split over
+!> two lines; a link to another site is left as it is.
+subroutine test_links(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    type(markdown_options_t) :: options
-    options%smarty = .true.
-    call expect(error, 'a -- b --- c...', '<p>a &ndash; b &mdash; c&hellip;</p>', options)
-end subroutine test_smarty
+    call expect(error, 'A [link](other.html#part) and [web](https://x.org/a.html).', &
+                'A [link](other.md#part) and [web](https://x.org/a.html).')
+    if (allocated(error)) return
+    call expect(error, 'A [link](other.html#'//NL//'part) here.', 'A [link](other.md#part)'//NL//'here.')
+end subroutine test_links
+
+!> Checks: inside fenced code, headings and math are left as they are.
+subroutine test_fenced(error)
+    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
+    call expect(error, '~~~'//NL//'# not a heading'//NL//'\(x\)'//NL//'~~~', '~~~'//NL//'# not a heading'//NL//'\(x\)'//NL//'~~~')
+end subroutine test_fenced
 
 end module test_markdown

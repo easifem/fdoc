@@ -22,7 +22,7 @@ use fdoc_project_file, only: load_project
 use fdoc_project, only: project_t, load_project_sources, correlate, prune
 use fdoc_links, only: link_project
 use fdoc_markdown, only: markdown_options_t
-use fdoc_docs, only: base_options, render_documentation, render_text, collect_abbreviations
+use fdoc_docs, only: base_options, render_documentation, render_text
 use fdoc_site, only: assign_pages
 use fdoc_site_markdown, only: write_markdown_site
 use fdoc_urls, only: index_entity_names
@@ -97,13 +97,11 @@ integer function run(args) result(status)
     call progress_finish()
     call assign_pages(p)
     call base_options(s, '..', options)
-    call collect_abbreviations(p, options)
     call index_entity_names(p%list)
     call render_documentation(p, s, options)
     call base_options(s, '.', front_options)
-    if (allocated(options%abbreviations)) front_options%abbreviations = options%abbreviations
     call render_text(p, front_options, 0, '', body, front)
-    call load_pages(p, s, options, static)
+    call load_pages(p, s, static)
     call write_markdown_site(p, s, front, static, pages, stat, errmsg)
     if (stat /= 0) then
         write (error_unit, '(a)') 'fdoc: '//errmsg

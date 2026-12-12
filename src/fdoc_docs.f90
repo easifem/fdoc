@@ -4,13 +4,13 @@ use fdoc_util
 use fdoc_model
 use fdoc_settings, only: settings_t, map_entry_t
 use fdoc_project, only: project_t
-use fdoc_markdown, only: markdown_to_html, markdown_to_markdown, markdown_options_t, dedent
+use fdoc_markdown, only: markdown_to_markdown, markdown_options_t, dedent
 use fdoc_urls, only: link_context_t, resolve_link
 use fdoc_progress, only: progress_start, progress_tick, progress_finish
 implicit none
 private
 
-public :: base_options, render_documentation, render_text, collect_abbreviations
+public :: base_options, render_documentation, render_text
 
 contains
 
@@ -26,39 +26,14 @@ subroutine base_options(s, root, options)
     options%aliases = [s%alias, s%external, map_entry_t('url', url), map_entry_t('media', url//'/media'), &
                        map_entry_t('page', url//'/page')]
     options%base_path = s%md_base_dir
-    options%keep_markdown = s%output_format == 'markdown'
     options%resolver => resolve_link
     do k = 1, size(s%md_extensions)
         select case (s%md_extensions(k)%s)
         case ('markdown.extensions.toc', 'toc')
             options%toc = .true.
-        case ('markdown.extensions.smarty', 'smarty')
-            options%smarty = .true.
         end select
     end do
 end subroutine base_options
-
-!> Make the abbreviations defined in any documentation apply everywhere, as they do in FORD.
-subroutine collect_abbreviations(p, options)
-    type(project_t), intent(in) :: p                    !! the project
-    type(markdown_options_t), intent(inout) :: options  !! the options
-    type(map_entry_t), allocatable :: found(:)
-    integer :: k, j, at
-
-    allocate (found(0))
-    do k = 1, p%list%n
-        if (.not. allocated(p%list%box(k)%e%doc)) cycle
-        associate (doc => p%list%box(k)%e%doc)
-            do j = 1, size(doc)
-                if (.not. starts_with(strip(doc(j)%s), '*[')) cycle
-                at = index(doc(j)%s, ']:')
-                if (at == 0) cycle
-                found = [found, map_entry_t(doc(j)%s(index(doc(j)%s, '*[') + 2:at - 1), strip(doc(j)%s(at + 2:)))]
-            end do
-        end associate
-    end do
-    if (size(found) > 0) options%abbreviations = found
-end subroutine collect_abbreviations
 
 !> Render `text`, as if it belonged to entity `context`, for a page `prefix` away from the root. The
 !> result is Markdown for Markdown output.
@@ -76,28 +51,9 @@ subroutine render_text(p, base, context, prefix, text, html)
     link%list => p%list
     link%entity = context
     link%prefix = prefix
-    link%markdown = base%keep_markdown
     options%resolver_data => link
-    if (base%keep_markdown) then
-        call markdown_to_markdown(text, options, html)
-    else
-        call markdown_to_html(text, options, html)
-    end if
+    call markdown_to_markdown(text, options, html)
 end subroutine render_text
-
-!> The first paragraph of `html`, or `''`.
-pure subroutine first_paragraph(html, out)
-    character(len=*), intent(in) :: html                !! the HTML
-    character(len=:), allocatable, intent(out) :: out   !! the paragraph
-    integer :: a, b
-
-    out = ''
-    a = index(html, '<p>')
-    if (a == 0) a = index(html, '<p ')
-    if (a == 0) return
-    b = index(html(a:), '</p>')
-    if (b > 0) out = html(a:a + b + 2)
-end subroutine first_paragraph
 
 !> The first paragraph of Markdown `text`, on one line, or `''`. As in the HTML, this is the first block
 !> of plain text, so headings, lists, tables, quotes, raw HTML and code are passed over.
@@ -209,13 +165,7 @@ subroutine render_entity(p, options, id)
             if (e%meta(k)%key /= 'summary') cycle
             call render_text(p, options, id, '../', join(split_words(join(e%meta(k)%values, ' ')), ' '), e%summary)
         end do
-        if (.not. allocated(e%summary)) then
-            if (options%keep_markdown) then
-                call first_markdown_paragraph(e%html, e%summary)
-            else
-                call first_paragraph(e%html, e%summary)
-            end if
-        end if
+        if (.not. allocated(e%summary)) call first_markdown_paragraph(e%html, e%summary)
     end associate
 end subroutine render_entity
 

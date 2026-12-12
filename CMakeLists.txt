@@ -72,7 +72,6 @@ set(FDOC_SOURCES
     src/fdoc_decl.f90
     src/fdoc_docs.f90
     src/fdoc_fypp.f90
-    src/fdoc_highlight.f90
     src/fdoc_input.f90
     src/fdoc_intrinsics.f90
     src/fdoc_links.f90

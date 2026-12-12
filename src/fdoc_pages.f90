@@ -38,22 +38,20 @@ pure integer function stem_length(name)
 end function stem_length
 
 !> Read the pages of the project into `pages`, parents before children.
-subroutine load_pages(p, s, abbreviations_from, pages)
+subroutine load_pages(p, s, pages)
     type(project_t), intent(inout), target :: p                 !! the project
     type(settings_t), intent(in) :: s                           !! the settings
-    type(markdown_options_t), intent(in) :: abbreviations_from  !! has the abbreviations of the project
     type(page_t), allocatable, intent(out) :: pages(:)          !! the pages
 
     allocate (pages(0))
     if (.not. allocated(s%page_dir)) return
-    call read_tree(p, s, abbreviations_from, s%page_dir, '', 0, 0, pages)
+    call read_tree(p, s, s%page_dir, '', 0, 0, pages)
 end subroutine load_pages
 
 !> Read the directory `directory` of pages, `location` below the top.
-recursive subroutine read_tree(p, s, base, directory, location, parent, depth, pages)
+recursive subroutine read_tree(p, s, directory, location, parent, depth, pages)
     type(project_t), intent(inout), target :: p         !! the project
     type(settings_t), intent(in) :: s                   !! the settings
-    type(markdown_options_t), intent(in) :: base        !! has the abbreviations of the project
     character(len=*), intent(in) :: directory           !! the directory
     character(len=*), intent(in) :: location            !! its path below the top, ending in `/`, or `''`
     integer, intent(in) :: parent                       !! the page above, or 0
@@ -73,7 +71,7 @@ recursive subroutine read_tree(p, s, base, directory, location, parent, depth, p
         end if
         return
     end if
-    call read_page(p, s, base, path, location//'index.html', parent, depth, pages, ordered, skip)
+    call read_page(p, s, path, location//'index.html', parent, depth, pages, ordered, skip)
     index_page = size(pages)
     if (index_page == 0) return
     if (parent > 0 .and. pages(index_page)%parent /= parent) return
@@ -104,9 +102,9 @@ recursive subroutine read_tree(p, s, base, directory, location, parent, depth, p
         if (contains_string(skip, name)) then
             call push(pages(node)%copies, location//name)
         else if (is_directory(path)) then
-            call read_tree(p, s, base, path, location//name//'/', node, depth + 1, pages)
+            call read_tree(p, s, path, location//name//'/', node, depth + 1, pages)
         else if (ends_with(name, '.md')) then
-            call read_page(p, s, base, path, location//page_file(name), node, depth, pages, ordered, skip)
+            call read_page(p, s, path, location//page_file(name), node, depth, pages, ordered, skip)
         else
             call push(pages(node)%copies, location//name)
         end if
@@ -134,10 +132,9 @@ logical function is_input_directory(s, directory)
 end function is_input_directory
 
 !> Read and render one page, adding it to `pages`.
-subroutine read_page(p, s, base, path, target, parent, depth, pages, ordered, skip)
+subroutine read_page(p, s, path, target, parent, depth, pages, ordered, skip)
     type(project_t), intent(inout), target :: p         !! the project
     type(settings_t), intent(in) :: s                   !! the settings
-    type(markdown_options_t), intent(in) :: base        !! has the abbreviations of the project
     character(len=*), intent(in) :: path                !! the Markdown file
     character(len=*), intent(in) :: target              !! the HTML file, relative to `page/`
     integer, intent(in) :: parent                       !! the page above, or 0
@@ -183,7 +180,6 @@ subroutine read_page(p, s, base, path, target, parent, depth, pages, ordered, sk
     prefix = repeat('../', depth + 1)
     root = prefix(:len(prefix) - 1)
     call base_options(s, root, options)
-    if (allocated(base%abbreviations)) options%abbreviations = base%abbreviations
     call render_text(p, options, 0, prefix, join(meta%body, achar(10)), html)
 
     page%title = title
