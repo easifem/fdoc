@@ -120,18 +120,27 @@ end function add
 
 ## What it writes
 
-There is one file for each page, at FORD's paths with `.md` for `.html`, starting from `index.md`:
+There is one file for each page, starting from `index.md`. Each module and submodule has a directory
+named after it, in lowercase, which holds its page and the pages of everything in it:
 
-| Directory | Pages |
-|---|---|
-| `module/` | Modules and submodules |
-| `proc/` | Procedures |
-| `interface/` | Generic and abstract interfaces |
-| `type/` | Derived types |
-| `program/`, `blockdata/`, `namelist/` | Programs, block data and namelists |
-| `sourcefile/` | Source files |
-| `lists/` | Lists of the files, modules, procedures, abstract interfaces and types |
-| `page/` | Static pages from `page_dir` |
+```text
+index.md
+realvector_method/          a module
+  _index.md                 the page of the module
+  realvector_.md            a derived type
+  obj_add.md                a generic interface, procedure or abstract interface
+  obj_add~2.md              something else of the same name in the module
+lists/                      lists of the files, modules, procedures, abstract interfaces and types
+sourcefile/                 source files
+proc/, interface/           procedures and interfaces outside any module
+program/, blockdata/        programs and block data
+page/                       static pages from page_dir
+```
+
+`_index.md` is what [Hugo](https://gohugo.io) takes as the page of a section, so a module's directory is
+a section with a page for each entity in it. A module named like one of the other directories, such as
+`lists`, gets `lists~2/`, as do two submodules of the same name. Every page is one directory deep, so
+links between pages are the same from any page: `../realvector_method/obj_add.md`.
 
 The pages have signatures, tables of arguments, components and variables, what each procedure calls, where each type is used, and source code if `source` is on.
 
@@ -157,7 +166,7 @@ description: "Run the kernel"
 params:
   kind: "interface"
   unit: "TDGLinearDiffusion_Class"
-  unit_page: "module/tdglineardiffusion_class"
+  unit_page: "tdglineardiffusion_class/_index"
 ---
 ```
 
@@ -168,7 +177,7 @@ params:
 | `description` | The summary, as plain text on one line: links become their text, and backticks and HTML tags are dropped. Left out if there is none |
 | `params.kind` | `module`, `submodule`, `subroutine`, `function`, `module procedure`, `interface`, `abstract interface`, `type`, `program`, `block data`, `namelist`, `file`, `list`, `page` or `index` |
 | `params.unit` | The module, submodule or program that holds it. For a submodule, the module or submodule it extends. Left out if there is none |
-| `params.unit_page` | The page of `unit`, relative to the output directory, without `.md` |
+| `params.unit_page` | The page of `unit`, relative to the output directory, without `.md`, such as `tdglineardiffusion_class/_index` |
 
 `kind` and `unit` go under `params`, as Hugo keeps `kind` for itself. A separate module procedure's `unit` is the module of its interface, as that is where its page is.
 
@@ -199,9 +208,9 @@ A few things to keep in mind:
 * **Fixed-form source is not supported yet.** Those files are skipped with a warning.
 * **fdoc doesn't run Python programs.** `pcpp` is replaced by `gfortran -E -cpp` when it's the preprocessor.
 * **Fypp is built in, in part.** A `preprocessor` of `fypp` uses a port in Fortran of what the Fortran standard library needs, so Python isn't involved. A file using anything else, such as `#:del`, `@:` or Python beyond what stdlib uses, is read without preprocessing, with a warning naming what's missing. Other `preprocessor` commands run as given.
-* **A few page paths differ.** A generic interface named after its only procedure gets its own page in `interface/`, where FORD uses `proc/`, and that can shift the `~2` numbers of other pages with the same name.
+* **Pages are kept by module, not by kind.** What FORD puts in `module/`, `proc/`, `interface/`, `type/` and `namelist/` is in the directory of its module, and the module's page is `_index.md` there. Pages outside any module keep FORD's directories. A generic interface named after its only procedure gets its own page, where FORD has only the procedure's, so the two are `name.md` and `name~2.md`.
 * **Private procedures that a shown type binds to are shown.** Whoever can see the type can call them through it, so each gets a page, which the binding links to. FORD lists the interface under the binding but gives it no page.
-* **A separate module procedure has one page,** in `proc/`, with the documentation and code of both its interface and its body, and links to the module and submodule of each. FORD puts the interface in `interface/` and the body, if it is shown, in `proc/`. The page of a submodule lists the procedures whose bodies it has, and links to these pages. A specific procedure of a generic interface stays on the page of the generic.
+* **A separate module procedure has one page,** in the directory of the module of its interface, with the documentation and code of both its interface and its body, and links to the module and submodule of each. FORD gives the interface and the body, if it is shown, a page each. The page of a submodule lists the procedures whose bodies it has, and links to these pages. A specific procedure of a generic interface stays on the page of the generic.
 * **Calls are found from tokens,** so fdoc finds a few that FORD's regular expressions miss.
 
 ## How it works

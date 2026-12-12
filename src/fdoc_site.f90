@@ -7,7 +7,7 @@ use fdoc_model
 use fdoc_settings, only: settings_t
 use fdoc_project, only: project_t
 use fdoc_pages, only: page_t
-use fdoc_urls, only: entity_url, page_name, is_shown, page_entity
+use fdoc_urls, only: entity_url, page_name, is_shown, page_entity, TOP_DIRECTORIES
 use fdoc_progress, only: warn
 use fdoc_shell, only: make_directory, remove_directory, copy_file, copy_path
 use ffmt_fs, only: is_directory
@@ -59,36 +59,54 @@ contains
 
 !> Give each entity with a page of its own a page name that is unique in its directory, as FORD does:
 !> `name`, then `name~2`.
+!>
+!> Modules and submodules come first, as their page names are the directories of what they hold. Two
+!> submodules can share a name, and a module can be named like one of the [[TOP_DIRECTORIES]].
 subroutine assign_pages(p)
     type(project_t), intent(inout) :: p     !! the project
     character(len=:), allocatable :: url, name
-    type(name_index_t) :: seen
-    integer :: k, count, at
+    type(name_index_t) :: seen, directories
+    integer :: k, count, at, pass
+    logical :: unit
 
-    do k = 1, p%list%n
-        associate (e => p%list%box(k)%e)
-            if (e%kind == E_NONE .or. .not. allocated(e%name)) cycle
-            if (allocated(e%external_url)) cycle
-            ! these are parts of the page of what holds them
-            select case (e%kind)
-            case (E_VARIABLE, E_BOUNDPROC, E_COMMON, E_ENUM, E_FINAL)
-                cycle
-            end select
-            if (e%kind == E_FILE) then
-                at = last_separator(e%name)
-                call page_name(e%name(at + 1:), name)
-                e%page = name
-            end if
-            call entity_url(p%list, k, url)
-            if (len(url) == 0 .or. index(url, '#') > 0) cycle
-            count = index_find(seen, url) + 1
-            call index_set(seen, url, count)
-            if (count > 1) then
-                call page_name(e%name, name)
-                if (e%kind == E_FILE) name = e%page
-                e%page = name//'~'//trim(int_text(count))
-            end if
-        end associate
+    do k = 1, size(TOP_DIRECTORIES)
+        call index_set(directories, trim(TOP_DIRECTORIES(k)), 1)
+    end do
+    do pass = 1, 2
+        do k = 1, p%list%n
+            associate (e => p%list%box(k)%e)
+                if (e%kind == E_NONE .or. .not. allocated(e%name)) cycle
+                if (allocated(e%external_url)) cycle
+                ! these are parts of the page of what holds them
+                select case (e%kind)
+                case (E_VARIABLE, E_BOUNDPROC, E_COMMON, E_ENUM, E_FINAL)
+                    cycle
+                end select
+                unit = e%kind == E_MODULE .or. e%kind == E_SUBMODULE
+                if (unit .neqv. pass == 1) cycle
+                if (unit) then
+                    call page_name(e%name, name)
+                    count = index_find(directories, name) + 1
+                    call index_set(directories, name, count)
+                    if (count > 1) e%page = name//'~'//trim(int_text(count))
+                    cycle
+                end if
+                if (e%kind == E_FILE) then
+                    at = last_separator(e%name)
+                    call page_name(e%name(at + 1:), name)
+                    e%page = name
+                end if
+                call entity_url(p%list, k, url)
+                if (len(url) == 0 .or. index(url, '#') > 0) cycle
+                count = index_find(seen, url) + 1
+                call index_set(seen, url, count)
+                if (count > 1) then
+                    call page_name(e%name, name)
+                    if (e%kind == E_FILE) name = e%page
+                    e%page = name//'~'//trim(int_text(count))
+                end if
+            end associate
+        end do
     end do
 end subroutine assign_pages
 

@@ -10,7 +10,13 @@ implicit none
 private
 
 public :: page_name, object_word, entity_url, entity_anchor, link_context_t, resolve_link, url_quote, index_entity_names
-public :: is_shown, page_entity, markdown_url
+public :: is_shown, page_entity, markdown_url, unit_directory_of, TOP_DIRECTORIES
+
+!> The directories of the output that are not the directory of a module. A module with one of these names
+!> gets `name~2` as its directory.
+character(len=*), parameter :: TOP_DIRECTORIES(*) = [character(len=10) :: 'lists', 'proc', 'type', 'interface', &
+                                                     'program', 'blockdata', 'namelist', 'sourcefile', 'page', &
+                                                     'media', 'module']
 
 type :: link_context_t
     !! Where a `[[name]]` link is being read.
@@ -117,13 +123,37 @@ subroutine entity_anchor(list, id, b)
     call html_escape(quoted, b, .true.)
 end subroutine entity_anchor
 
+!> The module or submodule whose directory holds the page of entity `id`: the nearest one that contains
+!> it, or 0 if it is not in one (an external procedure, or one in a program).
+pure integer function unit_directory_of(list, id) result(unit)
+    type(entity_list_t), intent(in) :: list !! the entities
+    integer, intent(in) :: id               !! the entity
+
+    unit = list%box(id)%e%parent
+    do while (unit > 0)
+        select case (list%box(unit)%e%kind)
+        case (E_MODULE, E_SUBMODULE)
+            return
+        case (E_FILE, E_PROGRAM, E_BLOCKDATA)
+            unit = 0
+            return
+        end select
+        unit = list%box(unit)%e%parent
+    end do
+    unit = 0
+end function unit_directory_of
+
 !> The URL of an entity relative to the root of the site, or `''`.
+!>
+!> A module or submodule is `name/_index.html`, and each entity in it that has a page of its own is in
+!> the same directory, `name/entity.html`. Other entities are in the directory of their kind, as
+!> `proc/name.html`.
 recursive subroutine entity_url(list, id, url)
     type(entity_list_t), intent(in) :: list             !! the entities
     integer, intent(in) :: id                           !! the entity
     character(len=:), allocatable, intent(out) :: url   !! the URL
-    character(len=:), allocatable :: word, name, quoted
-    integer :: at
+    character(len=:), allocatable :: word, name, quoted, directory
+    integer :: at, unit
     logical :: has_page
 
     associate (e => list%box(id)%e)
@@ -147,9 +177,19 @@ recursive subroutine entity_url(list, id, url)
         call object_word(e, word)
         call page_name(e%name, name)
         if (has_page) then
-            if (e%kind == E_SUBMODULE) word = 'module'
-            if (allocated(e%page)) then
-                url = word//'/'//e%page//'.html'
+            if (allocated(e%page)) name = e%page
+            if (e%kind == E_MODULE .or. e%kind == E_SUBMODULE) then
+                url = name//'/_index.html'
+                return
+            end if
+            unit = unit_directory_of(list, id)
+            if (unit > 0) then
+                if (allocated(list%box(unit)%e%page)) then
+                    directory = list%box(unit)%e%page
+                else
+                    call page_name(list%box(unit)%e%name, directory)
+                end if
+                url = directory//'/'//name//'.html'
             else
                 url = word//'/'//name//'.html'
             end if

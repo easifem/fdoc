@@ -25,9 +25,6 @@ public :: write_markdown_site
 character, parameter :: NL = achar(10)
 integer, parameter :: MAX_NESTING = 16  !! how many levels of containers a page shows
 
-!> The directories of the output.
-character(len=*), parameter :: DIRECTORIES(*) = [character(len=10) :: 'lists', 'module', 'proc', 'type', 'interface', &
-                                                 'program', 'blockdata', 'namelist', 'sourcefile', 'page']
 
 contains
 
@@ -1368,6 +1365,33 @@ subroutine format_pages(command, directory)
     call warn('the Markdown files are not formatted: "'//command//'" failed with status '//trim(status_text))
 end subroutine format_pages
 
+!> Create the directories that the pages of entities `ids` are in: one for each module and submodule,
+!> and those of kinds, such as `proc`, that have pages.
+subroutine entity_directories(site, ids, directory, stat, errmsg)
+    type(site_t), intent(in) :: site                    !! the site
+    integer, intent(in) :: ids(:)                       !! the entities with a page
+    character(len=*), intent(in) :: directory           !! the output directory
+    integer, intent(out) :: stat                        !! nonzero on failure
+    character(len=:), allocatable, intent(out) :: errmsg !! what is wrong
+    type(name_index_t) :: made
+    character(len=:), allocatable :: url
+    integer :: k, at
+
+    stat = 0
+    do k = 1, size(ids)
+        call entity_url(site%p%list, ids(k), url)
+        at = index(url, '/', back=.true.)
+        if (at <= 1) cycle
+        if (index_find(made, url(:at - 1)) > 0) cycle
+        call index_set(made, url(:at - 1), 1)
+        call make_directory(directory//'/'//url(:at - 1), stat)
+        if (stat /= 0) then
+            errmsg = 'could not create '//directory//'/'//url(:at - 1)
+            return
+        end if
+    end do
+end subroutine entity_directories
+
 !> Write the documentation as Markdown files.
 subroutine write_markdown_site(p, s, front, pages_in, count, stat, errmsg)
     type(project_t), intent(inout), target :: p         !! the project
@@ -1390,14 +1414,14 @@ subroutine write_markdown_site(p, s, front, pages_in, count, stat, errmsg)
 
     directory = s%output_dir
     call make_directory(directory, stat)
-    do k = 1, size(DIRECTORIES)
-        if (stat /= 0) exit
-        call make_directory(directory//'/'//trim(DIRECTORIES(k)), stat)
-    end do
+    if (stat == 0) call make_directory(directory//'/lists', stat)
+    if (stat == 0 .and. size(pages_in) > 0) call make_directory(directory//'/page', stat)
     if (stat /= 0) then
         errmsg = 'could not create '//directory
         return
     end if
+    call entity_directories(site, ids, directory, stat, errmsg)
+    if (stat /= 0) return
     call page_directories(directory, pages_in)
 
     call write_entity_pages(site, ids, directory, stat, errmsg)
