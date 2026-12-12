@@ -1,25 +1,21 @@
 # fdoc
 
-A documentation generator for modern Fortran, written in modern Fortran.
+A documentation generator for modern Fortran, written in modern Fortran, that writes Markdown.
 
-fdoc reads the same project files and doc comments as [FORD](https://github.com/Fortran-FOSS-Programmers/ford), so it can take over from FORD on an existing project without changing the code. It runs from a single binary, with no Python, and generates a site 50 to 200 times faster.
+fdoc reads the same project files and doc comments as [FORD](https://github.com/Fortran-FOSS-Programmers/ford), so it can document an existing FORD project without changing the code. It writes one Markdown file for each page, for a static site generator such as [Hugo](https://gohugo.io), and runs from a single binary, with no Python.
 
-* **Fast.** Documentation for a 25,000-line project takes seconds, graphs included, where FORD takes minutes. See the [benchmarks](#benchmarks).
-* **Compatible.** It reads FORD project files, doc comments, Markdown and `modules.json`, and generates the same page URLs, apart from a few [listed below](#differences-from-ford), so existing links keep working.
-* **Clean output.** Seven colour themes (Gruvbox light and dark, Tokyo Night, Catppuccin Mocha and Latte, Rosé Pine and Rosé Pine Dawn) picked from a menu, with Gruvbox following the system by default, a layout that works on a phone, and instant search with typo tolerance. The site needs no framework, and its CSS and JavaScript are built into the program.
-* **Small output.** Sites take about a third of the space of FORD's.
-* **Markdown too.** The same documentation can be written as plain Markdown files in place of a site. See [Markdown output](#markdown-output).
+* **Fast.** Parsing, linking and writing run in parallel, so a large project takes seconds.
+* **Compatible.** It reads FORD project files, doc comments and FORD's Markdown extensions, and the pages have the same paths as FORD's, with `.md` for `.html`.
+* **Plain Markdown.** Links, aliases, file includes, admonitions and math are resolved, so the files need nothing of FORD's to read.
 
-fdoc is in early development and has only been tested on macOS and Linux with gfortran. See [Differences from FORD](#differences-from-ford) for what isn't supported yet.
+This is the [easifem](https://github.com/easifem/fdoc) version of fdoc, developed independently of [jacobwilliams/fdoc](https://github.com/jacobwilliams/fdoc), which also writes an HTML site. It is in early development, and has only been tested on macOS and Linux with gfortran.
 
 ## Getting started
-
-This is the [easifem](https://github.com/easifem/fdoc) version of fdoc, developed independently of [jacobwilliams/fdoc](https://github.com/jacobwilliams/fdoc). It writes Markdown only, for static site generators such as Hugo.
 
 You need a Fortran compiler with OpenMP, such as [gfortran](https://gcc.gnu.org/fortran/) 16, and [CMake](https://cmake.org) 3.20 or later. Nothing else is fetched: the parts of fformat and fregex that fdoc uses are in `src/vendor`.
 
 ```
-git clone -b markdown-only https://github.com/easifem/fdoc.git
+git clone https://github.com/easifem/fdoc.git
 cd fdoc
 cmake -S . -B build/cmake -DCMAKE_INSTALL_PREFIX=~/.local
 cmake --build build/cmake
@@ -34,7 +30,7 @@ fdoc ~/my-project/ford.md
 
 fdoc writes to the project's `output_dir`, which is `./doc` next to the project file by default, or to the directory given with `-o`.
 
-For Markdown output, also install [rumdl](https://rumdl.dev), which formats the files. It is optional, and can be installed with either of these:
+Also install [rumdl](https://rumdl.dev), which formats the files. It is optional, and can be installed with either of these:
 
 ```
 uv tool install rumdl
@@ -47,6 +43,27 @@ cargo install rumdl
 fdoc [options] [project_file]
 ```
 
+Without a project file, fdoc reads `ford.md` in the current directory. Settings are not read from `fpm.toml` or any other TOML file. Command line options override the project's settings:
+
+| Option | Setting | Meaning |
+|---|---|---|
+| `-d`, `--src_dir DIR` | `src_dir` | Directory of source files (repeatable; default `./src`) |
+| `-p`, `--page_dir DIR` | `page_dir` | Directory of static pages |
+| `-o`, `--output_dir DIR` | `output_dir` | Output directory (default `./doc`) |
+| `--markdown_formatter CMD` | `markdown_formatter` | The command that formats the files (default rumdl), or empty for none |
+| `--exclude FILE` | `exclude` | File to leave out (repeatable) |
+| `--exclude_dir DIR` | `exclude_dir` | Directory to leave out (repeatable) |
+| `-e`, `--extensions EXT` | `extensions` | Extension to scan (repeatable) |
+| `-m`, `--macro MACRO` | `macro` | Preprocessor macro (repeatable) |
+| `-I`, `--include DIR` | `include` | Directory for include files (repeatable) |
+| `-q`, `--quiet` | `quiet` | Suppress normal output |
+| `--progress-lines` | | Report progress as lines for another program to read |
+| `--dump-settings` | | Print the settings, as in a project file, and stop |
+| `-V`, `--version` | | Print the version |
+| `-h`, `--help` | | Print the help |
+
+fdoc uses every core unless `parallel` says otherwise.
+
 For a program that shows the progress of fdoc, `--progress-lines` writes lines to standard output in place of the bars, one for each whole percent of each stage, as they happen. Warnings go to standard error, and a run that fails ends with a nonzero exit code and no `[end]` line.
 
 ```text
@@ -57,67 +74,9 @@ For a program that shows the progress of fdoc, `--progress-lines` writes lines t
 [end] 3456 pages written to ./doc in 2.31 s
 ```
 
-The options are FORD's, including `-o`, `-d`, `-p`, `-m`, `-I` and `-q`. Run `fdoc --help` for the full list. Command line options override the project's settings. fdoc uses every core unless `parallel` says otherwise.
+### Project file
 
-Without a project file, fdoc reads `ford.md` in the current directory. Settings are not read from `fpm.toml` or any other TOML file.
-
-### Markdown output
-
-fdoc can write Markdown files in place of the HTML site, for a static site generator, a wiki, a repository, or anything else that reads Markdown. There is one file for each page, at the same paths with `.md` for `.html`, starting from `index.md`.
-
-```
-fdoc --output_format markdown -o doc-md ford.md
-```
-
-| Option | Setting | Default | Meaning |
-|---|---|---|---|
-| `--output_format FMT` | `output_format` | `html` | What to write: `html` or `markdown` |
-| `--markdown_formatter CMD` | `markdown_formatter` | rumdl | The command that formats the files, or empty for none |
-
-The settings can also go in the project file, like any other:
-
-```
-project: My Project
-output_format: markdown
-output_dir: ./doc-md
-```
-
-Other options work as they do for a site, so `-d`, `-p`, `--exclude` and `display` choose what is documented in the same way.
-
-**What is in the files.** Modules, procedures, types, interfaces, programs, source files, the lists of each and static pages are all there, with signatures, tables of arguments and components, and source code if `source` is on.
-
-* Links between pages go to the Markdown files, including links in doc comments, and anchors match those of the site.
-* `[[name]]` links, aliases and file includes are replaced by what they stand for.
-* Math is written with `$` and `$$`, in place of `\(` and `\[`.
-* Admonitions such as `@note` become block quotes, starting with `**Note**`.
-* Other extensions of FORD's Markdown, such as abbreviations and attribute lists, stay as they were written, so they need a reader that understands them.
-
-**What is left out.** Graphs, search, the index of names, the tree of types and `modules.json` are all left out. `graph: true` gives a warning and has no other effect. Keep the HTML site if other projects link to yours, as `modules.json` is what they use.
-
-**Formatting.** Once the pages are written, fdoc runs `rumdl fmt` on the output directory, to tidy the blank lines, list markers, indentation and trailing spaces that come from doc comments. Only rules for layout are enabled, as rumdl's other rules change heading levels, emphasis and the spaces in math. Links, code blocks and wording stay as they were, and any rumdl configuration of your own is ignored. The rules are listed in `new_settings` in `src/fdoc_settings.f90`.
-
-If rumdl isn't installed, or it fails, the files are kept as written, with a warning, and the run still succeeds. To turn formatting off:
-
-```
-fdoc --output_format markdown --markdown_formatter '' -o doc-md ford.md
-```
-
-`markdown_formatter` can be any command, and fdoc adds the output directory as its last argument. This one uses all of rumdl's rules, for example:
-
-```
-fdoc --output_format markdown --markdown_formatter 'rumdl fmt --silent' -o doc-md ford.md
-```
-
-A few things to keep in mind:
-
-* **Use a directory of its own.** Files already in the output directory aren't removed, and the formatter changes every Markdown file there, including ones fdoc didn't write. The files of `media_dir` are copied afterwards, so these are left alone.
-* **Output depends on what is installed.** Without rumdl, the pages are complete but untidy, so install it wherever the documentation is generated, such as in CI.
-* **The command comes from the project.** Like `preprocessor`, `markdown_formatter` is run through the shell, so a project file can run commands on your machine. Treat project files from elsewhere as code.
-* **The Markdown isn't converted to HTML by fdoc,** so how math, tables and raw `<a id>` anchors appear depends on the program that reads the files.
-
-### Configuration
-
-A FORD project file works as it is:
+A FORD project file works as it is. Its metadata comes first, as `key: value` lines, where a value continues on lines indented by four spaces or more, and the text of the front page follows, in Markdown:
 
 ```
 project: My Project
@@ -126,10 +85,20 @@ output_dir: ./doc
 display: public
          private
 source: true
-graph: true
 
 The text of the front page, in Markdown.
 ```
+
+These settings take effect:
+
+* **The project:** `project`, `summary`, `author`, `logo`, `project_website`, `project_download`, `project_github`, `project_gitlab`, `project_bitbucket` and `project_sourceforge`. `logo` is fdoc's own setting, a path to an image shown on the front page.
+* **The sources:** `src_dir`, `exclude`, `exclude_dir`, `extensions`, `fixed_extensions`, `fpp_extensions`, `preprocess`, `preprocessor`, `macro` and `include`.
+* **What is documented:** `display`, `hide_undoc`, `proc_internals`, `source`, `incl_src` and `sort`.
+* **Doc comments:** `docmark`, `docmark_alt`, `predocmark`, `predocmark_alt`, `doxygen`, `alias` and `md_extensions`.
+* **Pages and files:** `output_dir`, `page_dir`, `md_base_dir`, `media_dir`, `copy_subdir` and `extra_mods`.
+* **The run:** `parallel`, `quiet` and `markdown_formatter`.
+
+FORD's settings for the HTML site, such as `graph`, `search`, `css`, `favicon`, `externalize`, `output_format` and the social links, are accepted and ignored, so a FORD project file needs no changes. `external` gives a warning, as the projects it names are not read, and `extra_mods` can link their modules in its place. `fdoc --dump-settings` shows the settings that fdoc uses.
 
 ### Doc comments
 
@@ -149,81 +118,64 @@ end function add
 
 `!!` documents what comes before it and `!>` what comes after it. The markers can be changed with `docmark`, `predocmark`, `docmark_alt` and `predocmark_alt`. Metadata such as `author:` and `summary:`, admonitions, aliases, doxygen commands such as `@brief` and `@param`, math, and file includes all work as they do in FORD.
 
-### What it generates
+## What it writes
 
-* Pages for modules, submodules, procedures, interfaces, derived types, programs, block data, namelists and source files, plus static pages from `page_dir`.
-* Tables of arguments, components and variables showing intent and attributes as coloured badges.
-* Graphs of module use, procedure calls, type inheritance and file dependencies, with links, zoom, panning and a key to the colours.
-* Syntax highlighted Fortran source, and JSON and TOML code blocks in the documentation.
-* Badges for what procedures are, such as `pure` or `recursive`, and for those that keep state between calls, with arguments coloured by intent.
-* A list of source files with their lines of code and comments, size and procedures, and totals, sorted by clicking a heading.
-* A sidebar with the whole list a page belongs to, showing where that page is in it.
-* [Mermaid](https://mermaid.js.org) diagrams from `mermaid` code blocks, drawn in the browser.
-* On the page of a type, where it is used: the procedures that take or return it, the types that hold it and the module variables of that type.
-* An index of all names from A to Z, a tree of the derived types by what they extend, and a link on each heading to copy.
-* A logo on the main page, from the `logo` setting, which is a path to an image.
-* Generic interfaces shown as call forms, with a table of the types and ranks each form takes and what it returns.
-* A search box. Press `/` to use it.
-* `modules.json`, so that other projects can link to this one. fdoc and FORD can read each other's.
+There is one file for each page, at FORD's paths with `.md` for `.html`, starting from `index.md`:
+
+| Directory | Pages |
+|---|---|
+| `module/` | Modules and submodules |
+| `proc/` | Procedures |
+| `interface/` | Generic and abstract interfaces |
+| `type/` | Derived types |
+| `program/`, `blockdata/`, `namelist/` | Programs, block data and namelists |
+| `sourcefile/` | Source files |
+| `lists/` | Lists of the files, modules, procedures, abstract interfaces and types |
+| `page/` | Static pages from `page_dir` |
+
+The pages have signatures, tables of arguments, components and variables, what each procedure calls, where each type is used, and source code if `source` is on.
+
+* Links between pages go to the Markdown files, as relative paths, including links in doc comments.
+* `[[name]]` links, aliases and file includes are replaced by what they stand for.
+* Headings get anchors, written as `<a id>` tags, which match those of FORD's pages.
+* Math is written with `$` and `$$`, in place of `\(` and `\[`.
+* Admonitions such as `@note` become block quotes, starting with `**Note**`.
+* Other extensions of FORD's Markdown, such as abbreviations and attribute lists, stay as they were written, so they need a reader that understands them. Of the Python-Markdown extensions in `md_extensions`, only `toc` and `smarty` are accepted, and others give a warning.
+* Code blocks, such as `mermaid` ones, are left as they are, for the site generator to draw.
+
+There are no graphs, no search and no `modules.json`.
+
+### Formatting
+
+Once the pages are written, fdoc runs `rumdl fmt` on the output directory, to tidy the blank lines, list markers, indentation and trailing spaces that come from doc comments. Only rules for layout are enabled, as rumdl's other rules change heading levels, emphasis and the spaces in math. Links, code blocks and wording stay as they were, and any rumdl configuration of your own is ignored. The rules are listed in `new_settings` in `src/fdoc_settings.f90`.
+
+If rumdl isn't installed, or it fails, the files are kept as written, with a warning, and the run still succeeds. To turn formatting off:
+
+```
+fdoc --markdown_formatter '' ford.md
+```
+
+`markdown_formatter` can be any command, and fdoc adds the output directory as its last argument. This one uses all of rumdl's rules, for example:
+
+```
+fdoc --markdown_formatter 'rumdl fmt --silent' ford.md
+```
+
+A few things to keep in mind:
+
+* **Use a directory of its own.** Files already in the output directory aren't removed, and the formatter changes every Markdown file there, including ones fdoc didn't write. The files of `media_dir` are copied afterwards, so these are left alone.
+* **Output depends on what is installed.** Without rumdl, the pages are complete but untidy, so install it wherever the documentation is generated, such as in CI.
+* **The command comes from the project.** Like `preprocessor`, `markdown_formatter` is run through the shell, so a project file can run commands on your machine. Treat project files from elsewhere as code.
 
 ## Differences from FORD
 
 * **Fixed-form source is not supported yet.** Those files are skipped with a warning.
-* **`logo` is fdoc's own setting.** FORD doesn't have it.
-* **`graph_project_maxnodes` is fdoc's own setting too.** A whole-project graph with more nodes than it, 1000 by default, is left out with a warning.
-* **Graphs are smaller by default.** `graph_maxdepth` is 3 and `graph_maxnodes` 100, where FORD has no real limit. A node that leads to more than a graph shows has a dashed edge to a node `...`.
-* **`html_template_dir` has no effect**, because there are no templates. The HTML is different too, so CSS written for FORD's pages needs rewriting. `css:` still adds your own style sheet.
-* **Of the Python-Markdown extensions in `md_extensions`,** only `toc` and `smarty` are available. Others are skipped with a warning.
 * **fdoc doesn't run Python programs.** `pcpp` is replaced by `gfortran -E -cpp` when it's the preprocessor.
 * **Fypp is built in, in part.** A `preprocessor` of `fypp` uses a port in Fortran of what the Fortran standard library needs, so Python isn't involved. A file using anything else, such as `#:del`, `@:` or Python beyond what stdlib uses, is read without preprocessing, with a warning naming what's missing. Other `preprocessor` commands run as given.
-* **Search covers names and summaries,** not the full text of the documentation.
-* **Text after a `<`, as in `x<y`, is kept.** FORD's Markdown drops it.
-* **`externalize: false` is honored.** FORD's command line default overrides it.
-* **A few page URLs differ.** A generic interface named after its only procedure gets its own page in `interface/`, where FORD uses `proc/`, and that can shift the `~2` numbers of other pages with the same name.
+* **A few page paths differ.** A generic interface named after its only procedure gets its own page in `interface/`, where FORD uses `proc/`, and that can shift the `~2` numbers of other pages with the same name.
 * **Private procedures that a shown type binds to are shown.** Whoever can see the type can call them through it, so each gets a page, which the binding links to. FORD lists the interface under the binding but gives it no page.
-* **A separate module procedure has one page.** Its interface and its body in a submodule are shown together in `proc/`, with the documentation, calls and code of both and where each is. FORD puts the interface in `interface/` and the body, if it is shown, in `proc/`. A specific procedure of a generic interface stays on the page of the generic.
-* **Arguments come before the description.** A procedure's page has its first paragraph, then its arguments and result, then the rest of its documentation.
+* **A separate module procedure has one page,** in `proc/`, where FORD puts the interface in `interface/` and the body, if it is shown, in `proc/`. A specific procedure of a generic interface stays on the page of the generic. Its page doesn't yet show the body's documentation and source, or link to the submodule.
 * **Calls are found from tokens,** so fdoc finds a few that FORD's regular expressions miss.
-
-## Benchmarks
-
-Time to generate each project's documentation, using the project's own settings:
-
-| Project | Lines | FORD | fdoc | Speedup | FORD, no graphs | fdoc, no graphs | Speedup |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| [fformat](https://github.com/jacobwilliams/fformat) | 6,902 | 27.1 s | 0.1 s | 226× | 3.1 s | <0.1 s | 78× |
-| [bspline-fortran](https://github.com/jacobwilliams/bspline-fortran) | 13,222 | 22.8 s | 0.1 s | 163× | 6.5 s | 0.1 s | 72× |
-| [rklib](https://github.com/jacobwilliams/rklib) | 17,025 | 62.3 s | 0.2 s | 271× | 8.2 s | 0.2 s | 55× |
-| [json-fortran](https://github.com/jacobwilliams/json-fortran) | 17,715 | 64.5 s | 0.6 s | 115× | 6.8 s | 0.2 s | 38× |
-| [Fortran-Astrodynamics-Toolkit](https://github.com/jacobwilliams/Fortran-Astrodynamics-Toolkit) | 25,174 | 60.3 s | 0.2 s | 274× | 9.0 s | 0.1 s | 75× |
-| [qt-fortran](https://github.com/jacobwilliams/qt-fortran) | 25,831 | 314 s | 1.3 s | 243× | 25.3 s | 0.9 s | 29× |
-| [stdlib](https://github.com/fortran-lang/stdlib) | 645,495 | 680 s | 2.3 s | 297× | 211 s | 2.1 s | 101× |
-
-The lines of stdlib are those of its Fypp templates and Fortran sources that get documented, before the templates are expanded. FORD also needs the Python Fypp for it, and fdoc doesn't.
-
-Two more third-party projects: [fpm](https://github.com/fortran-lang/fpm) 0.2 s against 9.0 s (50×), and [TOML Fortran](https://github.com/toml-f/toml-f) 0.1 s against 20.7 s (159×).
-
-Peak memory and the size of the site, with graphs:
-
-| Project | FORD memory | fdoc memory | FORD site | fdoc site |
-|---|---:|---:|---:|---:|
-| fformat | 134 MB | 22 MB | 17 MB | 5 MB |
-| bspline-fortran | 175 MB | 33 MB | 17 MB | 5 MB |
-| rklib | 318 MB | 67 MB | 25 MB | 10 MB |
-| json-fortran | 310 MB | 72 MB | 83 MB | 30 MB |
-| Fortran-Astrodynamics-Toolkit | 197 MB | 49 MB | 31 MB | 9 MB |
-| qt-fortran | 425 MB | 115 MB | 100 MB | 33 MB |
-| stdlib | 1,912 MB | 694 MB | 429 MB | 121 MB |
-
-Measured on an Apple M5 with 10 cores and 24 GB of memory, with FORD 7.0.13, a release build of fdoc 0.0.1 made with gfortran 16.2, and Graphviz 14.1.2. FORD ran once and fdoc three times, taking the best. FORD's memory doesn't include `dot`.
-
-The comparison isn't exactly like for like. FORD's search index holds the full text, and fdoc's only names and summaries. Graphs take little of fdoc's time on stdlib, about 0.2 s, but most of it on projects with deep call chains, such as json-fortran.
-
-To run them yourself:
-
-```
-pixi run bench path/to/ford.md ...
-```
 
 ## How it works
 
@@ -231,22 +183,20 @@ pixi run bench path/to/ford.md ...
 2. **Files** are found, preprocessed if needed, and read.
 3. **Parsing** runs in parallel. [fformat](https://github.com/jacobwilliams/fformat) splits each file into tokens and statements and works out its structure, and fdoc reads the declarations and doc comments from those.
 4. **Linking** connects names across the project: `use` statements, inheritance, interfaces, bindings and calls.
-5. **Markdown** is converted to HTML in parallel, by a converter that follows the dialect of Python-Markdown.
-6. **Pages** are rendered in parallel and written out. For Markdown output, step 5 is replaced: doc comments stay Markdown, with links and extensions resolved. The files are then formatted.
+5. **Doc comments** are resolved in parallel: they stay Markdown, with links, aliases, includes and admonitions replaced.
+6. **Pages** are written in parallel, then formatted.
 
 ## Development
 
-CMake builds and installs fdoc. The tests still run with [fpm](https://fpm.fortran-lang.org), which builds from the same sources, and pixi provides everything else:
+CMake builds and installs fdoc. Until the code settles, the tests run with [fpm](https://fpm.fortran-lang.org), which builds from the same sources, and pixi provides the tools:
 
 ```
-pixi run build           # build fdoc
+pixi run build           # build fdoc with fpm
 pixi run test            # run the tests
 pixi run doc             # generate fdoc's own documentation in ./doc
 pixi run check-docs      # check that every routine and argument is documented
 pixi run check-threads   # check that code running in parallel is thread-safe
 pixi run check-standard  # check that the code is standard Fortran, with no extensions
-pixi run check-links doc # check the links of a generated site
-pixi run test-projects   # run fdoc on real projects, each pinned to a commit
 ```
 
 Every routine has an `!>` block and every argument an inline `!!`, which `check-docs` enforces.
@@ -263,14 +213,12 @@ File statements in parallel code go inside `!$omp critical (file_io)`. In libgfo
 |---|---|
 | [fformat](https://github.com/jacobwilliams/fformat) | Tokens, statements and structure of Fortran source (in `src/vendor`) |
 | [fregex](https://github.com/jacobwilliams/fregex) | Exclude patterns, through fformat (in `src/vendor`) |
-| OpenMP | Parallel parsing and rendering |
-| [rumdl](https://rumdl.dev) | Formatting Markdown output (optional, run as a separate program) |
-| [test-drive](https://github.com/fortran-lang/test-drive) | Tests |
+| OpenMP | Parallel parsing and writing |
+| [rumdl](https://rumdl.dev) | Formatting the output (optional, run as a separate program) |
+| [test-drive](https://github.com/fortran-lang/test-drive) | Tests (fetched by fpm) |
 
-The files of fformat and fregex that fdoc uses are copied into `src/vendor`, with their licenses; `src/vendor/README.md` says which versions. Only test-drive is fetched, by fpm, for the tests. FORD and Python are needed only for `bench`, not to run fdoc.
-
-Generated sites load [MathJax](https://www.mathjax.org) from a CDN, only on pages that contain math, and [Mermaid](https://mermaid.js.org) likewise, only on pages with a `mermaid` code block.
+The files of fformat and fregex that fdoc uses are copied into `src/vendor`, with their licenses; `src/vendor/README.md` says which versions.
 
 ## License
 
-fdoc is released under the [MIT License](https://github.com/jacobwilliams/fdoc/blob/master/LICENSE). It is an independent program, not derived from FORD's code, and owes its project file format and doc comment conventions to FORD. [src/fdoc_fypp.f90](src/fdoc_fypp.f90) is a partial port of [Fypp](https://github.com/aradi/fypp) by Bálint Aradi, and keeps its BSD 2-clause license notice. The files in [src/vendor](src/vendor) are from fformat and fregex by Jacob Williams, under the MIT License.
+fdoc is released under the [MIT License](https://github.com/easifem/fdoc/blob/main/LICENSE). It is an independent program, not derived from FORD's code, and owes its project file format and doc comment conventions to FORD. [src/fdoc_fypp.f90](src/fdoc_fypp.f90) is a partial port of [Fypp](https://github.com/aradi/fypp) by Bálint Aradi, and keeps its BSD 2-clause license notice. The files in [src/vendor](src/vendor) are from fformat and fregex by Jacob Williams, under the MIT License.
