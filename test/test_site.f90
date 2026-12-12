@@ -1,7 +1,7 @@
 module test_site
 !! The pages of a small project on real files, through the whole program.
 use testdrive, only: new_unittest, unittest_type, error_type, check
-use fdoc, only: run
+use test_run, only: run_fdoc
 use fdoc_util, only: string_t, read_whole_file, write_whole_file
 use fdoc_shell, only: make_directory, remove_directory
 use fdoc_stats, only: file_stats_t, count_source
@@ -29,18 +29,9 @@ subroutine collect_site(testsuite)
                  new_unittest("command line before the checks", test_late_options), &
                  new_unittest("Markdown output", test_markdown_output), &
                  new_unittest("Markdown formatter", test_markdown_formatter), &
-                 new_unittest("module used twice", test_used_twice)]
+                 new_unittest("module used twice", test_used_twice), &
+                 new_unittest("private procedures bound to a public type", test_bound_private)]
 end subroutine collect_site
-
-!> Run fdoc with `args`, while no other test does. The tests of a suite run in parallel, but a program
-!> only runs fdoc once, so what `run` does before its own threads start is not safe to do at the same time.
-integer function run_alone(args) result(status)
-    type(string_t), intent(in) :: args(:)   !! the arguments, in order
-
-    !$omp critical (fdoc_run)
-    status = run(args)
-    !$omp end critical (fdoc_run)
-end function run_alone
 
 !> Write a project with the setting `logo: small.svg` in `root`, and run fdoc on it.
 subroutine make_site(root, error)
@@ -90,7 +81,7 @@ subroutine test_markdown_output(error)
     args(4)%s = '--markdown_formatter'
     args(5)%s = ''
     args(6)%s = ROOT//'/ford.md'
-    call check(error, run_alone(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/index.md', text, stat, errmsg)
     call check(error, stat, 0, 'the front page')
@@ -157,7 +148,7 @@ subroutine test_markdown_formatter(error)
     args(4)%s = '--markdown_formatter'
     args(5)%s = MARK
     args(6)%s = ROOT//'/ford.md'
-    call check(error, run_alone(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     inquire (file=ROOT//'/doc/formatted', exist=exists)
     call check(error, exists, 'the formatter ran on the output, before the media were copied')
@@ -167,7 +158,7 @@ subroutine test_markdown_formatter(error)
     if (allocated(error)) return
 
     args(5)%s = 'exit 3 ;'
-    call check(error, run_alone(args), 0, 'the run with a formatter that fails')
+    call check(error, run_fdoc(args), 0, 'the run with a formatter that fails')
     if (allocated(error)) return
     inquire (file=ROOT//'/doc/module/m.md', exist=exists)
     call check(error, exists, 'the pages are kept')
@@ -194,7 +185,7 @@ subroutine test_used_twice(error)
     if (allocated(error)) return
     args(1)%s = '-q'
     args(2)%s = ROOT//'/ford.md'
-    call check(error, run_alone(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/module/m.html', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the module')
@@ -219,7 +210,7 @@ subroutine run_site(root, error)
 
     args(1)%s = '-q'
     args(2)%s = root//'/ford.md'
-    call check(error, run_alone(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
 end subroutine run_site
 
 !> Checks: the logo goes in the site, and on the main page.
@@ -333,7 +324,7 @@ subroutine test_external(error)
     if (allocated(error)) return
     args(1)%s = '-q'
     args(2)%s = ROOT//'/ford.md'
-    call check(error, run_alone(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/module/m.html', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the module')
@@ -373,7 +364,7 @@ subroutine test_type_uses(error)
     if (allocated(error)) return
     args(1)%s = '-q'
     args(2)%s = ROOT//'/ford.md'
-    call check(error, run_alone(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/type/thing.html', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the type')
@@ -420,7 +411,7 @@ subroutine test_index_tree(error)
                           'subroutine apply()'//NL//'end subroutine apply'//NL//'end module zeta'//NL, stat, errmsg)
     args(1)%s = '-q'
     args(2)%s = ROOT//'/ford.md'
-    call check(error, run_alone(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
 
     call read_whole_file(ROOT//'/doc/lists/names.html', text, stat, errmsg)
@@ -470,11 +461,94 @@ subroutine test_late_options(error)
     args(2)%s = '--config'
     args(3)%s = 'fpp_extensions = ["fypp", "F90"]'
     args(4)%s = ROOT//'/ford.md'
-    call check(error, run_alone(args), 0, 'the run')
+    call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return
     inquire (file=ROOT//'/doc/module/upper.html', exist=found)
     call check(error, found, 'the file of an extension from the command line is read')
     call remove_directory(ROOT)
 end subroutine test_late_options
+
+!> Checks: a private procedure that a public type binds to has a page, which the binding links to; a
+!> separate module procedure has one page, in `proc`, with the summary and arguments of its interface,
+!> then the documentation of its body, where each is, and the code of both; the submodule lists it; a
+!> private procedure reached only through a generic binding has a page; one that is not bound stays hidden.
+subroutine test_bound_private(error)
+    type(error_type), allocatable, intent(out) :: error     !! the failure, if any
+    character(len=*), parameter :: ROOT = 'build/test site bound'
+    character(len=:), allocatable :: text, errmsg
+    type(string_t) :: args(2)
+    logical :: found
+    integer :: stat
+
+    call remove_directory(ROOT)
+    call make_directory(ROOT//'/src', stat)
+    call write_whole_file(ROOT//'/ford.md', 'project: bound'//NL//'src_dir: ./src'//NL//'output_dir: ./doc'//NL// &
+                          'source: true'//NL//NL//'The project.'//NL, stat, errmsg)
+    call write_whole_file(ROOT//'/src/m.f90', &
+                          'module m'//NL//'private'//NL//'public :: ctx'//NL// &
+                          'type :: ctx'//NL//'contains'//NL//'procedure :: geo'//NL// &
+                          'procedure, private :: one'//NL//'generic :: both => one'//NL//'end type ctx'//NL// &
+                          'interface'//NL//'!> Summary of the interface.'//NL// &
+                          'module subroutine geo(self)'//NL//'class(ctx) :: self !! the context'//NL// &
+                          'end subroutine geo'//NL// &
+                          'end interface'//NL//'contains'//NL// &
+                          '!> Only through the generic.'//NL//'subroutine one(self)'//NL//'class(ctx) :: self'//NL// &
+                          'end subroutine one'//NL// &
+                          'subroutine unbound()'//NL//'end subroutine unbound'//NL//'end module m'//NL, stat, errmsg)
+    call check(error, stat, 0, 'the module')
+    if (allocated(error)) return
+    call write_whole_file(ROOT//'/src/s.f90', &
+                          'submodule (m) s'//NL//'contains'//NL//'!> ## Details'//NL//'!>'//NL// &
+                          '!> Text of the body.'//NL//'module procedure geo'//NL//'end procedure geo'//NL// &
+                          'end submodule s'//NL, stat, errmsg)
+    call check(error, stat, 0, 'the submodule')
+    if (allocated(error)) return
+    args(1)%s = '-q'
+    args(2)%s = ROOT//'/ford.md'
+    call check(error, run_fdoc(args), 0, 'the run')
+    if (allocated(error)) return
+    inquire (file=ROOT//'/doc/interface/geo.html', exist=found)
+    call check(error, .not. found, 'no page of the interface alone')
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/proc/geo.html', text, stat, errmsg)
+    call check(error, stat, 0, 'the page of the procedure')
+    if (allocated(error)) return
+    call check(error, index(text, '<span class="kind">subroutine</span>') > 0, 'called a subroutine')
+    if (allocated(error)) return
+    call check(error, index(text, 'interface in <a href="../module/m.html">m</a> '// &
+                            '(<a href="../sourcefile/m.f90.html">m.f90</a>)') > 0 .and. &
+               index(text, 'implementation in submodule <a href="../module/s.html">s</a> '// &
+                     '(<a href="../sourcefile/s.f90.html">s.f90</a>)') > 0, 'where the interface and the body are')
+    if (allocated(error)) return
+    call check(error, index(text, 'Summary of the interface.') > 0 .and. index(text, 'the context') > 0, &
+               'the summary and the arguments of the interface')
+    if (allocated(error)) return
+    call check(error, index(text, 'Summary of the interface.') < index(text, 'id="arguments"') .and. &
+               index(text, 'id="arguments"') < index(text, '<h2>Details</h2>') .and. &
+               index(text, '<h2>Details</h2>') < index(text, 'Text of the body.'), &
+               'the summary, then the arguments, then the documentation of the body')
+    if (allocated(error)) return
+    call check(error, index(text, 'Show the interface') > 0 .and. index(text, 'Show the implementation') > 0, &
+               'the code of both')
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/module/s.html', text, stat, errmsg)
+    call check(error, stat, 0, 'the page of the submodule')
+    if (allocated(error)) return
+    call check(error, index(text, 'href="../proc/geo.html"') > 0, 'the submodule lists the procedure')
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/type/ctx.html', text, stat, errmsg)
+    call check(error, stat, 0, 'the page of the type')
+    if (allocated(error)) return
+    call check(error, index(text, '<a href="../proc/geo.html">geo</a>') > 0, 'the binding links to the procedure')
+    if (allocated(error)) return
+    call check(error, index(text, 'Summary of the interface.') > 0, 'the binding has the summary of the interface')
+    if (allocated(error)) return
+    inquire (file=ROOT//'/doc/proc/one.html', exist=found)
+    call check(error, found, 'a procedure reached through a generic binding')
+    if (allocated(error)) return
+    inquire (file=ROOT//'/doc/proc/unbound.html', exist=found)
+    call check(error, .not. found, 'a private procedure that is not bound')
+    call remove_directory(ROOT)
+end subroutine test_bound_private
 
 end module test_site

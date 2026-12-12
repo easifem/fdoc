@@ -166,8 +166,30 @@ subroutine render_documentation(p, s, options)
         call progress_tick()
     end do
     !$omp end parallel do
+    call borrow_summaries(p)
     call progress_finish()
 end subroutine render_documentation
+
+!> Give the interface or the body of a separate module procedure without a summary that of the other.
+subroutine borrow_summaries(p)
+    type(project_t), intent(inout) :: p     !! the project
+    integer :: k, other
+
+    do k = 1, p%list%n
+        other = p%list%box(k)%e%implements
+        if (other <= 0) cycle
+        if (has_summary(p%list%box(k)%e) .or. .not. has_summary(p%list%box(other)%e)) cycle
+        p%list%box(k)%e%summary = p%list%box(other)%e%summary
+    end do
+end subroutine borrow_summaries
+
+!> True if `e` has a summary that is not blank.
+pure logical function has_summary(e)
+    type(entity_t), intent(in) :: e     !! the entity
+
+    has_summary = .false.
+    if (allocated(e%summary)) has_summary = len_trim(e%summary) > 0
+end function has_summary
 
 !> Render the documentation and summary of entity `id`.
 subroutine render_entity(p, options, id)

@@ -58,7 +58,7 @@ def check(path: Path):
 def main() -> int:
     problems = []
     for directory in ("app", "src", "test", "example"):
-        for path in sorted((ROOT / directory).glob("*.f90")):
+        for path in sorted((ROOT / directory).glob("*.[fF]90")):
             problems += check(path)
     print("\n".join(problems))
     print(f"{len(problems)} problem(s)")

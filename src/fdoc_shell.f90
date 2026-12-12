@@ -23,13 +23,22 @@ subroutine run_command(command, stat)
     stat = merge(exit_status, command_status, command_status == 0)
 end subroutine run_command
 
-!> True on Windows, which sets the variable `OS` to this value.
+!> True on Windows, where `execute_command_line` runs `cmd.exe`. This is found at run time, as gfortran
+!> does not define `_WIN32` for the preprocessor. Windows sets `OS` to `Windows_NT`, `ComSpec` to the path
+!> of `cmd.exe`, and `SystemRoot`; an environment may leave out some of them, as the build of a conda
+!> package does with `OS`, but `cmd.exe` needs the last two.
 logical function is_windows()
+    character(len=*), parameter :: NAMES(*) = [character(len=10) :: 'ComSpec', 'SystemRoot']
     character(len=16) :: value
-    integer :: status
+    integer :: k, n, status
 
     call get_environment_variable('OS', value, status=status)
     is_windows = status == 0 .and. value == 'Windows_NT'
+    do k = 1, size(NAMES)
+        if (is_windows) exit
+        call get_environment_variable(trim(NAMES(k)), length=n, status=status)
+        is_windows = status == 0 .and. n > 0
+    end do
 end function is_windows
 
 !> `text` in quotes, as one argument of a command.
