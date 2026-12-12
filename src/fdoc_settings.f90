@@ -55,7 +55,7 @@ type, public :: settings_t
     character(len=:), allocatable :: twitter, version, website
     character(len=:), allocatable :: creation_date, docmark, docmark_alt, encoding, predocmark, predocmark_alt
     character(len=:), allocatable :: preprocessor, project, project_url, sort, year
-    character(len=:), allocatable :: output_format      !! what to write: `html` or `markdown`
+    character(len=:), allocatable :: output_format      !! what to write: only `markdown`
     character(len=:), allocatable :: markdown_formatter !! the command to format Markdown output, or empty
     character(len=:), allocatable :: css, favicon, graph_dir, logo, mathjax_config, md_base_dir, media_dir, output_dir, page_dir
     character(len=:), allocatable :: directory          !! the project's directory
@@ -98,7 +98,7 @@ function new_settings() result(s)
     s%license = ''
     s%md_base_dir = '.'
     s%output_dir = './doc'
-    s%output_format = 'html'
+    s%output_format = 'markdown'
     ! Only rules that change the layout: others rewrite headings, emphasis and the spaces in math
     s%markdown_formatter = 'rumdl fmt --no-config --no-cache --silent --enable '// &
                            'MD004,MD005,MD007,MD009,MD012,MD018,MD022,MD023,MD027,MD030,MD031,MD032'
@@ -395,9 +395,9 @@ subroutine check_settings(s, stat, errmsg)
     call push(s%exclude_dir, s%output_dir)
     call add_intrinsic_modules(s)
 
-    if (s%output_format /= 'html' .and. s%output_format /= 'markdown') then
+    if (s%output_format /= 'markdown') then
         stat = 1
-        errmsg = "Unknown output_format '"//s%output_format//"': it must be 'html' or 'markdown'"
+        errmsg = "Unknown output_format '"//s%output_format//"': fdoc only writes 'markdown'"
         return
     end if
 

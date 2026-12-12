@@ -1,5 +1,5 @@
 module fdoc
-!! The `fdoc` program: documentation for modern Fortran, from FORD project files.
+!! The `fdoc` program: Markdown documentation for modern Fortran, from FORD project files.
 !!
 !! A run goes through these stages in turn. Those that work on many files or pages at once use threads,
 !! and those that connect things across the whole project use one.
@@ -11,8 +11,7 @@ module fdoc
 !!   C --> D[Merge]
 !!   D --> E[Link]
 !!   E --> F["Markdown<br>(threads)"]
-!!   F --> G["Graphs<br>(threads)"]
-!!   G --> H["Pages<br>(threads)"]
+!!   F --> G["Pages<br>(threads)"]
 !! ```
 use iso_fortran_env, only: error_unit, output_unit
 use ffmt_fs, only: parent_directory
@@ -22,11 +21,10 @@ use fdoc_cli, only: args_t, parse_args, apply_args, usage, VERSION, ACTION_HELP,
 use fdoc_settings, only: settings_t, check_settings, finish_settings, dump_settings, map_entry_t
 use fdoc_project_file, only: load_project, apply_toml_string
 use fdoc_project, only: project_t, load_project_sources, correlate, prune
-use fdoc_output, only: write_modules
 use fdoc_links, only: link_project, dump_links
 use fdoc_markdown, only: markdown_to_html, markdown_options_t
 use fdoc_docs, only: base_options, render_documentation, render_text, collect_abbreviations
-use fdoc_site, only: assign_pages, write_site
+use fdoc_site, only: assign_pages
 use fdoc_site_markdown, only: write_markdown_site
 use fdoc_urls, only: index_entity_names
 use fdoc_pages, only: load_pages, page_t
@@ -120,13 +118,7 @@ integer function run(args) result(status)
     if (allocated(options%abbreviations)) front_options%abbreviations = options%abbreviations
     call render_text(p, front_options, 0, '', body, front)
     call load_pages(p, s, options, static)
-    if (s%output_format == 'markdown') then
-        ! `modules.json` is left out, as other projects link to the pages of an HTML site
-        call write_markdown_site(p, s, front, static, pages, stat, errmsg)
-    else
-        call write_site(p, s, front, static, pages, stat, errmsg)
-        if (stat == 0 .and. s%externalize) call write_modules(p, s, stat, errmsg)
-    end if
+    call write_markdown_site(p, s, front, static, pages, stat, errmsg)
     if (stat /= 0) then
         write (error_unit, '(a)') 'fdoc: '//errmsg
         status = 1
@@ -142,7 +134,7 @@ subroutine warn_unsupported(s)
     integer :: k
 
     if (size(s%html_template_dir) > 0) call warn('html_template_dir has no effect: fdoc does not use templates')
-    if (s%output_format == 'markdown' .and. s%graph) call warn('graph has no effect: Markdown output has no graphs')
+    if (s%graph) call warn('graph has no effect: Markdown output has no graphs')
     do k = 1, size(s%md_extensions)
         select case (s%md_extensions(k)%s)
         case ('markdown.extensions.toc', 'toc', 'markdown.extensions.smarty', 'smarty')

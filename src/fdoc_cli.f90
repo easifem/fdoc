@@ -45,7 +45,7 @@ function usage() result(text)
            '  -d, --src_dir DIR        directory of source files (repeatable; default ./src)'//NL// &
            '  -p, --page_dir DIR       directory of static pages'//NL// &
            '  -o, --output_dir DIR     output directory (default ./doc)'//NL// &
-           '      --output_format FMT  what to write: html (default) or markdown'//NL// &
+           '      --output_format FMT  what to write: markdown (the only one)'//NL// &
            '      --markdown_formatter CMD'//NL// &
            '                           command to format Markdown output, given the output'//NL// &
            '                           directory (default rumdl; empty for none)'//NL// &
