@@ -3,7 +3,7 @@ module fdoc_model
 !!
 !! Entities live in one list and refer to each other by index. Each is held through an allocatable, so
 !! that growing the list or merging one list into another moves entities and does not copy them.
-use fdoc_util, only: string_t, push, push_int, name_index_t
+use fdoc_util, only: string_t, push_int, name_index_t
 implicit none
 private
 

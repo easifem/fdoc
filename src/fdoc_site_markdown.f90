@@ -15,7 +15,7 @@ use fdoc_urls, only: entity_url, entity_anchor, markdown_url, is_shown
 use fdoc_progress, only: progress_start, progress_tick, progress_finish, warn
 use fdoc_shell, only: make_directory, quoted_path, run_command
 use fdoc_site, only: site_t, prepare_site, copy_project_files, page_directories, children_of, has_page, display_name, &
-                     entity_word, wants_source, logo_name, repeats_module, LIST_FILES, LIST_MODULES, LIST_PROCEDURES, LIST_ABSINT, &
+                     entity_word, wants_source, logo_name, repeats_module, LIST_MODULES, LIST_PROCEDURES, LIST_ABSINT, &
                      LIST_TYPES, LIST_PROGRAMS, LIST_BLOCKDATA, LIST_NAMELISTS, NUM_LISTS, LIST_FILE, LIST_TITLE, LIST_NOUN
 implicit none
 private

@@ -1,6 +1,6 @@
 module fdoc_pages
 !! Static pages: a tree of Markdown files under `page_dir`, each directory with an `index.md`.
-use ffmt_fs, only: list_directory, dir_entry_t, is_directory, ENTRY_DIR
+use ffmt_fs, only: list_directory, dir_entry_t, is_directory
 use fdoc_util
 use fdoc_settings, only: settings_t
 use fdoc_project, only: project_t

@@ -13,7 +13,7 @@ public :: unique_tag
 public :: read_whole_file, write_whole_file, remove_file, last_separator
 public :: is_digit, digits_value, lower_char, lower_in_place
 public :: strip, starts_with, ends_with, split_lines, split_words, split_on, join, push, contains_string
-public :: parse_bool, parse_int, expand_vars, strftime, resolve_path, sort_strings
+public :: parse_bool, parse_int, expand_vars, resolve_path, sort_strings
 public :: top_split, top_index, closing_paren, remove_blanks, starts_word, word_at, push_int
 
 character(len=*), parameter :: WHITESPACE = ' '//achar(9)//achar(10)//achar(11)//achar(12)//achar(13)
@@ -691,80 +691,5 @@ function lexical_clean(path) result(out)
     end do
     out = path(:first - 1)//'/'//join(kept(1:n), '/')
 end function lexical_clean
-
-!> The current local time in a `strftime` format.
-function strftime(format) result(out)
-    character(len=*), intent(in) :: format  !! the format
-    character(len=:), allocatable :: out
-    character(len=*), parameter :: MONTHS(12) = [character(len=9) :: 'January', 'February', 'March', 'April', 'May', 'June', &
-                                                 'July', 'August', 'September', 'October', 'November', 'December']
-    character(len=*), parameter :: DAYS(0:6) = [character(len=9) :: 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', &
-                                                'Friday', 'Saturday']
-    character(len=32) :: buf
-    integer :: t(8), i, off, yday, wday
-    character :: c
-
-    call date_and_time(values=t)
-    yday = day_of_year(t(1), t(2), t(3))
-    wday = weekday(t(1), t(2), t(3))
-    out = ''
-    i = 1
-    do while (i <= len(format))
-        c = format(i:i)
-        if (c /= '%' .or. i == len(format)) then
-            out = out//c
-            i = i + 1
-            cycle
-        end if
-        i = i + 1
-        c = format(i:i)
-        i = i + 1
-        select case (c)
-        case ('Y'); write (buf, '(i4.4)') t(1)
-        case ('y'); write (buf, '(i2.2)') mod(t(1), 100)
-        case ('m'); write (buf, '(i2.2)') t(2)
-        case ('d'); write (buf, '(i2.2)') t(3)
-        case ('H'); write (buf, '(i2.2)') t(5)
-        case ('I'); write (buf, '(i2.2)') merge(12, mod(t(5), 12), mod(t(5), 12) == 0)
-        case ('M'); write (buf, '(i2.2)') t(6)
-        case ('S'); write (buf, '(i2.2)') t(7)
-        case ('f'); write (buf, '(i6.6)') t(8)*1000
-        case ('j'); write (buf, '(i3.3)') yday
-        case ('p'); buf = merge('AM', 'PM', t(5) < 12)
-        case ('B'); buf = MONTHS(t(2))
-        case ('b'); buf = MONTHS(t(2)) (1:3)
-        case ('A'); buf = DAYS(wday)
-        case ('a'); buf = DAYS(wday) (1:3)
-        case ('z')
-            off = abs(t(4))
-            write (buf, '(a,i2.2,i2.2)') merge('+', '-', t(4) >= 0), off/60, mod(off, 60)
-        case ('%'); buf = '%'
-        case default; buf = '%'//c
-        end select
-        out = out//trim(buf)
-    end do
-end function strftime
-
-!> Day of the year of a date, from 1.
-pure integer function day_of_year(y, m, d)
-    integer, intent(in) :: y    !! the year
-    integer, intent(in) :: m    !! the month, from 1
-    integer, intent(in) :: d    !! the day of the month
-    integer, parameter :: BEFORE(12) = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
-    logical :: leap
-    leap = mod(y, 4) == 0 .and. (mod(y, 100) /= 0 .or. mod(y, 400) == 0)
-    day_of_year = BEFORE(m) + d + merge(1, 0, leap .and. m > 2)
-end function day_of_year
-
-!> Day of the week of a date: 0 for Sunday.
-pure integer function weekday(y, m, d)
-    integer, intent(in) :: y    !! the year
-    integer, intent(in) :: m    !! the month, from 1
-    integer, intent(in) :: d    !! the day of the month
-    integer, parameter :: T(12) = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4]
-    integer :: yy
-    yy = merge(y - 1, y, m < 3)
-    weekday = mod(yy + yy/4 - yy/100 + yy/400 + T(m) + d, 7)
-end function weekday
 
 end module fdoc_util

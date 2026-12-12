@@ -1,6 +1,5 @@
 module fdoc_cli
 !! The command line. Options are those of FORD that fdoc uses, and override the project file.
-use ffmt_fs, only: parent_directory
 use fdoc_util
 use fdoc_settings, only: settings_t, set_option
 implicit none

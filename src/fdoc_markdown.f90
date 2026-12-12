@@ -581,22 +581,6 @@ subroutine unique_id(t, html, id)
     call push(t%ids, id)
 end subroutine unique_id
 
-!> Write math for MathJax.
-subroutine math(tex, display, out)
-    character(len=*), intent(in) :: tex     !! the TeX
-    logical, intent(in) :: display          !! true for display math
-    type(buffer_t), intent(inout) :: out    !! the HTML
-
-    if (display) then
-        call add(out, NL//'<script type="math/tex; mode=display">')
-    else
-        call add(out, '<script type="math/tex">')
-    end if
-    call add(out, tex)
-    call add(out, '</script>')
-    if (display) call add(out, NL)
-end subroutine math
-
 !> Find what the `[[name(type):child(type)]]` at `i` refers to. `used` is 0 if it is not such a link, and
 !> `found` false, after a warning, if it refers to nothing.
 subroutine find_ford_link(text, i, options, name, url, label, found, used)
