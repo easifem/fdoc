@@ -18,7 +18,7 @@ use ffmt_fs, only: parent_directory
 use fdoc_util, only: string_t
 use fdoc_cli, only: args_t, parse_args, apply_args, usage, VERSION, ACTION_HELP, ACTION_VERSION, ACTION_DUMP
 use fdoc_settings, only: settings_t, check_settings, finish_settings, dump_settings
-use fdoc_project_file, only: load_project, apply_toml_string
+use fdoc_project_file, only: load_project
 use fdoc_project, only: project_t, load_project_sources, correlate, prune
 use fdoc_links, only: link_project
 use fdoc_markdown, only: markdown_options_t
@@ -68,7 +68,6 @@ integer function run(args) result(status)
     if (len(parsed%project_file) > 0) directory = parent_directory(parsed%project_file)
     call load_project(parsed%project_file, directory, s, body, stat, errmsg)
     ! all of the settings first, as the checks also work out what follows from them
-    if (stat == 0 .and. allocated(parsed%config)) call apply_toml_string(parsed%config, s, stat, errmsg)
     if (stat == 0) call apply_args(parsed, s, stat, errmsg)
     if (stat == 0) call check_settings(s, stat, errmsg)
     if (stat == 0) call finish_settings(s, directory, stat, errmsg)

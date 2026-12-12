@@ -25,8 +25,7 @@ subroutine collect_project_file(testsuite)
                 new_unittest("empty values", test_empty_value), &
                 new_unittest("no metadata", test_no_metadata), &
                 new_unittest("keys are lowercased", test_case), &
-                new_unittest("settings in fpm.toml", test_fpm_table), &
-                new_unittest("fpm.toml without a table", test_fpm_no_table), &
+                new_unittest("a TOML file is not a project file", test_toml_refused), &
                 new_unittest("settings written as a project file", test_dump_round_trip) &
                 ]
 end subroutine collect_project_file
@@ -107,24 +106,8 @@ subroutine test_case(error)
     call check(error, m%items(1)%values(1)%s, 'Mixed Value')
 end subroutine test_case
 
-!> Checks: an `fpm.toml` given as the project file must have settings in it.
-subroutine test_fpm_no_table(error)
-    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
-    character(len=*), parameter :: DIRECTORY = 'build/test_project_file_empty'
-    type(settings_t) :: s
-    character(len=:), allocatable :: body, msg
-    integer :: stat
-
-    call make_directory(DIRECTORY, stat)
-    call write_whole_file(DIRECTORY//'/fpm.toml', 'name = "x"'//NL, stat, msg)
-    call check(error, stat, 0)
-    if (allocated(error)) return
-    call load_project(DIRECTORY//'/fpm.toml', DIRECTORY, s, body, stat, msg)
-    call check(error, stat /= 0, 'no settings is an error')
-end subroutine test_fpm_no_table
-
-!> Checks: settings in fpm.toml.
-subroutine test_fpm_table(error)
+!> Checks: settings are not read from TOML, so `fpm.toml` given as the project file is an error.
+subroutine test_toml_refused(error)
     type(error_type), allocatable, intent(out) :: error  !! the failure, if any
     character(len=*), parameter :: DIRECTORY = 'build/test_project_file'
     type(settings_t) :: s
@@ -132,26 +115,17 @@ subroutine test_fpm_table(error)
     integer :: stat
 
     call make_directory(DIRECTORY, stat)
-    call write_whole_file(DIRECTORY//'/fpm.toml', 'name = "x"'//NL//'[extra.fdoc]'//NL//'project = "Mine"'//NL// &
-                    'front_page = "Hello"'//NL//'[extra.ford]'//NL//'project = "Not this"'//NL, stat, msg)
+    call write_whole_file(DIRECTORY//'/fpm.toml', 'name = "x"'//NL//'[extra.ford]'//NL//'project = "Mine"'//NL, stat, msg)
     call check(error, stat, 0)
+    if (allocated(error)) return
+    call load_project(DIRECTORY//'/fpm.toml', DIRECTORY, s, body, stat, msg)
+    call check(error, stat /= 0, 'an error')
+    if (allocated(error)) return
+    call check(error, index(msg, 'not read from TOML') > 0, 'that says why')
     if (allocated(error)) return
     call load_project('', DIRECTORY, s, body, stat, msg)
-    call check(error, stat, 0)
-    if (allocated(error)) return
-    call check(error, s%project, 'Mine', 'fdoc comes first')
-    if (allocated(error)) return
-    call check(error, body, 'Hello')
-    if (allocated(error)) return
-
-    call write_whole_file(DIRECTORY//'/front.md', 'From a file', stat, msg)
-    call write_whole_file(DIRECTORY//'/fpm.toml', 'name = "x"'//NL//&
-                          '[extra.fdoc]'//NL//'front_page_file = "front.md"'//NL, stat, msg)
-    call load_project('', DIRECTORY, s, body, stat, msg)
-    call check(error, stat, 0)
-    if (allocated(error)) return
-    call check(error, body, 'From a file')
-end subroutine test_fpm_table
+    call check(error, stat /= 0 .and. index(msg, 'ford.md') > 0, 'no ford.md, and fpm.toml is not read in its place')
+end subroutine test_toml_refused
 
 !> Checks: the settings that `--dump-settings` prints are a project file that gives the same settings, with
 !> lists, maps and file types on continuation lines.

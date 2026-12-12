@@ -25,7 +25,6 @@ type, public :: args_t
     !! The parsed command line.
     integer :: action = ACTION_RUN
     character(len=:), allocatable :: project_file
-    character(len=:), allocatable :: config             !! `--config`, not allocated if not given
     logical :: progress_lines = .false.                 !! `--progress-lines`
     type(option_t), allocatable :: options(:)
 end type args_t
@@ -37,9 +36,8 @@ function usage() result(text)
     character(len=:), allocatable :: text
     character, parameter :: NL = achar(10)
     text = 'usage: fdoc [options] [project_file]'//NL//NL// &
-           'Document a program or library written in modern Fortran. Command line options override'//NL// &
-           'those in the project file. Without one, settings come from an [extra.fdoc] or'//NL// &
-           '[extra.ford] table in fpm.toml, or from ford.md.'//NL//NL// &
+           'Document a program or library written in modern Fortran, as Markdown. Settings come from'//NL// &
+           'the project file, ford.md if none is given, and command line options override them.'//NL//NL// &
            '  -d, --src_dir DIR        directory of source files (repeatable; default ./src)'//NL// &
            '  -p, --page_dir DIR       directory of static pages'//NL// &
            '  -o, --output_dir DIR     output directory (default ./doc)'//NL// &
@@ -61,7 +59,6 @@ function usage() result(text)
            '  -q, --quiet              suppress normal output'//NL// &
            '      --progress-lines     report progress as lines for another program to read'//NL// &
            '      --debug              show details of fatal errors'//NL// &
-           '      --config TOML        other options, as TOML with ; between lines'//NL// &
            '      --dump-settings      print the settings, as in a project file, and stop'//NL// &
            '  -V, --version            print the version'//NL// &
            '  -h, --help               print this help'//NL
@@ -133,9 +130,6 @@ subroutine parse_args(args, parsed, stat, errmsg)
         case ('-e', '--extensions'); call valued('extensions', .true.)
         case ('-m', '--macro'); call valued('macro', .true.)
         case ('-I', '--include'); call valued('include', .true.)
-        case ('--config')
-            call take_value()
-            if (stat == 0) parsed%config = value
         case default
             call fail('unknown option: '//arg)
         end select

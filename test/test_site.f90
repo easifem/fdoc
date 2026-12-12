@@ -298,7 +298,7 @@ subroutine test_type_uses(error)
 end subroutine test_type_uses
 
 !> Checks: options from the command line count as much as those of the project file. An extension given
-!> with `--config` must reach the list of files to read, which is made by the checks.
+!> with `-e` must reach the list of files to read, which is made by the checks.
 subroutine test_late_options(error)
     type(error_type), allocatable, intent(out) :: error     !! the failure, if any
     character(len=*), parameter :: ROOT = 'build/test site late'
@@ -310,13 +310,13 @@ subroutine test_late_options(error)
     call remove_directory(ROOT)
     call make_directory(ROOT//'/src', stat)
     call write_whole_file(ROOT//'/ford.md', 'project: late'//NL//'src_dir: ./src'//NL//'output_dir: ./doc'//NL// &
-                          'preprocessor: fypp'//NL//'fpp_extensions: fypp'//NL//NL//'The project.'//NL, stat, errmsg)
+                          'extensions: f90'//NL//'fpp_extensions: fypp'//NL//NL//'The project.'//NL, stat, errmsg)
     call write_whole_file(ROOT//'/src/upper.F90', 'module upper'//NL//'end module upper'//NL, stat, errmsg)
     call check(error, stat, 0, 'the source')
     if (allocated(error)) return
     args(1)%s = '-q'
-    args(2)%s = '--config'
-    args(3)%s = 'fpp_extensions = ["fypp", "F90"]'
+    args(2)%s = '-e'
+    args(3)%s = 'F90'
     args(4)%s = ROOT//'/ford.md'
     call check(error, run_fdoc(args), 0, 'the run')
     if (allocated(error)) return

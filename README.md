@@ -67,9 +67,9 @@ For a program that shows the progress of fdoc, `--progress-lines` writes lines t
 [end] 3456 pages written to ./doc in 2.31 s
 ```
 
-The options are FORD's, including `-o`, `-d`, `-p`, `-g`, `-m`, `-I`, `-L`, `-q` and `--config`. Run `fdoc --help` for the full list. Command line options override the project's settings. fdoc uses every core unless `parallel` says otherwise.
+The options are FORD's, including `-o`, `-d`, `-p`, `-m`, `-I` and `-q`. Run `fdoc --help` for the full list. Command line options override the project's settings. fdoc uses every core unless `parallel` says otherwise.
 
-Without a project file, fdoc looks in the current directory for an `[extra.fdoc]` or `[extra.ford]` table in `fpm.toml`, and then for `ford.md`.
+Without a project file, fdoc reads `ford.md` in the current directory. Settings are not read from `fpm.toml` or any other TOML file.
 
 ### Markdown output
 
@@ -90,15 +90,6 @@ The settings can also go in the project file, like any other:
 project: My Project
 output_format: markdown
 output_dir: ./doc-md
-```
-
-Or in `fpm.toml`:
-
-```toml
-[extra.fdoc]
-project = "My Project"
-output_format = "markdown"
-output_dir = "./doc-md"
 ```
 
 Other options work as they do for a site, so `-d`, `-p`, `--exclude` and `display` choose what is documented in the same way.
@@ -149,21 +140,6 @@ graph: true
 
 The text of the front page, in Markdown.
 ```
-
-Or put everything in `fpm.toml`, and have no project file at all. fpm ignores what's under `[extra]`:
-
-```toml
-[extra.fdoc]
-project = "My Project"
-src_dir = ["./src"]
-output_dir = "./doc"
-display = ["public", "private"]
-source = true
-graph = true
-front_page_file = "README.md"
-```
-
-`front_page_file` names a Markdown file for the front page, relative to `fpm.toml`. To write the text there instead, use `front_page`. Both are specific to `[extra.fdoc]`, as FORD doesn't read that table. Its own `[extra.ford]` table also works.
 
 ### Doc comments
 
@@ -261,7 +237,7 @@ pixi run bench path/to/ford.md ...
 
 ## How it works
 
-1. **Settings** come from the project file or `fpm.toml`, with [TOML Fortran](https://github.com/toml-f/toml-f), and the command line.
+1. **Settings** come from the project file and the command line.
 2. **Files** are found, preprocessed if needed, and read.
 3. **Parsing** runs in parallel. [fformat](https://github.com/jacobwilliams/fformat) splits each file into tokens and statements and works out its structure, and fdoc reads the declarations and doc comments from those.
 4. **Linking** connects names across the project: `use` statements, inheritance, interfaces, bindings and calls.
@@ -296,7 +272,6 @@ File statements in parallel code go inside `!$omp critical (file_io)`. In libgfo
 | Package | Used for |
 |---|---|
 | [fformat](https://github.com/jacobwilliams/fformat) | Tokens, statements and structure of Fortran source |
-| [TOML Fortran](https://github.com/toml-f/toml-f) | Settings in `fpm.toml` |
 | [fregex](https://github.com/jacobwilliams/fregex) | Exclude patterns, through fformat |
 | OpenMP | Parallel parsing and rendering |
 | [rumdl](https://rumdl.dev) | Formatting Markdown output (optional, run as a separate program) |
