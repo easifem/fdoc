@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>copy_project_files &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_site.f90.html">fdoc_site.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_site.html">fdoc_site</a></div>
+<h1><span class="kind">subroutine</span>copy_project_files</h1>
+<div class="sig"><span class="k">subroutine</span> copy_project_files(<span class="intent attr-in" title="intent(in)">s</span>, <span class="intent attr-in" title="intent(in)">directory</span>, <span class="intent attr-in" title="intent(in)">pages</span>)</div>
+<div class="doc">
+<p>Copy the files of the project that pages refer to.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-s"><td class="name">s</td><td class="type">type(<a href="../type/settings_t.html">settings_t</a>)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the settings</p></td></tr>
+<tr id="variable-directory"><td class="name">directory</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the output directory</p></td></tr>
+<tr id="variable-pages"><td class="name">pages</td><td class="type">type(<a href="../type/page_t.html">page_t</a>)</td><td><span class="attr attr-in">in</span></td><td class="attributes"><span class="attr attr-dimension">dimension(:)</span></td><td><p>the static pages</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/copy_page_files.html">copy_page_files</a></li><li><a href="../proc/logo_name.html">logo_name</a></li><li><a href="../proc/copy_file.html">copy_file</a></li><li><a href="../proc/warn.html">warn</a></li><li><a href="https://jacobwilliams.github.io/fformat/proc/is_directory.html">is_directory</a></li><li><a href="../proc/remove_directory.html">remove_directory</a></li><li><a href="../proc/copy_path.html">copy_path</a></li></ul>
+<div class="graph"><svg width="805pt" height="247pt"
+ viewBox="0 0 805 247" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 242.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/copy_project_files.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-139.6" width="118.5" height="21.6"/><text x="59.2" y="-124.1">copy_project_files</text></a><a href="../proc/copy_page_files.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="154.5" y="-178.6" width="108.4" height="21.6"/><text x="208.6" y="-163.1">copy_page_files</text></a><path d="M104.5,-140.5C120.9,-144.9 139.7,-149.8 156.8,-154.3"/><polygon fill="#8a93a5" points="156.1,-156.7 163.5,-156.1 157.4,-152"/><a href="../proc/logo_name.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="169.3" y="-100.6" width="78.7" height="21.6"/><text x="208.6" y="-85.1">logo_name</text></a><path d="M104.5,-117.1C122.3,-112.4 142.8,-107 160.8,-102.2"/><polygon fill="#8a93a5" points="161.3,-104.6 167.5,-100.4 160.1,-99.8"/><a href="../proc/copy_file.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="456.2" y="-139.6" width="65.7" height="21.6"/><text x="489" y="-124.1">copy_file</text></a><path d="M348.2,-128.8C381.4,-124.3 419.5,-124.7 447.6,-125.9"/><polygon fill="#8a93a5" points="447.3,-128.4 454.4,-126.3 447.5,-123.5"/><a href="../proc/warn.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="181.6" y="-60.6" width="54" height="21.6"/><text x="208.6" y="-45.1">warn</text></a><path d="M76.7,-117.1C95,-104.4 125.9,-83.9 154.5,-69.8 160.4,-66.8 166.9,-64.1 173.3,-61.6"/><polygon fill="#8a93a5" points="174.1,-63.9 179.8,-59.1 172.4,-59.3"/><a href="https://jacobwilliams.github.io/fformat/proc/is_directory.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="448.6" y="-61.6" width="80.9" height="21.6"/><text x="489" y="-46.1">is_directory</text></a><path d="M119.4,-133.4C177.5,-136.8 268.3,-139.3 346.2,-128.8"/><path d="M348.2,-128.8C370.6,-125.2 376.8,-122.6 395.6,-109.8 414.8,-96.7 412.2,-84.6 431.6,-71.8 435.1,-69.5 438.9,-67.4 442.8,-65.5"/><polygon fill="#8a93a5" points="443.7,-67.8 449,-62.7 441.6,-63.3"/><a href="../proc/remove_directory.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="431.6" y="-217.6" width="114.8" height="21.6"/><text x="489" y="-202.1">remove_directory</text></a><path d="M209.6,-206.8C281.9,-219.3 366.4,-216.9 423.1,-213"/><polygon fill="#8a93a5" points="423,-215.5 429.8,-212.5 422.6,-210.6"/><a href="../proc/copy_path.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="310" y="-178.6" width="74.4" height="21.6"/><text x="347.2" y="-163.1">copy_path</text></a><path d="M74.6,-140.4C99.6,-159.8 154,-197.6 207.6,-206.8"/><path d="M209.6,-206.8C248.7,-213.5 292.6,-196.4 319.8,-182.7"/><polygon fill="#8a93a5" points="320.6,-185.1 325.7,-179.7 318.4,-180.7"/><path d="M263.2,-167.8C275.8,-167.8 289.2,-167.8 301.4,-167.8"/><polygon fill="#8a93a5" points="301.1,-170.3 308.1,-167.8 301.1,-165.4"/><a href="../proc/last_separator.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="298.8" y="-100.6" width="96.8" height="21.6"/><text x="347.2" y="-85.1">last_separator</text></a><path d="M248.4,-89.8C261.5,-89.8 276.3,-89.8 290.4,-89.8"/><polygon fill="#8a93a5" points="290.1,-92.3 297.1,-89.8 290.1,-87.4"/><a href="../proc/is_windows.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="715.9" y="-196.6" width="80.9" height="21.6"/><text x="756.4" y="-181.1">is_windows</text></a><path d="M517.7,-117.5C552.1,-104.1 609,-84.2 630.2,-89.8"/><a href="../proc/run_command.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="582.4" y="-158.6" width="97.5" height="21.6"/><text x="631.2" y="-143.1">run_command</text></a><path d="M522.2,-133.2C537.5,-135.2 556.3,-137.8 573.9,-140.2"/><polygon fill="#8a93a5" points="573.2,-142.5 580.4,-141.1 573.8,-137.7"/><a href="../proc/quoted_path.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="587.8" y="-236.6" width="86.7" height="21.6"/><text x="631.2" y="-221.1">quoted_path</text></a><path d="M506.1,-139.9C530.9,-157.1 578.5,-190.1 607,-209.8"/><polygon fill="#8a93a5" points="605.5,-211.7 612.6,-213.6 608.2,-207.6"/><a href="../proc/draw.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="320.2" y="-41.6" width="54" height="21.6"/><text x="347.2" y="-26.1">draw</text></a><path d="M236,-46.1C257.5,-43.1 288.1,-38.9 311.6,-35.6"/><polygon fill="#8a93a5" points="311.9,-38.1 318.5,-34.7 311.2,-33.2"/><path d="M546.6,-202.3C594.4,-198.5 662,-193.2 707.2,-189.6"/><polygon fill="#8a93a5" points="707.3,-192.1 714.1,-189.1 707,-187.2"/><path d="M516.7,-195.6C539.2,-186.1 571.6,-172.5 596,-162.2"/><polygon fill="#8a93a5" points="596.7,-164.6 602.2,-159.6 594.8,-160"/><path d="M546.6,-214.5C557.4,-215.9 568.6,-217.5 579.2,-218.9"/><polygon fill="#8a93a5" points="578.8,-221.3 586.1,-219.8 579.5,-216.5"/><path d="M384.6,-157.7C404.1,-152.2 428.1,-145.5 448.1,-139.9"/><polygon fill="#8a93a5" points="448.6,-142.3 454.6,-138.1 447.2,-137.6"/><path d="M376.1,-156.6C383,-152.9 390,-148.3 395.6,-142.8 419.6,-119 406.8,-98.8 431.6,-75.8 435.7,-72 440.5,-68.7 445.5,-65.8"/><polygon fill="#8a93a5" points="446.5,-68.1 451.7,-62.7 444.3,-63.7"/><path d="M372.6,-156.5C380.2,-152.6 388.5,-147.9 395.6,-142.8 413.5,-130 411.6,-117.9 431.6,-108.8 512.3,-72.2 544.5,-67.1 630.2,-89.8"/><path d="M632.2,-89.8C679.2,-102 720.7,-144.2 741.4,-168.3"/><polygon fill="#8a93a5" points="739.4,-169.7 745.7,-173.5 743.1,-166.6"/><path d="M384.8,-165.2C432.8,-161.8 517.7,-155.8 573.9,-151.8"/><polygon fill="#8a93a5" points="574,-154.2 580.8,-151.3 573.7,-149.4"/><path d="M359.1,-179C373.9,-193.3 402,-217.4 431.6,-226.8 480,-242.2 538.5,-239.5 579.4,-234.5"/><polygon fill="#8a93a5" points="579.5,-237 586.1,-233.6 578.8,-232.1"/><path d="M666.8,-214.6C681.2,-209.9 698.1,-204.4 713.2,-199.5"/><polygon fill="#8a93a5" points="713.6,-201.9 719.5,-197.4 712.1,-197.3"/><a href="../proc/quoted.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="729.3" y="-236.6" width="54.2" height="21.6"/><text x="756.4" y="-221.1">quoted</text></a><path d="M674.9,-225.8C689.8,-225.8 706.2,-225.8 720.4,-225.8"/><polygon fill="#8a93a5" points="720.3,-228.3 727.3,-225.8 720.3,-223.4"/><a href="../proc/bar_text.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="458.3" y="-21.6" width="61.4" height="21.6"/><text x="489" y="-6.1">bar_text</text></a><path d="M374.5,-27C395.7,-24 425.9,-19.7 449.8,-16.3"/><polygon fill="#8a93a5" points="449.9,-18.7 456.4,-15.3 449.2,-13.9"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/write_markdown_site.html">write_markdown_site</a></li><li><a href="../proc/write_site.html">write_site</a></li></ul>
+<div class="graph"><svg width="389pt" height="70pt"
+ viewBox="0 0 389 70" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 65.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/copy_project_files.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-41.6" width="118.5" height="21.6"/><text x="59.2" y="-26.1">copy_project_files</text></a><a href="../proc/write_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="188.1" y="-61.6" width="69.3" height="21.6"/><text x="222.7" y="-46.1">write_site</text></a><path d="M187.9,-46.6C170.3,-44.4 148.2,-41.7 127.4,-39.1"/><polygon fill="#8a93a5" points="127.9,-36.7 120.7,-38.3 127.3,-41.6"/><a href="../proc/write_markdown_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="154.5" y="-21.6" width="136.5" height="21.6"/><text x="222.7" y="-6.1">write_markdown_site</text></a><path d="M154.2,-19.2C145.4,-20.3 136.4,-21.4 127.6,-22.5"/><polygon fill="#8a93a5" points="127.4,-20 120.8,-23.3 128,-24.9"/><a href="../proc/run.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="327" y="-41.6" width="54" height="21.6"/><text x="354" y="-26.1">run</text></a><path d="M326.5,-34.9C309,-37.6 285.8,-41.2 265.9,-44.3"/><polygon fill="#8a93a5" points="265.6,-41.8 259,-45.3 266.3,-46.7"/><path d="M326.5,-26.7C318.4,-25.5 309.1,-24 299.4,-22.5"/><polygon fill="#8a93a5" points="300.1,-20.1 292.8,-21.5 299.3,-25"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> copy_project_files(s, directory, pages)
+    <span class="k">type</span>(settings_t), <span class="k">intent</span>(in) :: s           <span class="d">!! the settings</span>
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: directory   <span class="d">!! the output directory</span>
+    <span class="k">type</span>(page_t), <span class="k">intent</span>(in) :: pages(:)        <span class="d">!! the static pages</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: name
+    <span class="k">integer</span> :: status
+
+    <span class="k">call</span> copy_page_files(s, directory, pages)
+    <span class="k">call</span> logo_name(s, name)
+    <span class="k">if</span> (<span class="k">len</span>(name) &gt; <span class="n">0</span>) <span class="k">then</span>
+        <span class="k">call</span> copy_file(s%logo, directory//<span class="s">'/'</span>//name, status)
+    <span class="k">else</span> <span class="k">if</span> (<span class="k">allocated</span>(s%logo)) <span class="k">then</span>
+        <span class="k">call</span> warn(<span class="s">'the logo '</span>//s%logo//<span class="s">' was not found, so the main page has none'</span>)
+    <span class="k">end</span> <span class="k">if</span>
+    <span class="k">if</span> (<span class="k">allocated</span>(s%media_dir)) <span class="k">then</span>
+        <span class="k">if</span> (is_directory(s%media_dir)) <span class="k">then</span>
+            <span class="k">call</span> remove_directory(directory//<span class="s">'/media'</span>)
+            <span class="k">call</span> copy_path(s%media_dir, directory//<span class="s">'/media'</span>, status)
+        <span class="k">end</span> <span class="k">if</span>
+    <span class="k">end</span> <span class="k">if</span>
+<span class="k">end</span> <span class="k">subroutine</span> copy_project_files</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

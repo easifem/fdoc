@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fence_length &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_markdown.f90.html">fdoc_markdown.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_markdown.html">fdoc_markdown</a></div>
+<h1><span class="kind">function</span>fence_length<span class="attr attr-pure" title="Has no side effects">pure</span><span class="attr attr-private">private</span></h1>
+<div class="sig"><span class="k">pure</span> integer <span class="k">function</span> fence_length(<span class="intent attr-in" title="intent(in)">line</span>)</div>
+<div class="doc">
+<p>The length of the code fence that <code>line</code> starts with, or 0.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-line"><td class="name">line</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the line</p></td></tr>
+</tbody>
+</table>
+<h2 id="result">Result</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-fence_length"><td class="name">fence_length</td><td class="type">integer</td><td class="attributes"></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/markdown_to_markdown.html">markdown_to_markdown</a></li><li><a href="../proc/stash_fenced_code.html">stash_fenced_code</a></li></ul>
+<div class="graph"><svg width="826pt" height="190pt"
+ viewBox="0 0 826 190" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 185.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/fence_length.html" fill="white" stroke="none"><rect fill="#0b7285" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-81.6" width="88.9" height="21.6"/><text x="44.4" y="-66.1">fence_length</text></a><a href="../proc/markdown_to_markdown.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="124.9" y="-61.6" width="159.6" height="21.6"/><text x="204.7" y="-46.1">markdown_to_markdown</text></a><path d="M124.5,-60.8C115.5,-61.9 106.5,-63.1 97.9,-64.2"/><polygon fill="#8a93a5" points="97.6,-61.7 91,-65 98.3,-66.6"/><a href="../proc/stash_fenced_code.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="141.1" y="-101.6" width="127.2" height="21.6"/><text x="204.7" y="-86.1">stash_fenced_code</text></a><path d="M140.7,-82.8C126.5,-81.1 111.7,-79.2 98,-77.4"/><polygon fill="#8a93a5" points="98.5,-75 91.2,-76.6 97.8,-79.9"/><a href="../proc/render_text.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="501.3" y="-61.6" width="80.2" height="21.6"/><text x="541.4" y="-46.1">render_text</text></a><path d="M501,-50.8C450.3,-50.8 360.7,-50.8 293.4,-50.8"/><polygon fill="#8a93a5" points="293.5,-48.4 286.5,-50.8 293.5,-53.3"/><a href="../proc/markdown_to_html.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="320.5" y="-101.6" width="124.2" height="21.6"/><text x="382.6" y="-86.1">markdown_to_html</text></a><path d="M500.8,-60.9C481.1,-65.9 457,-72.1 435.8,-77.5"/><polygon fill="#8a93a5" points="435.5,-75 429.3,-79.1 436.7,-79.8"/><path d="M320.1,-90.8C306.2,-90.8 291.3,-90.8 277,-90.8"/><polygon fill="#8a93a5" points="277.2,-88.4 270.2,-90.8 277.2,-93.3"/><a href="../proc/run.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="656.2" y="-101.6" width="54" height="21.6"/><text x="683.2" y="-86.1">run</text></a><path d="M655.9,-83.3C637.3,-78 611.8,-70.7 589.7,-64.4"/><polygon fill="#8a93a5" points="590.6,-62.1 583.2,-62.5 589.3,-66.8"/><a href="../proc/render_entity.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="638.1" y="-61.6" width="90.3" height="21.6"/><text x="683.2" y="-46.1">render_entity</text></a><path d="M637.6,-50.8C622.5,-50.8 605.5,-50.8 590.2,-50.8"/><polygon fill="#8a93a5" points="590.4,-48.4 583.4,-50.8 590.4,-53.3"/><a href="../proc/read_page.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="644.9" y="-21.6" width="76.6" height="21.6"/><text x="683.2" y="-6.1">read_page</text></a><path d="M644.7,-21.5C627.8,-26.4 607.5,-32.2 589.5,-37.3"/><polygon fill="#8a93a5" points="588.9,-34.9 582.9,-39.2 590.3,-39.6"/><a href="../proc/markdown_list.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="492.6" y="-181.6" width="97.5" height="21.6"/><text x="541.4" y="-166.1">markdown_list</text></a><path d="M502.6,-159.6C495.2,-157 487.6,-154 480.7,-150.8 453.8,-138.2 425.1,-119.8 406,-106.7"/><polygon fill="#8a93a5" points="407.5,-104.8 400.4,-102.8 404.7,-108.8"/><a href="../proc/stash_html_blocks.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="480.7" y="-141.6" width="121.3" height="21.6"/><text x="541.4" y="-126.1">stash_html_blocks</text></a><path d="M496.3,-119.6C477.5,-114.8 455.5,-109.1 435.9,-104.1"/><polygon fill="#8a93a5" points="436.5,-101.8 429.1,-102.4 435.3,-106.5"/><a href="../proc/render_footnotes.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="485" y="-101.6" width="112.7" height="21.6"/><text x="541.4" y="-86.1">render_footnotes</text></a><path d="M484.7,-90.8C474.5,-90.8 463.8,-90.8 453.3,-90.8"/><polygon fill="#8a93a5" points="453.5,-88.4 446.5,-90.8 453.5,-93.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="764.3" y="-61.6" width="54" height="21.6"/><text x="791.3" y="-46.1" fill="white">...</text><path stroke-dasharray="5,2" d="M764.1,-50.8C755.8,-50.8 746.4,-50.8 737,-50.8"/><polygon fill="#8a93a5" points="737.2,-48.4 730.2,-50.8 737.2,-53.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="764.3" y="-21.6" width="54" height="21.6"/><text x="791.3" y="-6.1" fill="white">...</text><path stroke-dasharray="5,2" d="M764.1,-10.8C753.8,-10.8 741.7,-10.8 730.1,-10.8"/><polygon fill="#8a93a5" points="730.3,-8.4 723.3,-10.8 730.3,-13.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> fence_length(line)
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: line    <span class="d">!! the line</span>
+    <span class="k">character</span> :: c
+
+    fence_length = <span class="n">0</span>
+    <span class="k">if</span> (<span class="k">len</span>(line) &lt; <span class="n">3</span>) <span class="k">return</span>
+    c = line(<span class="n">1</span>:<span class="n">1</span>)
+    <span class="k">if</span> (c /= <span class="s">'`'</span> <span class="k">.and.</span> c /= <span class="s">'~'</span>) <span class="k">return</span>
+    fence_length = <span class="k">verify</span>(line//<span class="s">' '</span>, c) - <span class="n">1</span>
+    <span class="k">if</span> (fence_length &lt; <span class="n">3</span>) fence_length = <span class="n">0</span>
+<span class="k">end</span> <span class="k">function</span> fence_length</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

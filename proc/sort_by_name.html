@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sort_by_name &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_site.f90.html">fdoc_site.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_site.html">fdoc_site</a></div>
+<h1><span class="kind">subroutine</span>sort_by_name<span class="attr attr-private">private</span></h1>
+<div class="sig"><span class="k">subroutine</span> sort_by_name(<span class="intent attr-in" title="intent(in)">list</span>, <span class="intent attr-inout" title="intent(inout)">ids</span>)</div>
+<div class="doc">
+<p>Put <code>ids</code>, if there are any, in the order of their names.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-list"><td class="name">list</td><td class="type">type(<a href="../type/entity_list_t.html">entity_list_t</a>)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the entities</p></td></tr>
+<tr id="variable-ids"><td class="name">ids</td><td class="type">integer</td><td><span class="attr attr-inout">inout</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span><span class="attr attr-dimension">dimension(:)</span></td><td><p>the entities to sort</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="https://jacobwilliams.github.io/fformat/proc/lowercase.html">lowercase</a></li></ul>
+<div class="graph"><svg width="214pt" height="30pt"
+ viewBox="0 0 214 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/sort_by_name.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="96.8" height="21.6"/><text x="48.4" y="-6.1">sort_by_name</text></a><a href="https://jacobwilliams.github.io/fformat/proc/lowercase.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="132.8" y="-21.6" width="72.9" height="21.6"/><text x="169.2" y="-6.1">lowercase</text></a><path d="M97.7,-10.8C106.4,-10.8 115.4,-10.8 124,-10.8"/><polygon fill="#8a93a5" points="123.8,-13.3 130.8,-10.8 123.8,-8.4"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/find_type_uses.html">find_type_uses</a></li><li><a href="../proc/neighbour_chips.html">neighbour_chips</a></li><li><a href="../proc/type_tree.html">type_tree</a></li></ul>
+<div class="graph"><svg width="652pt" height="110pt"
+ viewBox="0 0 652 110" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 105.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/sort_by_name.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-61.6" width="96.8" height="21.6"/><text x="48.4" y="-46.1">sort_by_name</text></a><a href="../proc/neighbour_chips.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="132.8" y="-101.6" width="109.8" height="21.6"/><text x="187.7" y="-86.1">neighbour_chips</text></a><path d="M148.1,-79.6C132.4,-75 114.1,-69.7 97.6,-64.8"/><polygon fill="#8a93a5" points="98.5,-62.6 91.1,-62.9 97.1,-67.3"/><a href="../proc/find_type_uses.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="136.8" y="-21.6" width="101.9" height="21.6"/><text x="187.7" y="-6.1">find_type_uses</text></a><path d="M148.1,-22C132.4,-26.6 114.1,-31.9 97.6,-36.8"/><polygon fill="#8a93a5" points="97.1,-34.3 91.1,-38.7 98.5,-39"/><a href="../proc/type_tree.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="153.4" y="-61.6" width="68.6" height="21.6"/><text x="187.7" y="-46.1">type_tree</text></a><path d="M153.1,-50.8C138.9,-50.8 122,-50.8 105.9,-50.8"/><polygon fill="#8a93a5" points="106.2,-48.4 99.2,-50.8 106.2,-53.3"/><a href="../proc/graph_sections.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="278.6" y="-101.6" width="102.6" height="21.6"/><text x="329.9" y="-86.1">graph_sections</text></a><path d="M278.3,-90.8C269.6,-90.8 260.5,-90.8 251.5,-90.8"/><polygon fill="#8a93a5" points="251.5,-88.4 244.5,-90.8 251.5,-93.3"/><a href="../proc/prepare_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="286.5" y="-21.6" width="86.7" height="21.6"/><text x="329.9" y="-6.1">prepare_site</text></a><path d="M286,-10.8C273.8,-10.8 260.2,-10.8 247.1,-10.8"/><polygon fill="#8a93a5" points="247.1,-8.4 240.1,-10.8 247.1,-13.3"/><a href="../proc/list_page.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="296.7" y="-61.6" width="66.4" height="21.6"/><text x="329.9" y="-46.1">list_page</text></a><path d="M296.4,-50.8C276.7,-50.8 251.5,-50.8 230.5,-50.8"/><polygon fill="#8a93a5" points="230.5,-48.4 223.5,-50.8 230.5,-53.3"/><a href="../proc/entity_page.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="444.6" y="-101.6" width="81.6" height="21.6"/><text x="485.4" y="-86.1">entity_page</text></a><path d="M444.5,-90.8C427.8,-90.8 408.2,-90.8 389.9,-90.8"/><polygon fill="#8a93a5" points="390.1,-88.4 383.1,-90.8 390.1,-93.3"/><a href="../proc/write_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="450.8" y="-61.6" width="69.3" height="21.6"/><text x="485.4" y="-46.1">write_site</text></a><path d="M450.3,-41.9C430.2,-36.7 404.3,-29.9 381.8,-24.1"/><polygon fill="#8a93a5" points="382.5,-21.7 375.1,-22.3 381.3,-26.5"/><path d="M450.3,-50.8C427.2,-50.8 396.4,-50.8 371.9,-50.8"/><polygon fill="#8a93a5" points="372,-48.4 365,-50.8 372,-53.3"/><a href="../proc/write_markdown_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="417.2" y="-21.6" width="136.5" height="21.6"/><text x="485.4" y="-6.1">write_markdown_site</text></a><path d="M417.1,-10.8C405.2,-10.8 393.1,-10.8 381.9,-10.8"/><polygon fill="#8a93a5" points="381.9,-8.4 374.9,-10.8 381.9,-13.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="589.7" y="-101.6" width="54" height="21.6"/><text x="616.7" y="-86.1" fill="white">...</text><path stroke-dasharray="5,2" d="M589.2,-90.8C573.6,-90.8 553.3,-90.8 534.9,-90.8"/><polygon fill="#8a93a5" points="535.1,-88.4 528.1,-90.8 535.1,-93.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="589.7" y="-61.6" width="54" height="21.6"/><text x="616.7" y="-46.1" fill="white">...</text><path stroke-dasharray="5,2" d="M589.2,-50.8C571.7,-50.8 548.5,-50.8 528.5,-50.8"/><polygon fill="#8a93a5" points="528.7,-48.4 521.7,-50.8 528.7,-53.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="589.7" y="-21.6" width="54" height="21.6"/><text x="616.7" y="-6.1" fill="white">...</text><path stroke-dasharray="5,2" d="M589.2,-10.8C581.2,-10.8 572,-10.8 562.4,-10.8"/><polygon fill="#8a93a5" points="562.5,-8.4 555.5,-10.8 562.5,-13.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> sort_by_name(list, ids)
+    <span class="k">type</span>(entity_list_t), <span class="k">intent</span>(in) :: list         <span class="d">!! the entities</span>
+    <span class="k">integer</span>, <span class="k">allocatable</span>, <span class="k">intent</span>(inout) :: ids(:)   <span class="d">!! the entities to sort</span>
+    <span class="k">integer</span> :: k, j, <span class="k">value</span>
+
+    <span class="k">if</span> (<span class="k">.not.</span> <span class="k">allocated</span>(ids)) <span class="k">return</span>
+    <span class="k">do</span> k = <span class="n">2</span>, <span class="k">size</span>(ids)
+        <span class="k">value</span> = ids(k)
+        j = k - <span class="n">1</span>
+        <span class="k">do</span> <span class="k">while</span> (j &gt;= <span class="n">1</span>)
+            <span class="k">if</span> (lowercase(list%box(ids(j))%e%name) &lt;= lowercase(list%box(<span class="k">value</span>)%e%name)) <span class="k">exit</span>
+            ids(j + <span class="n">1</span>) = ids(j)
+            j = j - <span class="n">1</span>
+        <span class="k">end</span> <span class="k">do</span>
+        ids(j + <span class="n">1</span>) = <span class="k">value</span>
+    <span class="k">end</span> <span class="k">do</span>
+<span class="k">end</span> <span class="k">subroutine</span> sort_by_name</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

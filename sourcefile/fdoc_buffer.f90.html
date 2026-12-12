@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fdoc_buffer.f90 &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a class="here" href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><ul data-list="files"></ul>
+<h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<h1><span class="kind">file</span>fdoc_buffer.f90</h1>
+<h2 id="contents">Contents</h2>
+<div class="item" id="module-fdoc_buffer"><h3><a href="../module/fdoc_buffer.html">fdoc_buffer</a><span class="attr attr-private">private</span></h3>
+<p>Building text piece by piece, without functions returning deferred-length strings, so that it can be
+used in parallel regions (see <code>example/slen_race.f90</code>).</p>
+</div>
+<h2 id="files-that-depend-on-this-one">Files that depend on this one</h2>
+<div class="graph"><svg width="1262pt" height="552pt"
+ viewBox="0 0 1262 552" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 548.2)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../sourcefile/fdoc_buffer.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-398.8" width="101.1" height="21.6"/><text x="50.6" y="-383.3">fdoc_buffer.f90</text></a><a href="../sourcefile/fdoc_assets.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="137.1" y="-474.8" width="105.5" height="21.6"/><text x="189.9" y="-459.3">fdoc_assets.f90</text></a><path d="M168.6,-452.8C145.2,-439.9 106.7,-418.5 80.3,-403.9"/><polygon fill="#8a93a5" points="81.4,-401.7 74.1,-400.5 79.1,-406"/><a href="../sourcefile/fdoc_fypp.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="143.6" y="-320.8" width="92.5" height="21.6"/><text x="189.9" y="-305.3">fdoc_fypp.f90</text></a><path d="M169.2,-321.2C145.6,-334.6 105.9,-357.1 79.2,-372.3"/><polygon fill="#8a93a5" points="78.3,-370 73.4,-375.6 80.7,-374.3"/><a href="../sourcefile/fdoc_generics.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="436.3" y="-437.8" width="117" height="21.6"/><text x="494.8" y="-422.3">fdoc_generics.f90</text></a><path d="M435.9,-428.9C406.5,-429.4 370.2,-429.2 337.7,-427"/><a href="../sourcefile/fdoc_urls.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="292.3" y="-320.8" width="88.8" height="21.6"/><text x="336.7" y="-305.3">fdoc_urls.f90</text></a><path d="M478.9,-415.8C451,-394.9 391.3,-350.2 359.2,-326.1"/><polygon fill="#8a93a5" points="360.7,-324.2 353.6,-321.9 357.8,-328.1"/><a href="../sourcefile/fdoc_graphs.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="594.7" y="-397.8" width="107.6" height="21.6"/><text x="648.6" y="-382.3">fdoc_graphs.f90</text></a><path d="M594.4,-390.1C550.4,-393.1 486.3,-398.5 430.9,-407 389,-413.4 380,-429.9 337.7,-427"/><path d="M335.7,-427C269.3,-421.2 257.4,-384.3 190.9,-388"/><path d="M634.9,-375.7C610.1,-354.9 552.8,-312.3 495.8,-310"/><a href="../sourcefile/fdoc_project.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="441.4" y="-252.8" width="106.9" height="21.6"/><text x="494.8" y="-237.3">fdoc_project.f90</text></a><path d="M637.2,-375.8C620.9,-358.3 588.2,-323.6 558.7,-296 544.9,-283 528.7,-269.1 516.2,-258.7"/><polygon fill="#8a93a5" points="517.7,-256.8 510.8,-254.2 514.6,-260.6"/><a href="../sourcefile/fdoc_highlight.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="278.6" y="-398.8" width="116.3" height="21.6"/><text x="336.7" y="-383.3">fdoc_highlight.f90</text></a><path d="M278.2,-386.3C251.6,-385.9 219.6,-386.1 190.9,-388"/><a href="../sourcefile/fdoc_markdown.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="430.9" y="-359.8" width="127.9" height="21.6"/><text x="494.8" y="-344.3">fdoc_markdown.f90</text></a><path d="M430.4,-352.3C387.4,-355.1 329.4,-360 278.6,-368 239.1,-374.2 230.8,-385.4 190.9,-388"/><path d="M448.7,-360.3C430.6,-364.8 409.7,-370 391,-374.7"/><polygon fill="#8a93a5" points="390.5,-372.3 384.3,-376.4 391.6,-377.1"/><a href="../sourcefile/fdoc_site.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="877.7" y="-396.8" width="88.1" height="21.6"/><text x="921.7" y="-381.3">fdoc_site.f90</text></a><path d="M335.7,-540C244.6,-529.8 214.9,-532.6 137.1,-484 105.1,-464 78.1,-428.5 63.4,-406.8"/><polygon fill="#8a93a5" points="65.5,-405.4 59.6,-401 61.4,-408.1"/><path d="M900.7,-397.2C827.1,-437.2 563.9,-568.8 337.7,-540"/><path d="M335.7,-540C286.3,-534.4 236.6,-500.8 210.2,-480.2"/><polygon fill="#8a93a5" points="211.9,-478.4 204.9,-476 208.8,-482.3"/><path d="M789,-387C749.6,-385 741.4,-400.6 702.4,-407 655.7,-414.6 602.7,-419.7 562,-422.8"/><polygon fill="#8a93a5" points="561.8,-420.4 555,-423.3 562.2,-425.2"/><path d="M789,-387C763.5,-385.7 735.3,-385.5 711,-385.6"/><polygon fill="#8a93a5" points="711.1,-383.2 704.1,-385.7 711.1,-388.1"/><path d="M789,-387C746.7,-384.5 743.1,-415.1 702.4,-427 586.3,-461.1 543.3,-491.7 430.9,-447 410.4,-438.9 413.3,-425.1 394.9,-413 389.1,-409.2 382.7,-405.7 376.2,-402.6"/><polygon fill="#8a93a5" points="377.5,-400.5 370.1,-399.9 375.5,-405"/><path d="M789,-387C722,-380.3 563.1,-312.8 495.8,-310"/><a href="../sourcefile/fdoc_pages.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="738.4" y="-358.8" width="103.3" height="21.6"/><text x="790" y="-343.3">fdoc_pages.f90</text></a><path d="M882.2,-374.7C868.1,-370.6 852,-365.8 837.2,-361.5"/><polygon fill="#8a93a5" points="838.1,-359.2 830.7,-359.6 836.7,-363.9"/><path d="M877.5,-387.8C852.2,-388.5 819.8,-388.7 791,-387"/><path d="M789,-387C765,-385.6 754.9,-385.5 738.4,-368 701.1,-328.4 739.9,-290.4 702.4,-251 685.2,-233 673,-240.5 649.6,-232"/><a href="../sourcefile/fdoc_site_markdown.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="1001.8" y="-164.8" width="155.3" height="21.6"/><text x="1079.5" y="-149.3">fdoc_site_markdown.f90</text></a><path d="M1028.4,-142.7C997.8,-135.6 957.8,-125.8 922.7,-116"/><path d="M920.7,-116C732.2,-63.2 691.6,0 495.8,0 495.8,0 495.8,0 335.7,0 151.2,0 73.5,-289.1 55.7,-368.2"/><polygon fill="#8a93a5" points="53.3,-367.5 54.2,-374.9 58.1,-368.6"/><path d="M1074.8,-165.2C1063.5,-198.6 1026,-299.1 965.8,-361 962.4,-364.5 958.4,-367.7 954.3,-370.5"/><polygon fill="#8a93a5" points="953.1,-368.3 948.5,-374.1 955.7,-372.5"/><path d="M920.7,-116C909.3,-113 506,-91 495.8,-97"/><path d="M1074.7,-165C1061.3,-202.2 1012,-321.5 922.7,-347"/><path d="M920.7,-347C898.4,-353.4 872.9,-354.8 850.6,-354.2"/><polygon fill="#8a93a5" points="850.7,-351.7 843.6,-353.9 850.5,-356.6"/><path d="M1001.6,-152.1C976.4,-152 948.4,-152.4 922.7,-154"/><path d="M308.1,-321.2C298.6,-325.3 288,-330.1 278.6,-335 238.1,-356 236.3,-385 190.9,-388"/><path d="M188.9,-388C163.1,-389.7 134.6,-390 110.3,-389.7"/><polygon fill="#8a93a5" points="110.4,-387.3 103.3,-389.6 110.3,-392.2"/><a href="../sourcefile/fdoc_input.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="288.7" y="-261.8" width="96.1" height="21.6"/><text x="336.7" y="-246.3">fdoc_input.f90</text></a><path d="M308.1,-262.2C284.9,-271.7 251.4,-285.3 226.2,-295.6"/><polygon fill="#8a93a5" points="225.3,-293.3 219.7,-298.2 227.2,-297.9"/><a href="../sourcefile/fdoc.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="1193.1" y="-164.8" width="60.7" height="21.6"/><text x="1223.4" y="-149.3">fdoc.f90</text></a><path d="M1078.5,-347C892.4,-458 803.8,-463.8 594.7,-407 565.1,-399 535.3,-379.5 516.2,-365.4"/><polygon fill="#8a93a5" points="517.7,-363.5 510.7,-361.2 514.8,-367.4"/><path d="M1078.5,-347C1046.6,-365.5 1006.1,-375.3 974.4,-380.5"/><polygon fill="#8a93a5" points="974.2,-378 967.7,-381.5 975,-382.9"/><path d="M1192.7,-154C1184.6,-154 1175.5,-154 1166,-154"/><polygon fill="#8a93a5" points="1166.1,-151.6 1159.1,-154 1166.1,-156.5"/><path d="M1192.7,-143.2C1164.4,-133.6 1120.1,-120.1 1080.5,-115"/><path d="M1078.5,-115C1007.9,-105.8 991.1,-97.5 922.7,-78"/><path d="M920.7,-78C739,-26.1 657.2,1.4 495.8,-97"/><path d="M493.8,-97C417.8,-143.2 455.2,-205.6 394.9,-271 386.6,-280 375.8,-288.1 365.8,-294.5"/><polygon fill="#8a93a5" points="364.7,-292.3 360.1,-298 367.3,-296.4"/><a href="../sourcefile/fdoc_docs.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="600.9" y="-281.8" width="95.3" height="21.6"/><text x="648.6" y="-266.3">fdoc_docs.f90</text></a><path d="M1218.1,-165.2C1204,-199.4 1156.7,-302.6 1080.5,-347"/><path d="M1078.5,-347C1070.4,-351.7 818.7,-303.8 704.7,-281.7"/><polygon fill="#8a93a5" points="705.3,-279.3 697.9,-280.4 704.3,-284.1"/><path d="M1078.5,-347C1018.7,-381.8 989.3,-328 922.7,-347"/><a href="../sourcefile/fdoc_output.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="596.6" y="-87.8" width="104" height="21.6"/><text x="648.6" y="-72.3">fdoc_output.f90</text></a><path d="M920.7,-78C849.9,-59.5 765.1,-63.1 709.4,-68.8"/><polygon fill="#8a93a5" points="709.2,-66.3 702.5,-69.5 709.8,-71.2"/><path d="M1078.5,-115C1043.7,-110.5 1035.9,-125.5 1001.8,-134 966.6,-142.8 958.9,-151.8 922.7,-154"/><path d="M920.7,-154C775.9,-162.9 731.9,-125.5 594.7,-173 562.9,-184.1 531.9,-208.5 513.4,-225.2"/><polygon fill="#8a93a5" points="511.7,-223.3 508.2,-229.9 515,-227"/><path d="M630.7,-282.2C613.1,-293.5 584.7,-311.2 558.7,-324 551.2,-327.7 542.9,-331.4 534.9,-334.6"/><polygon fill="#8a93a5" points="534,-332.3 528.4,-337.2 535.8,-336.9"/><path d="M622.6,-282.2C592.9,-294.4 541.6,-311.9 495.8,-310"/><path d="M493.8,-310C459.2,-308.6 420.2,-308.6 389.8,-308.9"/><polygon fill="#8a93a5" points="390,-306.5 383,-309 390,-311.4"/><path d="M600.8,-262.1C586.8,-259.4 571.3,-256.4 556.6,-253.6"/><polygon fill="#8a93a5" points="557.3,-251.3 550,-252.4 556.4,-256.1"/><path d="M738,-348.2C690.8,-348.3 620.2,-348.6 567.4,-348.8"/><polygon fill="#8a93a5" points="567.6,-346.3 560.6,-348.8 567.6,-351.2"/><path d="M764.1,-336.8C755.7,-332.8 746.5,-328 738.4,-323 721.3,-312.5 719.5,-306.3 702.4,-296 696.4,-292.4 689.8,-288.9 683.3,-285.7"/><polygon fill="#8a93a5" points="684.6,-283.6 677.3,-282.8 682.5,-288.1"/><path d="M781.8,-336.8C768.5,-316.8 738,-275 702.4,-251 681.7,-237 673,-240.5 649.6,-232"/><path d="M647.6,-232C614.3,-219.9 574.3,-223.2 543.7,-229.1"/><polygon fill="#8a93a5" points="543.6,-226.6 537.2,-230.4 544.6,-231.4"/><path d="M596.2,-74C565.2,-74.5 526,-79.3 495.8,-97"/><path d="M637.4,-88.1C611.5,-116.3 542.9,-190.8 511.7,-224.7"/><polygon fill="#8a93a5" points="509.9,-223 507,-229.9 513.5,-226.4"/><path d="M468,-253.2C441.5,-264.8 400,-282.9 371,-295.5"/><polygon fill="#8a93a5" points="370.4,-293.1 364.9,-298.1 372.3,-297.6"/><path d="M441,-245C425.7,-245.9 408.9,-246.9 393.5,-247.8"/><polygon fill="#8a93a5" points="393.4,-245.3 386.5,-248.2 393.7,-250.2"/><a href="../sourcefile/fdoc_links.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="601.6" y="-203.8" width="93.9" height="21.6"/><text x="648.6" y="-188.3">fdoc_links.f90</text></a><path d="M612.8,-204.2C590.8,-211.3 562.2,-220.6 538.8,-228.1"/><polygon fill="#8a93a5" points="538.1,-225.8 532.2,-230.3 539.6,-230.4"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<pre class="source"><code><a class="ln" id="ln-1" href="#ln-1"></a><span class="k">module</span> fdoc_buffer
+<a class="ln" id="ln-2" href="#ln-2"></a><span class="d">!! Building text piece by piece, without functions returning deferred-length strings, so that it can be</span>
+<a class="ln" id="ln-3" href="#ln-3"></a><span class="d">!! used in parallel regions (see `example/slen_race.f90`).</span>
+<a class="ln" id="ln-4" href="#ln-4"></a><span class="k">implicit</span> <span class="k">none</span>
+<a class="ln" id="ln-5" href="#ln-5"></a><span class="k">private</span>
+<a class="ln" id="ln-6" href="#ln-6"></a>
+<a class="ln" id="ln-7" href="#ln-7"></a><span class="k">public</span> :: buffer_t, add, take, html_escape, int_text
+<a class="ln" id="ln-8" href="#ln-8"></a>
+<a class="ln" id="ln-9" href="#ln-9"></a><span class="k">type</span> :: buffer_t
+<a class="ln" id="ln-10" href="#ln-10"></a>    <span class="d">!! Text being built.</span>
+<a class="ln" id="ln-11" href="#ln-11"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: s      <span class="d">!! storage; only `s(1:n)` is in use</span>
+<a class="ln" id="ln-12" href="#ln-12"></a>    <span class="k">integer</span> :: n = <span class="n">0</span>                        <span class="d">!! length of the text</span>
+<a class="ln" id="ln-13" href="#ln-13"></a><span class="k">end</span> <span class="k">type</span> buffer_t
+<a class="ln" id="ln-14" href="#ln-14"></a>
+<a class="ln" id="ln-15" href="#ln-15"></a><span class="k">contains</span>
+<a class="ln" id="ln-16" href="#ln-16"></a>
+<a class="ln" id="ln-17" href="#ln-17"></a><span class="d">!&gt; `k` as text, in a fixed width. This is for parallel code, as an internal `write` takes a lock that</span>
+<a class="ln" id="ln-18" href="#ln-18"></a><span class="d">!&gt; threads end up spending most of their time on.</span>
+<a class="ln" id="ln-19" href="#ln-19"></a><span class="k">pure</span> <span class="k">function</span> int_text(k) <span class="k">result</span>(text)
+<a class="ln" id="ln-20" href="#ln-20"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: k    <span class="d">!! the number</span>
+<a class="ln" id="ln-21" href="#ln-21"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="n">12</span>) :: text
+<a class="ln" id="ln-22" href="#ln-22"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="n">12</span>) :: <span class="k">digits</span>
+<a class="ln" id="ln-23" href="#ln-23"></a>    <span class="k">integer</span> :: at, rest
+<a class="ln" id="ln-24" href="#ln-24"></a>
+<a class="ln" id="ln-25" href="#ln-25"></a>    at = <span class="k">len</span>(<span class="k">digits</span>) + <span class="n">1</span>
+<a class="ln" id="ln-26" href="#ln-26"></a>    rest = <span class="k">abs</span>(k)
+<a class="ln" id="ln-27" href="#ln-27"></a>    <span class="k">do</span>
+<a class="ln" id="ln-28" href="#ln-28"></a>        at = at - <span class="n">1</span>
+<a class="ln" id="ln-29" href="#ln-29"></a>        <span class="k">digits</span>(at:at) = <span class="k">achar</span>(<span class="k">iachar</span>(<span class="s">'0'</span>) + <span class="k">mod</span>(rest, <span class="n">10</span>))
+<a class="ln" id="ln-30" href="#ln-30"></a>        rest = rest/<span class="n">10</span>
+<a class="ln" id="ln-31" href="#ln-31"></a>        <span class="k">if</span> (rest == <span class="n">0</span>) <span class="k">exit</span>
+<a class="ln" id="ln-32" href="#ln-32"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-33" href="#ln-33"></a>    <span class="k">if</span> (k &lt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-34" href="#ln-34"></a>        at = at - <span class="n">1</span>
+<a class="ln" id="ln-35" href="#ln-35"></a>        <span class="k">digits</span>(at:at) = <span class="s">'-'</span>
+<a class="ln" id="ln-36" href="#ln-36"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-37" href="#ln-37"></a>    text = <span class="k">digits</span>(at:)
+<a class="ln" id="ln-38" href="#ln-38"></a><span class="k">end</span> <span class="k">function</span> int_text
+<a class="ln" id="ln-39" href="#ln-39"></a>
+<a class="ln" id="ln-40" href="#ln-40"></a><span class="d">!&gt; Append `text` to `b`.</span>
+<a class="ln" id="ln-41" href="#ln-41"></a><span class="k">pure</span> <span class="k">subroutine</span> add(b, text)
+<a class="ln" id="ln-42" href="#ln-42"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the buffer</span>
+<a class="ln" id="ln-43" href="#ln-43"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-44" href="#ln-44"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: grown
+<a class="ln" id="ln-45" href="#ln-45"></a>    <span class="k">integer</span> :: capacity
+<a class="ln" id="ln-46" href="#ln-46"></a>
+<a class="ln" id="ln-47" href="#ln-47"></a>    <span class="k">if</span> (<span class="k">.not.</span> <span class="k">allocated</span>(b%s)) <span class="k">allocate</span> (<span class="k">character</span>(<span class="k">len</span>=<span class="k">max</span>(<span class="n">256</span>, <span class="n">2</span>*<span class="k">len</span>(text))) :: b%s)
+<a class="ln" id="ln-48" href="#ln-48"></a>    capacity = <span class="k">len</span>(b%s)
+<a class="ln" id="ln-49" href="#ln-49"></a>    <span class="k">if</span> (b%n + <span class="k">len</span>(text) &gt; capacity) <span class="k">then</span>
+<a class="ln" id="ln-50" href="#ln-50"></a>        <span class="k">allocate</span> (<span class="k">character</span>(<span class="k">len</span>=<span class="k">max</span>(<span class="n">2</span>*capacity, b%n + <span class="k">len</span>(text))) :: grown)
+<a class="ln" id="ln-51" href="#ln-51"></a>        grown(<span class="n">1</span>:b%n) = b%s(<span class="n">1</span>:b%n)
+<a class="ln" id="ln-52" href="#ln-52"></a>        <span class="k">call</span> <span class="k">move_alloc</span>(grown, b%s)
+<a class="ln" id="ln-53" href="#ln-53"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-54" href="#ln-54"></a>    b%s(b%n + <span class="n">1</span>:b%n + <span class="k">len</span>(text)) = text
+<a class="ln" id="ln-55" href="#ln-55"></a>    b%n = b%n + <span class="k">len</span>(text)
+<a class="ln" id="ln-56" href="#ln-56"></a><span class="k">end</span> <span class="k">subroutine</span> add
+<a class="ln" id="ln-57" href="#ln-57"></a>
+<a class="ln" id="ln-58" href="#ln-58"></a><span class="d">!&gt; Move the text of `b` to `text`.</span>
+<a class="ln" id="ln-59" href="#ln-59"></a><span class="k">pure</span> <span class="k">subroutine</span> take(b, text)
+<a class="ln" id="ln-60" href="#ln-60"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b                  <span class="d">!! the buffer</span>
+<a class="ln" id="ln-61" href="#ln-61"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! its text</span>
+<a class="ln" id="ln-62" href="#ln-62"></a>
+<a class="ln" id="ln-63" href="#ln-63"></a>    <span class="k">if</span> (<span class="k">allocated</span>(b%s)) <span class="k">then</span>
+<a class="ln" id="ln-64" href="#ln-64"></a>        text = b%s(<span class="n">1</span>:b%n)
+<a class="ln" id="ln-65" href="#ln-65"></a>    <span class="k">else</span>
+<a class="ln" id="ln-66" href="#ln-66"></a>        text = <span class="s">''</span>
+<a class="ln" id="ln-67" href="#ln-67"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-68" href="#ln-68"></a>    b%n = <span class="n">0</span>
+<a class="ln" id="ln-69" href="#ln-69"></a><span class="k">end</span> <span class="k">subroutine</span> take
+<a class="ln" id="ln-70" href="#ln-70"></a>
+<a class="ln" id="ln-71" href="#ln-71"></a><span class="d">!&gt; Append `text`, escaped for HTML.</span>
+<a class="ln" id="ln-72" href="#ln-72"></a><span class="k">pure</span> <span class="k">subroutine</span> html_escape(text, b, quotes)
+<a class="ln" id="ln-73" href="#ln-73"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-74" href="#ln-74"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the buffer</span>
+<a class="ln" id="ln-75" href="#ln-75"></a>    <span class="k">logical</span>, <span class="k">intent</span>(in) :: quotes           <span class="d">!! true to escape `"` as well, for attribute values</span>
+<a class="ln" id="ln-76" href="#ln-76"></a>    <span class="k">integer</span> :: k, start
+<a class="ln" id="ln-77" href="#ln-77"></a>
+<a class="ln" id="ln-78" href="#ln-78"></a>    start = <span class="n">1</span>
+<a class="ln" id="ln-79" href="#ln-79"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(text)
+<a class="ln" id="ln-80" href="#ln-80"></a>        <span class="k">select</span> <span class="k">case</span> (text(k:k))
+<a class="ln" id="ln-81" href="#ln-81"></a>        <span class="k">case</span> (<span class="s">'&amp;'</span>, <span class="s">'&lt;'</span>, <span class="s">'&gt;'</span>, <span class="s">'"'</span>)
+<a class="ln" id="ln-82" href="#ln-82"></a>            <span class="k">if</span> (text(k:k) == <span class="s">'"'</span> <span class="k">.and.</span> <span class="k">.not.</span> quotes) <span class="k">cycle</span>
+<a class="ln" id="ln-83" href="#ln-83"></a>            <span class="k">if</span> (k &gt; start) <span class="k">call</span> add(b, text(start:k - <span class="n">1</span>))
+<a class="ln" id="ln-84" href="#ln-84"></a>            start = k + <span class="n">1</span>
+<a class="ln" id="ln-85" href="#ln-85"></a>            <span class="k">select</span> <span class="k">case</span> (text(k:k))
+<a class="ln" id="ln-86" href="#ln-86"></a>            <span class="k">case</span> (<span class="s">'&amp;'</span>); <span class="k">call</span> add(b, <span class="s">'&amp;amp;'</span>)
+<a class="ln" id="ln-87" href="#ln-87"></a>            <span class="k">case</span> (<span class="s">'&lt;'</span>); <span class="k">call</span> add(b, <span class="s">'&amp;lt;'</span>)
+<a class="ln" id="ln-88" href="#ln-88"></a>            <span class="k">case</span> (<span class="s">'&gt;'</span>); <span class="k">call</span> add(b, <span class="s">'&amp;gt;'</span>)
+<a class="ln" id="ln-89" href="#ln-89"></a>            <span class="k">case</span> default; <span class="k">call</span> add(b, <span class="s">'&amp;quot;'</span>)
+<a class="ln" id="ln-90" href="#ln-90"></a>            <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-91" href="#ln-91"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-92" href="#ln-92"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-93" href="#ln-93"></a>    <span class="k">if</span> (start &lt;= <span class="k">len</span>(text)) <span class="k">call</span> add(b, text(start:))
+<a class="ln" id="ln-94" href="#ln-94"></a><span class="k">end</span> <span class="k">subroutine</span> html_escape
+<a class="ln" id="ln-95" href="#ln-95"></a>
+<a class="ln" id="ln-96" href="#ln-96"></a><span class="k">end</span> <span class="k">module</span> fdoc_buffer
+<a class="ln" id="ln-97" href="#ln-97"></a></code></pre>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

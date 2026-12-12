@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>admonition_start &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_markdown.f90.html">fdoc_markdown.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_markdown.html">fdoc_markdown</a></div>
+<h1><span class="kind">subroutine</span>admonition_start<span class="attr attr-private">private</span></h1>
+<div class="sig"><span class="k">subroutine</span> admonition_start(<span class="intent attr-in" title="intent(in)">line</span>, <span class="intent attr-in" title="intent(in)">prefix</span>, <span class="intent attr-out" title="intent(out)">kind</span>, <span class="intent attr-out" title="intent(out)">rest</span>)</div>
+<div class="doc">
+<p>The admonition type that starts at <code>line</code>, or <code>''</code>, with where it is and what follows it.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-line"><td class="name">line</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the line</p></td></tr>
+<tr id="variable-prefix"><td class="name">prefix</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p><code>@</code> or <code>@end</code></p></td></tr>
+<tr id="variable-kind"><td class="name">kind</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>the type, in lowercase, or <code>''</code></p></td></tr>
+<tr id="variable-rest"><td class="name">rest</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>what follows it</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="https://jacobwilliams.github.io/fformat/proc/lowercase.html">lowercase</a></li><li><a href="../proc/strip.html">strip</a></li></ul>
+<div class="graph"><svg width="227pt" height="70pt"
+ viewBox="0 0 227 70" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 65.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/admonition_start.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-41.6" width="110.5" height="21.6"/><text x="55.3" y="-26.1">admonition_start</text></a><a href="https://jacobwilliams.github.io/fformat/proc/lowercase.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="146.5" y="-61.6" width="72.9" height="21.6"/><text x="183" y="-46.1">lowercase</text></a><path d="M111.4,-39.6C120.2,-41 129.2,-42.4 137.7,-43.8"/><polygon fill="#8a93a5" points="137.3,-46.2 144.6,-44.8 138,-41.3"/><a href="../proc/strip.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="156" y="-21.6" width="54" height="21.6"/><text x="183" y="-6.1">strip</text></a><path d="M111.4,-22C123.7,-20.1 136.4,-18 147.6,-16.3"/><polygon fill="#8a93a5" points="147.8,-18.7 154.3,-15.2 147,-13.9"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/admonition_lines.html">admonition_lines</a></li></ul>
+<div class="graph"><svg width="709pt" height="150pt"
+ viewBox="0 0 709 150" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 145.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/admonition_start.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-41.6" width="110.5" height="21.6"/><text x="55.3" y="-26.1">admonition_start</text></a><a href="../proc/admonition_lines.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="146.5" y="-41.6" width="112" height="21.6"/><text x="202.5" y="-26.1">admonition_lines</text></a><path d="M146.2,-30.8C137.5,-30.8 128.6,-30.8 119.8,-30.8"/><polygon fill="#8a93a5" points="119.9,-28.4 112.9,-30.8 119.9,-33.3"/><a href="../proc/markdown_to_html.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="312.2" y="-61.6" width="124.2" height="21.6"/><text x="374.3" y="-46.1">markdown_to_html</text></a><path d="M312,-43.6C297.3,-41.9 281.6,-40 266.9,-38.3"/><polygon fill="#8a93a5" points="267.5,-35.9 260.3,-37.5 267,-40.7"/><a href="../proc/markdown_to_markdown.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="294.5" y="-21.6" width="159.6" height="21.6"/><text x="374.3" y="-6.1">markdown_to_markdown</text></a><path d="M294.4,-20.1C285.1,-21.2 275.7,-22.3 266.7,-23.4"/><polygon fill="#8a93a5" points="266.7,-20.9 260,-24.1 267.2,-25.8"/><a href="../proc/markdown_list.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="502" y="-141.6" width="97.5" height="21.6"/><text x="550.8" y="-126.1">markdown_list</text></a><path d="M513.1,-119.5C505.5,-116.9 497.4,-113.9 490.1,-110.8 458.9,-97.5 424.6,-79 401.7,-66.1"/><polygon fill="#8a93a5" points="403,-64 395.7,-62.7 400.5,-68.3"/><a href="../proc/render_text.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="510.7" y="-21.6" width="80.2" height="21.6"/><text x="550.8" y="-6.1">render_text</text></a><path d="M510.6,-19.8C487.6,-25.1 458.1,-31.8 432.5,-37.7"/><polygon fill="#8a93a5" points="432.1,-35.3 425.8,-39.2 433.2,-40"/><path d="M510.6,-10.8C496.3,-10.8 479.4,-10.8 462.6,-10.8"/><polygon fill="#8a93a5" points="462.8,-8.4 455.8,-10.8 462.8,-13.3"/><a href="../proc/stash_html_blocks.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="490.1" y="-101.6" width="121.3" height="21.6"/><text x="550.8" y="-86.1">stash_html_blocks</text></a><path d="M500.7,-79.6C479.5,-74.7 454.6,-69 432.6,-63.9"/><polygon fill="#8a93a5" points="433.1,-61.5 425.8,-62.4 432,-66.3"/><a href="../proc/render_footnotes.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="494.4" y="-61.6" width="112.7" height="21.6"/><text x="550.8" y="-46.1">render_footnotes</text></a><path d="M494.1,-50.8C478.5,-50.8 461.5,-50.8 445.2,-50.8"/><polygon fill="#8a93a5" points="445.3,-48.4 438.3,-50.8 445.3,-53.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="647.4" y="-141.6" width="54" height="21.6"/><text x="674.4" y="-126.1" fill="white">...</text><path stroke-dasharray="5,2" d="M647,-130.8C635.6,-130.8 621.7,-130.8 608.1,-130.8"/><polygon fill="#8a93a5" points="608.2,-128.4 601.2,-130.8 608.2,-133.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="647.4" y="-21.6" width="54" height="21.6"/><text x="674.4" y="-6.1" fill="white">...</text><path stroke-dasharray="5,2" d="M647,-10.8C633.1,-10.8 615.6,-10.8 599.4,-10.8"/><polygon fill="#8a93a5" points="599.6,-8.4 592.6,-10.8 599.6,-13.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> admonition_start(line, prefix, <span class="k">kind</span>, rest)
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: line                <span class="d">!! the line</span>
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: prefix              <span class="d">!! `@` or `@end`</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: <span class="k">kind</span>  <span class="d">!! the type, in lowercase, or `''`</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: rest  <span class="d">!! what follows it</span>
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: KINDS(*) = [<span class="k">character</span>(<span class="k">len</span>=<span class="n">7</span>) :: <span class="s">'note'</span>, <span class="s">'warning'</span>, <span class="s">'todo'</span>, <span class="s">'bug'</span>, <span class="s">'history'</span>]
+    <span class="k">integer</span> :: k, at, n
+
+    <span class="k">kind</span> = <span class="s">''</span>
+    rest = <span class="s">''</span>
+    at = <span class="k">verify</span>(line, <span class="s">' '</span>)
+    <span class="k">if</span> (at == <span class="n">0</span>) <span class="k">return</span>
+    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(KINDS)
+        n = <span class="k">len_trim</span>(KINDS(k))
+        <span class="k">if</span> (at + <span class="k">len</span>(prefix) + n - <span class="n">1</span> &gt; <span class="k">len</span>(line)) <span class="k">cycle</span>
+        <span class="k">if</span> (lowercase(line(at:at + <span class="k">len</span>(prefix) + n - <span class="n">1</span>)) == prefix//KINDS(k) (<span class="n">1</span>:n)) <span class="k">then</span>
+            <span class="k">kind</span> = KINDS(k) (<span class="n">1</span>:n)
+            rest = strip(line(at + <span class="k">len</span>(prefix) + n:))
+            <span class="k">return</span>
+        <span class="k">end</span> <span class="k">if</span>
+    <span class="k">end</span> <span class="k">do</span>
+<span class="k">end</span> <span class="k">subroutine</span> admonition_start</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

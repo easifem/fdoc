@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>list_page &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_site_markdown.f90.html">fdoc_site_markdown.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_site_markdown.html">fdoc_site_markdown</a></div>
+<h1><span class="kind">subroutine</span>list_page<span class="attr attr-private">private</span></h1>
+<div class="sig"><span class="k">subroutine</span> list_page(<span class="intent attr-in" title="intent(in)">site</span>, <span class="intent attr-in" title="intent(in)">which</span>, <span class="intent attr-out" title="intent(out)">text</span>)</div>
+<div class="doc">
+<p>Render a list page.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-site"><td class="name">site</td><td class="type">type(<a href="../type/site_t.html">site_t</a>)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the site</p></td></tr>
+<tr id="variable-which"><td class="name">which</td><td class="type">integer</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the list</p></td></tr>
+<tr id="variable-text"><td class="name">text</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>the page</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/add.html">add</a></li><li><a href="../proc/table_head.html">table_head</a></li><li><a href="../proc/link_to~2.html">link_to</a></li><li><a href="../proc/display_name.html">display_name</a></li><li><a href="../proc/add_buffer_cell.html">add_buffer_cell</a></li><li><a href="../proc/list_columns~2.html">list_columns</a></li><li><a href="../proc/add_cell.html">add_cell</a></li><li><a href="../proc/finish_page.html">finish_page</a></li></ul>
+<div class="graph"><svg width="679pt" height="356pt"
+ viewBox="0 0 679 356" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 351.8)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/list_page~2.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-151.9" width="66.4" height="21.6"/><text x="33.2" y="-136.5">list_page</text></a><a href="../proc/add.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="511.7" y="-272.9" width="54" height="21.6"/><text x="538.7" y="-257.5">add</text></a><path d="M38,-152.6C46.2,-176 67.7,-229.5 102.4,-261.1 164.6,-317.9 191.9,-325.8 275,-339.1"/><a href="../proc/table_head.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="106" y="-251.9" width="78.7" height="21.6"/><text x="145.4" y="-236.5">table_head</text></a><path d="M46.9,-152.6C66.3,-170.3 103.7,-204.2 126.1,-224.5"/><polygon fill="#8a93a5" points="124.3,-226.2 131.1,-229.1 127.6,-222.6"/><a href="../proc/link_to~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="249" y="-210.9" width="54" height="21.6"/><text x="276" y="-195.5">link_to</text></a><path d="M146.4,-161.1C179.2,-166.5 215.4,-178 241,-187.1"/><polygon fill="#8a93a5" points="240.1,-189.4 247.5,-189.5 241.7,-184.8"/><a href="../proc/display_name.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="228.7" y="-62.9" width="94.6" height="21.6"/><text x="276" y="-47.5">display_name</text></a><path d="M51.2,-129.4C72.1,-115.6 109.1,-93.3 144.4,-83.1"/><path d="M146.4,-83.1C170.4,-76.2 197.2,-69.6 220.1,-64.3"/><polygon fill="#8a93a5" points="220.6,-66.7 226.8,-62.7 219.5,-61.9"/><a href="../proc/add_buffer_cell.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="224.4" y="-102.9" width="103.3" height="21.6"/><text x="276" y="-87.5">add_buffer_cell</text></a><path d="M146.4,-83.1C169.3,-76.6 195.4,-77 218,-79.8"/><polygon fill="#8a93a5" points="217.5,-82.2 224.7,-80.7 218.1,-77.3"/><a href="../proc/list_columns~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="102.4" y="-132.9" width="85.9" height="21.6"/><text x="145.4" y="-117.5">list_columns</text></a><path d="M67.3,-135.4C75.6,-134 84.8,-132.4 93.8,-130.9"/><polygon fill="#8a93a5" points="94,-133.3 100.5,-129.7 93.2,-128.5"/><a href="../proc/add_cell.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="380.6" y="-112.9" width="62.8" height="21.6"/><text x="412.1" y="-97.5">add_cell</text></a><path d="M67.4,-147.5C89.3,-151.6 118.5,-156.9 144.4,-161.1"/><path d="M146.4,-161.1C202.8,-170.4 218.3,-168.6 275,-161.1"/><a href="../proc/finish_page.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="105" y="-34.9" width="80.9" height="21.6"/><text x="145.4" y="-19.5">finish_page</text></a><path d="M45.2,-129.5C64.7,-108.8 105.4,-65.5 128.2,-41.4"/><polygon fill="#8a93a5" points="129.7,-43.3 132.8,-36.5 126.2,-39.9"/><path d="M154.8,-252.4C173.3,-276 220.3,-329.2 275,-339.1"/><path d="M277,-339.1C357.7,-353.8 384.1,-350.1 460.4,-320.1 483.7,-311 506.1,-292.8 520.7,-279.3"/><polygon fill="#8a93a5" points="522.4,-281 525.8,-274.4 519,-277.5"/><path d="M295.5,-211.4C312.6,-221.2 338.9,-235 363.7,-242.1 410.7,-255.8 467.5,-260.2 503.1,-261.6"/><polygon fill="#8a93a5" points="502.6,-264 509.7,-261.8 502.8,-259.1"/><a href="../proc/entity_url.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="378.5" y="-192.9" width="67.1" height="21.6"/><text x="412.1" y="-177.5">entity_url</text></a><path d="M303.5,-196.6C322.5,-194 348.4,-190.6 370.1,-187.7"/><polygon fill="#8a93a5" points="370.4,-190.1 377,-186.7 369.7,-185.2"/><a href="../proc/is_shown.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="377.8" y="-310.9" width="68.6" height="21.6"/><text x="412.1" y="-295.5">is_shown</text></a><path d="M288.1,-211.2C304,-226.7 334.4,-255.2 363.7,-275.1 368.7,-278.6 374.3,-282 379.9,-285"/><polygon fill="#8a93a5" points="378.6,-287.1 386,-288.3 380.9,-282.8"/><a href="../proc/add_code.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="376.3" y="-232.9" width="71.5" height="21.6"/><text x="412.1" y="-217.5">add_code</text></a><path d="M303.5,-204.5C321.8,-207.5 346.6,-211.6 367.8,-215"/><polygon fill="#8a93a5" points="367.2,-217.4 374.5,-216.1 368,-212.6"/><a href="../proc/markdown_url.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="364" y="-152.9" width="96" height="21.6"/><text x="412.1" y="-137.5">markdown_url</text></a><path d="M302.4,-188.9C319.6,-181.3 343,-171 363.7,-162.1 367.9,-160.3 372.3,-158.5 376.7,-156.6"/><polygon fill="#8a93a5" points="377.6,-158.9 383.1,-153.9 375.7,-154.4"/><a href="../proc/last_separator.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="363.7" y="-34.9" width="96.8" height="21.6"/><text x="412.1" y="-19.5">last_separator</text></a><path d="M323.5,-42.4C333.7,-40.3 344.5,-38.1 355,-35.9"/><polygon fill="#8a93a5" points="355.4,-38.3 361.8,-34.4 354.4,-33.5"/><path d="M328.1,-96C342.7,-97 358.3,-98.2 372,-99.2"/><polygon fill="#8a93a5" points="371.6,-101.7 378.8,-99.7 372,-96.8"/><a href="../proc/take.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="511.7" y="-32.9" width="54" height="21.6"/><text x="538.7" y="-17.5">take</text></a><path d="M321.2,-80.9C358.4,-71.3 413,-57.1 460.4,-44.1 474.5,-40.3 489.9,-36 503.3,-32.1"/><polygon fill="#8a93a5" points="503.8,-34.5 509.8,-30.2 502.4,-29.8"/><path d="M166.4,-133.4C173.4,-137.5 181.4,-142.4 188.4,-147.1 205.1,-158.6 207.2,-164.4 224.4,-175.1 230,-178.7 236.1,-182.1 242.2,-185.2"/><polygon fill="#8a93a5" points="241,-187.3 248.4,-188.2 243.2,-182.9"/><path d="M165.8,-111C173,-106.8 181.1,-101.8 188.4,-97.1 204.7,-86.6 207.2,-81.3 224.4,-72.1 227.9,-70.3 231.6,-68.5 235.4,-66.8"/><polygon fill="#8a93a5" points="236.3,-69 241.8,-64 234.4,-64.5"/><path d="M188.5,-112.3C198.2,-110.1 208.7,-107.6 218.9,-105.2"/><polygon fill="#8a93a5" points="219.3,-107.7 225.5,-103.7 218.2,-102.9"/><path d="M165.6,-133.4C190.3,-146.7 235,-166.4 275,-161.1"/><path d="M277,-161.1C318.9,-155.7 324.9,-139 363.7,-122.1 367.9,-120.3 372.3,-118.4 376.7,-116.6"/><polygon fill="#8a93a5" points="377.6,-118.8 383,-113.8 375.6,-114.3"/><path d="M443.7,-110.4C449.9,-113.3 455.9,-117.1 460.4,-122.1 497.6,-163.6 460.3,-199.8 496.4,-242.1 498.7,-244.8 501.4,-247.1 504.3,-249.2"/><polygon fill="#8a93a5" points="502.9,-251.2 510.1,-252.7 505.4,-247"/><path d="M437.5,-91C445.1,-87 453.4,-82.3 460.4,-77.1 478.5,-64 478.2,-55 496.4,-42.1 498.9,-40.5 501.5,-38.8 504.1,-37.3"/><polygon fill="#8a93a5" points="504.9,-39.6 509.9,-34.1 502.6,-35.3"/><a href="../proc/starts_with.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="500.4" y="-72.9" width="76.5" height="21.6"/><text x="538.7" y="-57.5">starts_with</text></a><path d="M443.9,-92.3C459.2,-87.3 478.1,-81.3 494.8,-75.9"/><polygon fill="#8a93a5" points="495.5,-78.3 501.4,-73.8 494,-73.6"/><path d="M186.2,-17.1C245.9,-7.5 362.2,7.1 460.4,-4.1 474.7,-5.8 490.2,-9.1 503.5,-12.4"/><polygon fill="#8a93a5" points="502.6,-14.7 510,-14.1 503.9,-10"/><a href="../proc/object_word.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="496.4" y="-192.9" width="84.5" height="21.6"/><text x="538.7" y="-177.5">object_word</text></a><path d="M446.1,-182.1C458.9,-182.1 473.8,-182.1 487.8,-182.1"/><polygon fill="#8a93a5" points="487.5,-184.6 494.5,-182.1 487.5,-179.7"/><a href="../proc/page_name.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="497.2" y="-232.9" width="83.1" height="21.6"/><text x="538.7" y="-217.5">page_name</text></a><path d="M446.1,-192.8C461.1,-197.6 479,-203.3 495,-208.5"/><polygon fill="#8a93a5" points="493.9,-210.7 501.3,-210.5 495.4,-206"/><a href="../proc/url_quote.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="504.4" y="-152.9" width="68.6" height="21.6"/><text x="538.7" y="-137.5">url_quote</text></a><path d="M446.1,-171.5C461.5,-166.6 479.9,-160.7 496.2,-155.5"/><polygon fill="#8a93a5" points="496.7,-157.9 502.6,-153.4 495.2,-153.2"/><path d="M448.1,-233.4C465.3,-238.9 486,-245.5 503.1,-251"/><polygon fill="#8a93a5" points="502.3,-253.4 509.8,-253.2 503.8,-248.7"/><path d="M460.5,-142.1C472,-142.1 484.3,-142.1 495.5,-142.1"/><polygon fill="#8a93a5" points="495.4,-144.6 502.4,-142.1 495.4,-139.7"/><a href="../proc/ends_with.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="502.2" y="-112.9" width="72.9" height="21.6"/><text x="538.7" y="-97.5">ends_with</text></a><path d="M448.1,-130.9C462.7,-126.2 479.8,-120.7 495.1,-115.8"/><polygon fill="#8a93a5" points="495.5,-118.2 501.5,-113.8 494,-113.6"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="616.9" y="-192.9" width="54" height="21.6"/><text x="643.9" y="-177.5" fill="white">...</text><path stroke-dasharray="5,2" d="M581.4,-182.1C590.3,-182.1 599.6,-182.1 608.2,-182.1"/><polygon fill="#8a93a5" points="608,-184.6 615,-182.1 608,-179.7"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="616.9" y="-232.9" width="54" height="21.6"/><text x="643.9" y="-217.5" fill="white">...</text><path stroke-dasharray="5,2" d="M580.5,-222.1C589.7,-222.1 599.4,-222.1 608.4,-222.1"/><polygon fill="#8a93a5" points="608.2,-224.6 615.2,-222.1 608.2,-219.7"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/write_markdown_site.html">write_markdown_site</a></li></ul>
+<div class="graph"><svg width="337pt" height="30pt"
+ viewBox="0 0 337 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/list_page~2.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="66.4" height="21.6"/><text x="33.2" y="-6.1">list_page</text></a><a href="../proc/write_markdown_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="102.4" y="-21.6" width="136.5" height="21.6"/><text x="170.7" y="-6.1">write_markdown_site</text></a><path d="M102,-10.8C93,-10.8 84.1,-10.8 75.8,-10.8"/><polygon fill="#8a93a5" points="75.9,-8.4 68.9,-10.8 75.9,-13.3"/><a href="../proc/run.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="274.9" y="-21.6" width="54" height="21.6"/><text x="301.9" y="-6.1">run</text></a><path d="M274.5,-10.8C266.5,-10.8 257.3,-10.8 247.7,-10.8"/><polygon fill="#8a93a5" points="247.8,-8.4 240.8,-10.8 247.8,-13.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> list_page(site, which, text)
+    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site                    <span class="d">!! the site</span>
+    <span class="k">integer</span>, <span class="k">intent</span>(in) :: which                        <span class="d">!! the list</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! the page</span>
+    <span class="k">type</span>(buffer_t) :: b, cell
+    <span class="k">integer</span> :: k
+
+    <span class="k">call</span> add(b, <span class="s">'# '</span>//<span class="k">trim</span>(LIST_TITLE(which))//NL//NL)
+    <span class="k">select</span> <span class="k">case</span> (which)
+    <span class="k">case</span> (LIST_MODULES, LIST_PROGRAMS, LIST_BLOCKDATA)
+        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Source File | Description'</span>, b)
+    <span class="k">case</span> (LIST_PROCEDURES)
+        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Location | Type | Description'</span>, b)
+    <span class="k">case</span> (LIST_ABSINT, LIST_NAMELISTS)
+        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Location | Description'</span>, b)
+    <span class="k">case</span> (LIST_TYPES)
+        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Location | Extends | Description'</span>, b)
+    <span class="k">case</span> default
+        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Description'</span>, b)
+    <span class="k">end</span> <span class="k">select</span>
+    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(site%members(which)%ids)
+        <span class="k">associate</span> (id =&gt; site%members(which)%ids(k))
+            <span class="k">call</span> add(b, <span class="s">'|'</span>)
+            <span class="k">call</span> link_to(site, id, display_name(site%p%list%box(id)%e), cell)
+            <span class="k">call</span> add_buffer_cell(cell, b)
+            <span class="k">call</span> list_columns(site, which, id, b)
+            <span class="k">if</span> (<span class="k">allocated</span>(site%p%list%box(id)%e%summary)) <span class="k">then</span>
+                <span class="k">call</span> add_cell(site%p%list%box(id)%e%summary, b)
+            <span class="k">else</span>
+                <span class="k">call</span> add(b, <span class="s">'  |'</span>)
+            <span class="k">end</span> <span class="k">if</span>
+            <span class="k">call</span> add(b, NL)
+        <span class="k">end</span> <span class="k">associate</span>
+    <span class="k">end</span> <span class="k">do</span>
+    <span class="k">call</span> finish_page(b, text)
+<span class="k">end</span> <span class="k">subroutine</span> list_page</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

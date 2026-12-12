@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>interface_body &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_site_markdown.f90.html">fdoc_site_markdown.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_site_markdown.html">fdoc_site_markdown</a></div>
+<h1><span class="kind">subroutine</span>interface_body<span class="attr attr-private">private</span></h1>
+<div class="sig"><span class="k">subroutine</span> interface_body(<span class="intent attr-in" title="intent(in)">site</span>, <span class="intent attr-in" title="intent(in)">id</span>, <span class="intent attr-inout" title="intent(inout)">b</span>)</div>
+<div class="doc">
+<p>Write what is specific to a generic interface: the procedures in it.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-site"><td class="name">site</td><td class="type">type(<a href="../type/site_t.html">site_t</a>)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the site</p></td></tr>
+<tr id="variable-id"><td class="name">id</td><td class="type">integer</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the interface</p></td></tr>
+<tr id="variable-b"><td class="name">b</td><td class="type">type(<a href="../type/buffer_t.html">buffer_t</a>)</td><td><span class="attr attr-inout">inout</span></td><td class="attributes"></td><td><p>the Markdown</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/add_heading.html">add_heading</a></li><li><a href="../proc/add.html">add</a></li><li><a href="../proc/summary_item~2.html">summary_item</a></li></ul>
+<div class="graph"><svg width="635pt" height="350pt"
+ viewBox="0 0 635 350" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 345.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/interface_body~2.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-180.6" width="99.7" height="21.6"/><text x="49.8" y="-165.1">interface_body</text></a><a href="../proc/add_heading.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="140.7" y="-219.6" width="89.6" height="21.6"/><text x="185.5" y="-204.1">add_heading</text></a><path d="M90.9,-181.5C105.7,-185.8 122.6,-190.7 138,-195.2"/><polygon fill="#8a93a5" points="136.9,-197.5 144.3,-197.1 138.3,-192.8"/><a href="../proc/add.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="462" y="-181.6" width="54" height="21.6"/><text x="489" y="-166.1">add</text></a><path d="M100.5,-169.7C157.6,-169.6 254.1,-169.5 337.1,-169.8"/><a href="../proc/summary_item~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="135.7" y="-141.6" width="99.6" height="21.6"/><text x="185.5" y="-126.1">summary_item</text></a><path d="M90.9,-158.1C105.7,-153.8 122.6,-148.9 138,-144.4"/><polygon fill="#8a93a5" points="138.3,-146.8 144.3,-142.5 136.9,-142.1"/><path d="M212.9,-197.6C242.6,-186 292.4,-169.7 337.1,-169.8"/><path d="M213.2,-142C242.9,-153.5 292.6,-169.7 337.1,-169.8"/><path d="M339.1,-169.8C378.2,-169.9 423,-170.3 453.1,-170.5"/><polygon fill="#8a93a5" points="453.1,-172.9 460.1,-170.6 453.1,-168"/><a href="../proc/add_anchor.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="296.6" y="-141.6" width="83.1" height="21.6"/><text x="338.1" y="-126.1">add_anchor</text></a><path d="M235.4,-130.8C252.4,-130.8 271.4,-130.8 288.4,-130.8"/><polygon fill="#8a93a5" points="288,-133.3 295,-130.8 288,-128.4"/><a href="../proc/link_to~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="311.1" y="-241.6" width="54" height="21.6"/><text x="338.1" y="-226.1">link_to</text></a><path d="M203.5,-142.1C230.4,-160 283,-194.8 313.5,-215.1"/><polygon fill="#8a93a5" points="312,-217 319.2,-218.9 314.7,-213"/><a href="../proc/procedure_attributes.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="271.3" y="-101.6" width="133.6" height="21.6"/><text x="338.1" y="-86.1">procedure_attributes</text></a><path d="M228.9,-119.6C246.8,-114.8 267.9,-109.2 286.7,-104.2"/><polygon fill="#8a93a5" points="287.2,-106.6 293.4,-102.4 286,-101.9"/><a href="../proc/take.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="311.1" y="-21.6" width="54" height="21.6"/><text x="338.1" y="-6.1">take</text></a><path d="M192.9,-119.7C205.3,-99 234.8,-54.8 271.3,-30.8 280.7,-24.6 292.1,-20.3 302.7,-17.3"/><polygon fill="#8a93a5" points="303,-19.7 309.2,-15.6 301.8,-15"/><a href="../proc/signature~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="304.2" y="-61.6" width="67.9" height="21.6"/><text x="338.1" y="-46.1">signature</text></a><path d="M199.5,-119.6C215.4,-106.3 243.8,-84.3 271.3,-70.8 279,-67 287.6,-63.8 296,-61.1"/><polygon fill="#8a93a5" points="296.5,-63.5 302.4,-59.1 295,-58.8"/><path d="M379.8,-141.7C403,-148 431.8,-155.7 453.8,-161.6"/><polygon fill="#8a93a5" points="453,-163.9 460.4,-163.4 454.3,-159.2"/><a href="../proc/entity_anchor.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="442.8" y="-141.6" width="92.5" height="21.6"/><text x="489" y="-126.1">entity_anchor</text></a><path d="M379.8,-130.8C396.6,-130.8 416.3,-130.8 434.3,-130.8"/><polygon fill="#8a93a5" points="433.9,-133.3 440.9,-130.8 433.9,-128.4"/><path d="M365.4,-220.2C390.1,-210.3 427.2,-195.3 454.1,-184.5"/><polygon fill="#8a93a5" points="454.7,-186.8 460.3,-181.9 452.9,-182.3"/><a href="../proc/entity_url.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="455.4" y="-301.6" width="67.1" height="21.6"/><text x="489" y="-286.1">entity_url</text></a><path d="M365.4,-241.4C389.6,-251.1 425.6,-265.6 452.3,-276.4"/><polygon fill="#8a93a5" points="451.1,-278.6 458.5,-278.9 453,-274"/><a href="../proc/is_shown.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="454.7" y="-261.6" width="68.6" height="21.6"/><text x="489" y="-246.1">is_shown</text></a><path d="M365.4,-234.3C387.8,-237.3 420.3,-241.7 446.2,-245.2"/><polygon fill="#8a93a5" points="445.6,-247.6 452.9,-246.1 446.3,-242.7"/><a href="../proc/add_code.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="453.2" y="-221.6" width="71.5" height="21.6"/><text x="489" y="-206.1">add_code</text></a><path d="M365.4,-227.3C387.2,-224.3 418.7,-220.1 444.3,-216.7"/><polygon fill="#8a93a5" points="444.6,-219.1 451.3,-215.7 444,-214.2"/><a href="../proc/markdown_url.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="441" y="-341.6" width="96" height="21.6"/><text x="489" y="-326.1">markdown_url</text></a><path d="M351.2,-242C369.5,-258.7 405.9,-290.1 441,-310.8 444.1,-312.7 447.5,-314.5 451,-316.2"/><polygon fill="#8a93a5" points="449.8,-318.3 457.2,-319.1 451.9,-313.9"/><path d="M387.2,-102C393.4,-104.4 399.5,-107.3 405,-110.8 425.1,-123.6 421.5,-136.9 441,-150.8 444.9,-153.6 449.4,-156.2 453.9,-158.4"/><polygon fill="#8a93a5" points="452.8,-160.6 460.2,-161.3 454.8,-156.1"/><a href="../proc/is_procedure.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="444.2" y="-101.6" width="89.6" height="21.6"/><text x="489" y="-86.1">is_procedure</text></a><path d="M405.3,-90.8C415.4,-90.8 425.7,-90.8 435.4,-90.8"/><polygon fill="#8a93a5" points="435.3,-93.3 442.3,-90.8 435.3,-88.4"/><a href="https://jacobwilliams.github.io/fformat/proc/lowercase.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="452.5" y="-61.6" width="72.9" height="21.6"/><text x="489" y="-46.1">lowercase</text></a><path d="M381,-79.6C400.8,-74.2 424.4,-67.9 444.4,-62.5"/><polygon fill="#8a93a5" points="444.9,-64.9 451,-60.7 443.6,-60.2"/><path d="M372.3,-55.2C383.7,-58 395.9,-62.8 405,-70.8 434.2,-96.6 413.1,-123.5 441,-150.8 444.7,-154.5 449.2,-157.5 454,-160"/><polygon fill="#8a93a5" points="452.7,-162.2 460.1,-162.9 454.8,-157.7"/><path d="M372.5,-50.8C393.5,-50.8 420.8,-50.8 443.6,-50.8"/><polygon fill="#8a93a5" points="443.6,-53.3 450.6,-50.8 443.6,-48.4"/><a href="../proc/add_type.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="455" y="-21.6" width="67.9" height="21.6"/><text x="489" y="-6.1">add_type</text></a><path d="M372.5,-41.8C394.5,-35.9 423.3,-28.2 446.7,-21.9"/><polygon fill="#8a93a5" points="447.1,-24.3 453.2,-20.1 445.8,-19.6"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="573" y="-141.6" width="54" height="21.6"/><text x="600" y="-126.1" fill="white">...</text><path stroke-dasharray="5,2" d="M535.6,-130.8C545.1,-130.8 555.1,-130.8 564.1,-130.8"/><polygon fill="#8a93a5" points="564,-133.3 571,-130.8 564,-128.4"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="573" y="-301.6" width="54" height="21.6"/><text x="600" y="-286.1" fill="white">...</text><path stroke-dasharray="5,2" d="M523,-290.8C536,-290.8 551.1,-290.8 564.3,-290.8"/><polygon fill="#8a93a5" points="564.2,-293.3 571.2,-290.8 564.2,-288.4"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="573" y="-341.6" width="54" height="21.6"/><text x="600" y="-326.1" fill="white">...</text><path stroke-dasharray="5,2" d="M537.5,-330.8C546.5,-330.8 555.8,-330.8 564.4,-330.8"/><polygon fill="#8a93a5" points="564.1,-333.3 571.1,-330.8 564.1,-328.4"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/entity_page~2.html">entity_page</a></li></ul>
+<div class="graph"><svg width="626pt" height="30pt"
+ viewBox="0 0 626 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/interface_body~2.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="99.7" height="21.6"/><text x="49.8" y="-6.1">interface_body</text></a><a href="../proc/entity_page~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="135.7" y="-21.6" width="81.6" height="21.6"/><text x="176.5" y="-6.1">entity_page</text></a><path d="M135.4,-10.8C127,-10.8 117.9,-10.8 109,-10.8"/><polygon fill="#8a93a5" points="109,-8.4 102,-10.8 109,-13.3"/><a href="../proc/write_entity_page~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="253.3" y="-21.6" width="116.3" height="21.6"/><text x="311.5" y="-6.1">write_entity_page</text></a><path d="M252.9,-10.8C243.9,-10.8 234.6,-10.8 225.8,-10.8"/><polygon fill="#8a93a5" points="226,-8.4 219,-10.8 226,-13.3"/><a href="../proc/write_entity_pages~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="405.6" y="-21.6" width="122.8" height="21.6"/><text x="467" y="-6.1">write_entity_pages</text></a><path d="M405.3,-10.8C396.3,-10.8 387,-10.8 378,-10.8"/><polygon fill="#8a93a5" points="378.2,-8.4 371.2,-10.8 378.2,-13.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="564.4" y="-21.6" width="54" height="21.6"/><text x="591.4" y="-6.1" fill="white">...</text><path stroke-dasharray="5,2" d="M564.1,-10.8C556,-10.8 546.7,-10.8 537.1,-10.8"/><polygon fill="#8a93a5" points="537.2,-8.4 530.2,-10.8 537.2,-13.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> interface_body(site, id, b)
+    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the interface</span>
+    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+    <span class="k">integer</span> :: k
+
+    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+        <span class="k">call</span> add_heading(<span class="s">'Procedures'</span>, b)
+        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%more%modproc_ids)
+            <span class="k">if</span> (e%more%modproc_ids(k) == <span class="n">0</span>) <span class="k">then</span>
+                <span class="k">call</span> add(b, <span class="s">'### `'</span>//e%more%modprocs(k)%s//<span class="s">'`'</span>//NL//NL)
+            <span class="k">else</span>
+                <span class="k">call</span> summary_item(site, e%more%modproc_ids(k), b)
+            <span class="k">end</span> <span class="k">if</span>
+        <span class="k">end</span> <span class="k">do</span>
+        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%children)
+            <span class="k">if</span> (site%p%list%box(e%children(k))%e%<span class="k">kind</span> == E_NONE) <span class="k">cycle</span>
+            <span class="k">if</span> (<span class="k">allocated</span>(site%p%list%box(e%children(k))%e%more%args)) <span class="k">call</span> summary_item(site, e%children(k), b)
+        <span class="k">end</span> <span class="k">do</span>
+    <span class="k">end</span> <span class="k">associate</span>
+<span class="k">end</span> <span class="k">subroutine</span> interface_body</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

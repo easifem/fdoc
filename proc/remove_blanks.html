@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>remove_blanks &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_util.f90.html">fdoc_util.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_util.html">fdoc_util</a></div>
+<h1><span class="kind">function</span>remove_blanks<span class="attr attr-pure" title="Has no side effects">pure</span></h1>
+<div class="sig"><span class="k">pure</span> character(len=len(s)-count_blanks(s)) <span class="k">function</span> remove_blanks(<span class="intent attr-in" title="intent(in)">s</span>) <span class="k">result</span>(t)</div>
+<div class="doc">
+<p><code>s</code> without blanks and tabs.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-s"><td class="name">s</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the string</p></td></tr>
+</tbody>
+</table>
+<h2 id="result">Result</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-t"><td class="name">t</td><td class="type">character(len=len(s)-count_blanks(s))</td><td class="attributes"><span class="attr attr-private">private</span></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/find_ford_link.html">find_ford_link</a></li><li><a href="../proc/parse_declarator.html">parse_declarator</a></li><li><a href="../proc/parse_procedure_header.html">parse_procedure_header</a></li><li><a href="../proc/parse_type.html">parse_type</a></li><li><a href="../proc/read_attribute_statement.html">read_attribute_statement</a></li><li><a href="../proc/read_declaration.html">read_declaration</a></li><li><a href="../proc/read_submodule.html">read_submodule</a></li><li><a href="../proc/read_type_statement.html">read_type_statement</a></li></ul>
+<div class="graph"><svg width="872pt" height="348pt"
+ viewBox="0 0 872 348" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 344)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/remove_blanks.html" fill="white" stroke="none"><rect fill="#0b7285" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-199.6" width="102.6" height="21.6"/><text x="51.3" y="-184.1">remove_blanks</text></a><a href="../proc/parse_type.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="179.4" y="-219.6" width="78.7" height="21.6"/><text x="218.8" y="-204.1">parse_type</text></a><path d="M179,-204.1C159,-201.7 134.2,-198.7 111.8,-196"/><polygon fill="#8a93a5" points="112.1,-193.6 104.9,-195.2 111.5,-198.4"/><a href="../proc/parse_declarator.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="162.8" y="-179.6" width="112" height="21.6"/><text x="218.8" y="-164.1">parse_declarator</text></a><path d="M162.7,-175.5C146.3,-177.4 128.2,-179.6 111.6,-181.6"/><polygon fill="#8a93a5" points="111.7,-179.2 105,-182.4 112.3,-184"/><a href="../proc/parse_procedure_header.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="138.6" y="-259.6" width="160.4" height="21.6"/><text x="218.8" y="-244.1">parse_procedure_header</text></a><path d="M167.5,-237.6C157.8,-235 147.8,-232.1 138.6,-228.8 119.1,-221.9 98.1,-212.2 81.7,-204.1"/><polygon fill="#8a93a5" points="83.2,-202.1 75.9,-201.2 81,-206.5"/><a href="../proc/find_ford_link.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="172.9" y="-61.6" width="91.7" height="21.6"/><text x="218.8" y="-46.1">find_ford_link</text></a><path d="M172.7,-56.5C160.9,-59.5 148.7,-64 138.6,-70.8 101,-96.1 73.9,-143.5 60.9,-169.9"/><polygon fill="#8a93a5" points="58.8,-168.6 58,-176 63.2,-170.7"/><a href="../proc/read_submodule.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="163.1" y="-299.6" width="111.2" height="21.6"/><text x="218.8" y="-284.1">read_submodule</text></a><path d="M162.7,-278.7C154.4,-276.1 146,-272.9 138.6,-268.8 109.5,-253 82.6,-225.1 66.8,-206.8"/><polygon fill="#8a93a5" points="68.9,-205.5 62.5,-201.7 65.2,-208.6"/><a href="../proc/read_type_statement.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="335" y="-337.6" width="136.5" height="21.6"/><text x="403.2" y="-322.1">read_type_statement</text></a><path d="M334.7,-337.3C278.6,-342.7 198.6,-342.2 138.6,-308.8 98.1,-286.3 71.8,-235.9 59.8,-208.2"/><polygon fill="#8a93a5" points="62.1,-207.2 57.2,-201.7 57.6,-209.1"/><a href="../proc/read_attribute_statement.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="139.3" y="-101.6" width="158.9" height="21.6"/><text x="218.8" y="-86.1">read_attribute_statement</text></a><path d="M171.7,-102C160.5,-105.6 148.8,-110.2 138.6,-115.8 111.5,-130.7 85,-155 68.7,-171.4"/><polygon fill="#8a93a5" points="67.4,-169.2 64.2,-175.9 70.9,-172.7"/><a href="../proc/read_declaration.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="347.6" y="-179.6" width="111.2" height="21.6"/><text x="403.2" y="-164.1">read_declaration</text></a><path d="M357.3,-157.5C304.4,-146.1 214.1,-132.1 138.6,-148.8 117.3,-153.5 95.1,-164 78.5,-173"/><polygon fill="#8a93a5" points="77.5,-170.7 72.6,-176.3 79.9,-175"/><path d="M350.9,-180C324.5,-185.8 292.5,-192.9 266.7,-198.5"/><polygon fill="#8a93a5" points="266.3,-196.1 260,-200 267.4,-200.9"/><path d="M347.5,-168.8C327.4,-168.8 304.4,-168.8 283.6,-168.8"/><polygon fill="#8a93a5" points="283.6,-166.4 276.6,-168.8 283.6,-171.3"/><a href="../proc/open_procedure.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="348.7" y="-259.6" width="109.1" height="21.6"/><text x="403.2" y="-244.1">open_procedure</text></a><path d="M350.9,-237.6C324.5,-231.8 292.5,-224.7 266.7,-219.1"/><polygon fill="#8a93a5" points="267.4,-216.7 260,-217.6 266.3,-221.5"/><path d="M348.5,-248.8C335.5,-248.8 321.4,-248.8 307.4,-248.8"/><polygon fill="#8a93a5" points="307.7,-246.4 300.7,-248.8 307.7,-251.3"/><a href="../proc/portable_line.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="358.8" y="-61.6" width="88.8" height="21.6"/><text x="403.2" y="-46.1">portable_line</text></a><path d="M358.5,-50.8C332.9,-50.8 300.4,-50.8 273.2,-50.8"/><polygon fill="#8a93a5" points="273.5,-48.4 266.5,-50.8 273.5,-53.3"/><a href="../proc/ford_link.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="371.5" y="-101.6" width="63.5" height="21.6"/><text x="403.2" y="-86.1">ford_link</text></a><path d="M371.3,-84C344.4,-78.1 304.8,-69.4 272.9,-62.4"/><polygon fill="#8a93a5" points="273.8,-60.1 266.4,-61 272.7,-64.9"/><a href="../proc/open_unit.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="551.5" y="-278.6" width="71.5" height="21.6"/><text x="587.3" y="-263.1">open_unit</text></a><path d="M551.2,-269.8C489.4,-273.4 360.4,-280.7 282.8,-285.2"/><polygon fill="#8a93a5" points="282.9,-282.7 276.1,-285.6 283.2,-287.6"/><path d="M551.6,-279C521.9,-288.7 478.8,-302.6 446.9,-313"/><polygon fill="#8a93a5" points="446.4,-310.6 440.5,-315 447.9,-315.2"/><path d="M551.2,-264.1C527.2,-261.6 494.8,-258.2 466.5,-255.3"/><polygon fill="#8a93a5" points="466.9,-252.9 459.7,-254.6 466.4,-257.8"/><a href="../proc/parse_statement.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="531.7" y="-179.6" width="111.2" height="21.6"/><text x="587.3" y="-164.1">parse_statement</text></a><path d="M533.4,-157.5C466.4,-143.3 351.2,-118.8 280.6,-103.7"/><polygon fill="#8a93a5" points="281.5,-101.4 274.1,-102.4 280.5,-106.2"/><path d="M531.7,-168.8C511.5,-168.8 488.5,-168.8 467.6,-168.8"/><polygon fill="#8a93a5" points="467.6,-166.4 460.6,-168.8 467.6,-171.3"/><a href="../proc/markdown_to_markdown.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="507.5" y="-61.6" width="159.6" height="21.6"/><text x="587.3" y="-46.1">markdown_to_markdown</text></a><path d="M507.2,-50.8C489.9,-50.8 472,-50.8 456.1,-50.8"/><polygon fill="#8a93a5" points="456.4,-48.4 449.4,-50.8 456.4,-53.3"/><a href="../proc/portable_heading.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="529.9" y="-21.6" width="114.9" height="21.6"/><text x="587.3" y="-6.1">portable_heading</text></a><path d="M535.1,-22C510.4,-27.5 480.9,-34 456.1,-39.4"/><polygon fill="#8a93a5" points="455.7,-37 449.4,-40.9 456.8,-41.8"/><a href="../proc/inline_bracket.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="540" y="-101.6" width="94.6" height="21.6"/><text x="587.3" y="-86.1">inline_bracket</text></a><path d="M539.9,-90.8C510.2,-90.8 472.1,-90.8 443.8,-90.8"/><polygon fill="#8a93a5" points="443.9,-88.4 436.9,-90.8 443.9,-93.3"/><a href="../proc/parse_file~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="703.1" y="-219.6" width="70.8" height="21.6"/><text x="738.5" y="-204.1">parse_file</text></a><path d="M709.1,-220C685.1,-229.5 650.6,-243.2 624.6,-253.4"/><polygon fill="#8a93a5" points="623.9,-251.1 618.3,-255.9 625.7,-255.7"/><path d="M702.9,-199.5C683.7,-194.4 659.6,-187.9 638.4,-182.2"/><polygon fill="#8a93a5" points="639.3,-179.9 631.9,-180.5 638,-184.7"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="711.5" y="-61.6" width="54" height="21.6"/><text x="738.5" y="-46.1" fill="white">...</text><path stroke-dasharray="5,2" d="M711.2,-50.8C701,-50.8 688.8,-50.8 676,-50.8"/><polygon fill="#8a93a5" points="676.1,-48.4 669.1,-50.8 676.1,-53.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="711.5" y="-101.6" width="54" height="21.6"/><text x="738.5" y="-86.1" fill="white">...</text><path stroke-dasharray="5,2" d="M711.2,-90.8C692.4,-90.8 666.5,-90.8 643.3,-90.8"/><polygon fill="#8a93a5" points="643.4,-88.4 636.4,-90.8 643.4,-93.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="809.9" y="-219.6" width="54" height="21.6"/><text x="836.9" y="-204.1" fill="white">...</text><path stroke-dasharray="5,2" d="M809.6,-208.8C801.2,-208.8 791.7,-208.8 782.5,-208.8"/><polygon fill="#8a93a5" points="782.6,-206.4 775.6,-208.8 782.6,-211.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">pure</span> <span class="k">function</span> remove_blanks(s) <span class="k">result</span>(t)
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s   <span class="d">!! the string</span>
+    <span class="k">character</span>(<span class="k">len</span>=<span class="k">len</span>(s) - count_blanks(s)) :: t
+    <span class="k">integer</span> :: k, n
+    n = <span class="n">0</span>
+    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(s)
+        <span class="k">if</span> (s(k:k) == <span class="s">' '</span> <span class="k">.or.</span> s(k:k) == <span class="k">achar</span>(<span class="n">9</span>)) <span class="k">cycle</span>
+        n = n + <span class="n">1</span>
+        t(n:n) = s(k:k)
+    <span class="k">end</span> <span class="k">do</span>
+<span class="k">end</span> <span class="k">function</span> remove_blanks</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

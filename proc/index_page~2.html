@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>index_page &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_site_markdown.f90.html">fdoc_site_markdown.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_site_markdown.html">fdoc_site_markdown</a></div>
+<h1><span class="kind">subroutine</span>index_page<span class="attr attr-private">private</span></h1>
+<div class="sig"><span class="k">subroutine</span> index_page(<span class="intent attr-in" title="intent(in)">site</span>, <span class="intent attr-in" title="intent(in)">front</span>, <span class="intent attr-out" title="intent(out)">text</span>)</div>
+<div class="doc">
+<p>Render the front page.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-site"><td class="name">site</td><td class="type">type(<a href="../type/site_t.html">site_t</a>)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the site</p></td></tr>
+<tr id="variable-front"><td class="name">front</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the project file's text</p></td></tr>
+<tr id="variable-text"><td class="name">text</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>the page</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/logo_name.html">logo_name</a></li><li><a href="../proc/add.html">add</a></li><li><a href="../proc/link_line.html">link_line</a></li><li><a href="../proc/take.html">take</a></li><li><a href="../proc/int_text.html">int_text</a></li><li><a href="../proc/add_heading.html">add_heading</a></li><li><a href="../proc/finish_page.html">finish_page</a></li></ul>
+<div class="graph"><svg width="348pt" height="266pt"
+ viewBox="0 0 348 266" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 261.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/index_page~2.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-139.6" width="81.6" height="21.6"/><text x="40.8" y="-124.1">index_page</text></a><a href="../proc/logo_name.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="123.1" y="-257.6" width="78.7" height="21.6"/><text x="162.4" y="-242.1">logo_name</text></a><path d="M48.3,-140.6C59.9,-160.6 85.9,-201.7 117.6,-226.8 119.7,-228.5 122,-230 124.3,-231.5"/><polygon fill="#8a93a5" points="122.9,-233.5 130.2,-234.8 125.3,-229.2"/><a href="../proc/add.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="264.6" y="-178.6" width="54" height="21.6"/><text x="291.6" y="-163.1">add</text></a><path d="M81.7,-140.5C93.2,-143.6 105.9,-146.6 117.6,-148.8 165.1,-157.6 220.8,-162.8 255.9,-165.5"/><polygon fill="#8a93a5" points="255.7,-168 262.8,-166 256,-163.1"/><a href="../proc/link_line.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="131.7" y="-139.6" width="61.4" height="21.6"/><text x="162.4" y="-124.1">link_line</text></a><path d="M82.3,-128.8C95.5,-128.8 110.2,-128.8 123.2,-128.8"/><polygon fill="#8a93a5" points="123,-131.3 130,-128.8 123,-126.4"/><a href="../proc/take.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="264.6" y="-41.6" width="54" height="21.6"/><text x="291.6" y="-26.1">take</text></a><path d="M53,-117.2C66.9,-103.5 91.8,-81 117.6,-68.8 162.6,-47.5 220,-37.9 256,-33.8"/><polygon fill="#8a93a5" points="256,-36.2 262.7,-33 255.5,-31.4"/><a href="../proc/int_text.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="134.3" y="-99.6" width="56.3" height="21.6"/><text x="162.4" y="-84.1">int_text</text></a><path d="M77.1,-117C92.5,-111.8 110.7,-105.8 126.2,-100.6"/><polygon fill="#8a93a5" points="126.7,-103 132.6,-98.4 125.2,-98.3"/><a href="../proc/add_heading.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="117.6" y="-217.6" width="89.6" height="21.6"/><text x="162.4" y="-202.1">add_heading</text></a><path d="M57.5,-140.4C72.6,-151.4 96.3,-168.3 117.6,-181.8 122.8,-185.1 128.4,-188.4 133.9,-191.6"/><polygon fill="#8a93a5" points="132.5,-193.6 139.8,-195 135,-189.4"/><a href="../proc/finish_page.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="122" y="-21.6" width="80.9" height="21.6"/><text x="162.4" y="-6.1">finish_page</text></a><path d="M49.3,-117.1C61.7,-98.2 88.2,-60.7 117.6,-35.8 121.7,-32.4 126.2,-29.2 130.9,-26.3"/><polygon fill="#8a93a5" points="132,-28.5 136.8,-22.8 129.5,-24.2"/><a href="../proc/last_separator.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="243.2" y="-257.6" width="96.8" height="21.6"/><text x="291.6" y="-242.1">last_separator</text></a><path d="M202.3,-246.8C212.5,-246.8 223.8,-246.8 234.7,-246.8"/><polygon fill="#8a93a5" points="234.5,-249.3 241.5,-246.8 234.5,-244.4"/><path d="M193.6,-138C212.3,-143.8 236.5,-151.2 256.1,-157.2"/><polygon fill="#8a93a5" points="255.3,-159.5 262.7,-159.2 256.7,-154.8"/><path d="M200.2,-195.5C218,-190.1 239.3,-183.5 256.7,-178.2"/><polygon fill="#8a93a5" points="257,-180.7 263,-176.3 255.5,-176"/><path d="M203.3,-17.1C220.2,-19.7 239.7,-22.8 255.9,-25.3"/><polygon fill="#8a93a5" points="255.3,-27.7 262.6,-26.4 256.1,-22.9"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/write_markdown_site.html">write_markdown_site</a></li></ul>
+<div class="graph"><svg width="352pt" height="30pt"
+ viewBox="0 0 352 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/index_page~2.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="81.6" height="21.6"/><text x="40.8" y="-6.1">index_page</text></a><a href="../proc/write_markdown_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="117.6" y="-21.6" width="136.5" height="21.6"/><text x="185.9" y="-6.1">write_markdown_site</text></a><path d="M117.5,-10.8C108.5,-10.8 99.4,-10.8 90.8,-10.8"/><polygon fill="#8a93a5" points="90.8,-8.4 83.8,-10.8 90.8,-13.3"/><a href="../proc/run.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="290.1" y="-21.6" width="54" height="21.6"/><text x="317.1" y="-6.1">run</text></a><path d="M289.7,-10.8C281.7,-10.8 272.5,-10.8 262.9,-10.8"/><polygon fill="#8a93a5" points="263,-8.4 256,-10.8 262.9,-13.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> index_page(site, front, text)
+    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site                    <span class="d">!! the site</span>
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: front               <span class="d">!! the project file's text</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! the page</span>
+    <span class="k">type</span>(buffer_t) :: b, links
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: name
+    <span class="k">integer</span> :: k, up, depth
+
+    <span class="k">associate</span> (s =&gt; site%s)
+        <span class="k">call</span> logo_name(s, name)
+        <span class="k">if</span> (<span class="k">len</span>(name) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, <span class="s">'![]('</span>//name//<span class="s">')'</span>//NL//NL)
+        <span class="k">call</span> add(b, <span class="s">'# '</span>//s%project//NL//NL)
+        <span class="k">if</span> (<span class="k">allocated</span>(s%summary)) <span class="k">call</span> add(b, s%summary//NL//NL)
+        <span class="k">if</span> (<span class="k">allocated</span>(s%author)) <span class="k">call</span> add(b, <span class="s">'By '</span>//s%author//NL//NL)
+        <span class="k">call</span> link_line(s%project_github, <span class="s">'Source on GitHub'</span>, links)
+        <span class="k">call</span> link_line(s%project_gitlab, <span class="s">'Source on GitLab'</span>, links)
+        <span class="k">call</span> link_line(s%project_bitbucket, <span class="s">'Source on Bitbucket'</span>, links)
+        <span class="k">call</span> link_line(s%project_sourceforge, <span class="s">'Source on SourceForge'</span>, links)
+        <span class="k">call</span> link_line(s%project_website, <span class="s">'Project website'</span>, links)
+        <span class="k">call</span> link_line(s%project_download, <span class="s">'Download'</span>, links)
+        <span class="k">call</span> take(links, name)
+        <span class="k">if</span> (<span class="k">len</span>(name) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, name//NL)
+        <span class="k">do</span> k = <span class="n">1</span>, NUM_LISTS
+            <span class="k">if</span> (<span class="k">size</span>(site%members(k)%ids) == <span class="n">0</span>) <span class="k">cycle</span>
+            <span class="k">call</span> add(b, <span class="s">'- ['</span>//<span class="k">trim</span>(LIST_TITLE(k))//<span class="s">'](lists/'</span>//<span class="k">trim</span>(LIST_FILE(k))//<span class="s">'.md) ('</span>// &amp;
+                     <span class="k">trim</span>(int_text(<span class="k">size</span>(site%members(k)%ids)))//<span class="s">')'</span>//NL)
+        <span class="k">end</span> <span class="k">do</span>
+        <span class="k">call</span> add(b, NL)
+        <span class="k">if</span> (<span class="k">size</span>(site%pages) &gt; <span class="n">0</span>) <span class="k">then</span>
+            <span class="k">call</span> add_heading(<span class="s">'Pages'</span>, b)
+            <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(site%pages)
+                depth = <span class="n">0</span>
+                up = site%pages(k)%parent
+                <span class="k">do</span> <span class="k">while</span> (up &gt; <span class="n">0</span>)
+                    depth = depth + <span class="n">1</span>
+                    up = site%pages(up)%parent
+                <span class="k">end</span> <span class="k">do</span>
+                <span class="k">call</span> add(b, <span class="k">repeat</span>(<span class="s">'  '</span>, depth)//<span class="s">'- ['</span>//site%pages(k)%title//<span class="s">'](page/'</span>// &amp;
+                         site%pages(k)%path(:<span class="k">len</span>(site%pages(k)%path) - <span class="n">5</span>)//<span class="s">'.md)'</span>//NL)
+            <span class="k">end</span> <span class="k">do</span>
+            <span class="k">call</span> add(b, NL)
+        <span class="k">end</span> <span class="k">if</span>
+        <span class="k">call</span> add(b, front)
+    <span class="k">end</span> <span class="k">associate</span>
+    <span class="k">call</span> finish_page(b, text)
+<span class="k">end</span> <span class="k">subroutine</span> index_page</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fdoc_site_markdown.f90 &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a class="here" href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><ul data-list="files"></ul>
+<h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<h1><span class="kind">file</span>fdoc_site_markdown.f90</h1>
+<h2 id="contents">Contents</h2>
+<div class="item" id="module-fdoc_site_markdown"><h3><a href="../module/fdoc_site_markdown.html">fdoc_site_markdown</a><span class="attr attr-private">private</span></h3>
+<p>Writing the documentation as Markdown files, one for each page of the HTML site, at the same paths
+with <code>.md</code> in place of <code>.html</code>. Documentation is already Markdown by this point: see
+<a href="../proc/markdown_to_markdown.html">markdown_to_markdown</a>. There are no graphs, search or <code>modules.json</code>.</p>
+</div>
+<h2 id="files-this-one-depends-on">Files this one depends on</h2>
+<div class="graph"><svg width="1328pt" height="1201pt"
+ viewBox="0 0 1328 1201" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 1197)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../sourcefile/fdoc_site_markdown.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" stroke="#f0a868" stroke-width="2" rx="7.2" x="1164.9" y="-492.2" width="155.3" height="21.6"/><text x="1242.6" y="-476.7">fdoc_site_markdown.f90</text></a><a href="../sourcefile/fdoc_util.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="0" y="-925.2" width="84.5" height="21.6"/><text x="42.3" y="-909.7">fdoc_util.f90</text></a><path d="M498.9,-1183.4C429.6,-1173.1 409.8,-1198.2 341.3,-1183.4"/><a href="../sourcefile/fdoc_buffer.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="289.8" y="-215.2" width="101.1" height="21.6"/><text x="340.3" y="-199.7">fdoc_buffer.f90</text></a><path d="M1238.7,-469.9C1222.5,-409.7 1138.7,-133.4 954.2,-109.4"/><path d="M952.2,-109.4C900.1,-88.5 917.1,-39.7 865.5,-17.4 781,19.1 748.6,-10.8 659,-31.4"/><path d="M657,-31.4C628.4,-37.5 619.3,-35.8 594,-50.4 575,-61.5 576.5,-72.4 558,-84.4 534.9,-99.5 527,-99.6 500.9,-108.4"/><path d="M498.9,-108.4C472.8,-117.2 465.8,-119 441.7,-132.4 412.1,-149 380.7,-172.6 361.1,-188.2"/><polygon fill="#8a93a5" points="359.8,-186.1 355.8,-192.4 362.8,-190"/><a href="../sourcefile/fdoc_model.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="288.7" y="-312.2" width="103.3" height="21.6"/><text x="340.3" y="-296.7">fdoc_model.f90</text></a><path d="M952.2,-109.4C851.6,-105.5 589.1,-98 500.9,-146.4"/><a href="../sourcefile/fdoc_settings.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="123.4" y="-965.2" width="112.7" height="21.6"/><text x="179.7" y="-949.7">fdoc_settings.f90</text></a><path d="M1083.9,-788.4C1029.5,-851 1057.9,-893.7 1004.8,-957.4 906,-1076.2 866.3,-1104.4 721.9,-1159.4 629.6,-1194.6 598.2,-1200.3 500.9,-1183.4"/><path d="M498.9,-1183.4C413.4,-1170.7 424.9,-1091.5 341.3,-1069.4"/><a href="../sourcefile/fdoc_project.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="604.5" y="-721.2" width="106.9" height="21.6"/><text x="658" y="-705.7">fdoc_project.f90</text></a><path d="M810.7,-710.4C781.1,-706.8 748,-706.4 720.2,-707"/><polygon fill="#8a93a5" points="720.3,-704.6 713.3,-707.2 720.4,-709.5"/><a href="../sourcefile/fdoc_pages.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="901.5" y="-799.2" width="103.3" height="21.6"/><text x="953.2" y="-783.7">fdoc_pages.f90</text></a><path d="M1083.9,-788.4C1062.1,-813.5 1022.3,-809.7 992.5,-801.9"/><polygon fill="#8a93a5" points="993.3,-799.6 985.9,-800.1 991.9,-804.3"/><a href="../sourcefile/fdoc_urls.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="455.5" y="-196.2" width="88.8" height="21.6"/><text x="499.9" y="-180.7">fdoc_urls.f90</text></a><path d="M952.2,-109.4C800.6,-102.3 624.1,-148.1 544.1,-171.8"/><polygon fill="#8a93a5" points="543.7,-169.4 537.7,-173.7 545.1,-174.1"/><a href="../sourcefile/fdoc_progress.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="120.5" y="-654.2" width="118.5" height="21.6"/><text x="179.7" y="-638.7">fdoc_progress.f90</text></a><path d="M1238,-493.2C1224.2,-536.6 1171.3,-690.1 1085.9,-788.4"/><path d="M1083.9,-788.4C1039.8,-839.2 1011.9,-745 954.2,-710.4"/><path d="M952.2,-710.4C830.7,-637.5 470.6,-469.3 341.3,-527.4"/><a href="../sourcefile/fdoc_shell.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="293" y="-577.2" width="94.6" height="21.6"/><text x="340.3" y="-561.7">fdoc_shell.f90</text></a><path d="M952.2,-710.4C899,-678.5 874.2,-718 812.7,-710.4"/><path d="M810.7,-710.4C768.5,-705.2 481.8,-621.8 441.7,-607.4 425.2,-601.5 421.9,-598.2 405.7,-591.4 397.2,-587.9 387.9,-584.2 379.1,-580.8"/><polygon fill="#8a93a5" points="380.1,-578.5 372.7,-578.3 378.3,-583.1"/><a href="../sourcefile/fdoc_site.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="1040.8" y="-492.2" width="88.1" height="21.6"/><text x="1084.9" y="-476.7">fdoc_site.f90</text></a><path d="M1164.2,-481.4C1155.1,-481.4 1146.1,-481.4 1137.5,-481.4"/><polygon fill="#8a93a5" points="1137.6,-479 1130.6,-481.4 1137.6,-483.9"/><path d="M306.1,-290.2C262.4,-276 190.2,-254.2 180.7,-262.4"/><path d="M140.6,-943.2C124.6,-938.5 105.9,-932.9 89.1,-928"/><polygon fill="#8a93a5" points="89.9,-925.7 82.5,-926 88.5,-930.4"/><path d="M610,-721.7C604.3,-724.1 598.9,-727 594,-730.4 572.1,-746.2 582.1,-767.2 558,-779.4 445.8,-836.2 390.8,-729.4 275,-778.4 219.6,-801.8 238.8,-859.8 180.7,-875.4"/><path d="M650.6,-699.3C637.8,-676.3 608.6,-621.3 594,-571.4 562.8,-465 626,-412.1 558,-324.4 541.2,-302.6 525.1,-313.5 500.9,-300.4"/><path d="M605,-721.7C601,-724.1 597.2,-727 594,-730.4 543.2,-786.3 599.5,-833.4 558,-896.4 523.1,-949.5 491.3,-939.7 441.7,-979.4 395,-1016.9 399.1,-1085.5 341.3,-1069.4"/><path d="M339.3,-1069.4C309.9,-1061.5 300.8,-1061.7 275,-1045.4 242.5,-1024.9 211.8,-991.9 194.8,-971.7"/><polygon fill="#8a93a5" points="196.8,-970.4 190.5,-966.6 193.1,-973.6"/><path d="M655.5,-699.3C649,-649.6 619.5,-443.8 558,-286.4 546.1,-255.8 526.1,-223.2 513.3,-203.6"/><polygon fill="#8a93a5" points="515.5,-202.4 509.5,-198 511.4,-205.1"/><path d="M498.9,-682.4C473.1,-672.7 465.4,-672.5 441.7,-658.4 424.1,-647.9 423.6,-639.6 405.7,-629.4 379.2,-614.3 371.5,-610.1 341.3,-605.4"/><path d="M339.3,-605.4C294.2,-598.4 243,-615.3 211.2,-628.8"/><polygon fill="#8a93a5" points="210.4,-626.5 205,-631.5 212.4,-631"/><path d="M604,-705.8C573.2,-701.9 534,-694.9 500.9,-682.4"/><path d="M498.9,-682.4C473.1,-672.7 462.1,-677 441.7,-658.4 416.7,-635.7 431,-613.8 405.7,-591.4 401.2,-587.4 396,-584.1 390.5,-581.2"/><polygon fill="#8a93a5" points="391.7,-579 384.3,-578.2 389.6,-583.5"/><a href="../sourcefile/fdoc_input.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="451.8" y="-770.2" width="96.1" height="21.6"/><text x="499.9" y="-754.7">fdoc_input.f90</text></a><path d="M621.1,-721.7C598.4,-728.8 568.9,-738.1 544.7,-745.7"/><polygon fill="#8a93a5" points="544.2,-743.3 538.2,-747.7 545.6,-747.9"/><a href="../sourcefile/fdoc_parser.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="447.5" y="-887.2" width="104.7" height="21.6"/><text x="499.9" y="-871.7">fdoc_parser.f90</text></a><path d="M607.3,-721.6C602.5,-724 598,-726.9 594,-730.4 564.4,-757 579.6,-778.9 558,-812.4 546.8,-829.9 530.8,-847.4 518.6,-859.6"/><polygon fill="#8a93a5" points="516.9,-857.8 513.7,-864.5 520.4,-861.3"/><path d="M946.9,-799.5C922.3,-849.6 814.3,-1055.2 659,-1145.4"/><path d="M498.9,-1069.4C429.7,-1058.5 409,-1087.6 341.3,-1069.4"/><path d="M945.9,-799.6C928.9,-828 878.9,-902.2 812.7,-915.4"/><path d="M810.7,-915.4C721.3,-933.3 790.7,-790.3 721.9,-730.4 719.8,-728.7 717.7,-727 715.4,-725.6"/><polygon fill="#8a93a5" points="716.8,-723.6 709.5,-722.3 714.4,-727.9"/><path d="M810.7,-915.4C697.5,-937.6 671.5,-877.2 558,-856.4 433.2,-833.5 379.4,-890.6 275,-818.4 219.8,-780.3 194.1,-699.1 184.9,-662.3"/><polygon fill="#8a93a5" points="187.4,-662.1 183.3,-655.8 182.6,-663.2"/><a href="../sourcefile/fdoc_project_file.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="275" y="-965.2" width="130.8" height="21.6"/><text x="340.3" y="-949.7">fdoc_project_file.f90</text></a><path d="M810.7,-915.4C742.1,-929.1 781.9,-1009.5 721.9,-1045.4 637.1,-1096.2 598.2,-1086.4 500.9,-1069.4"/><path d="M498.9,-1069.4C435.7,-1059.4 380,-1001.6 355.1,-971.9"/><polygon fill="#8a93a5" points="357.1,-970.4 350.7,-966.6 353.3,-973.5"/><a href="../sourcefile/fdoc_markdown.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="594" y="-761.2" width="127.9" height="21.6"/><text x="658" y="-745.7">fdoc_markdown.f90</text></a><path d="M810.7,-915.4C732.6,-931 682.3,-816.1 665.4,-769.5"/><polygon fill="#8a93a5" points="667.7,-768.8 663.1,-763 663.1,-770.5"/><a href="../sourcefile/fdoc_docs.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="764" y="-760.2" width="95.3" height="21.6"/><text x="811.7" y="-744.7">fdoc_docs.f90</text></a><path d="M911.8,-777.1C895.9,-772.7 877.5,-767.6 860.9,-762.9"/><polygon fill="#8a93a5" points="861.8,-760.6 854.4,-761.1 860.5,-765.3"/><path d="M472.2,-196.6C462.6,-200.8 451.6,-205.7 441.7,-210.4 396.4,-232.1 391.2,-256.5 341.3,-262.4"/><path d="M339.3,-262.4C269.3,-270.8 234.5,-216.9 180.7,-262.4"/><path d="M455,-190.7C437.9,-192.8 418,-195.2 399.7,-197.4"/><polygon fill="#8a93a5" points="399.5,-194.9 392.9,-198.2 400.1,-199.8"/><path d="M463.4,-196.6C455.7,-200.2 447.9,-204.7 441.7,-210.4 417.1,-233 430.8,-254.4 405.7,-276.4 401.2,-280.4 396,-283.8 390.5,-286.6"/><polygon fill="#8a93a5" points="389.6,-284.4 384.3,-289.6 391.7,-288.8"/><path d="M1082.3,-470.2C1075.6,-424.6 1044.7,-250.9 954.2,-147.4"/><path d="M952.2,-147.4C935.8,-128.7 919.3,-140.9 901.5,-123.4 875.7,-98 892.5,-74.5 865.5,-50.4 846.9,-33.8 835.6,-41.3 812.7,-31.4"/><path d="M810.7,-31.4C722,6.6 687.3,7.3 594,-17.4 548,-29.6 547.2,-59.3 500.9,-70.4"/><path d="M498.9,-70.4C337.5,-105.3 306.7,-155.7 180.7,-262.4"/><path d="M178.7,-262.4C76.6,-345.1 49,-795.4 44.1,-894.9"/><polygon fill="#8a93a5" points="41.7,-894.6 43.8,-901.7 46.6,-894.8"/><path d="M810.7,-31.4C748.7,-4.9 724.7,-16.3 659,-31.4"/><path d="M657,-224.4C632.1,-213.5 465.5,-262.7 384.9,-287.7"/><polygon fill="#8a93a5" points="384.3,-285.3 378.4,-289.7 385.8,-290"/><path d="M1082.6,-492.6C1077.2,-535.1 1055.1,-690.8 1004.8,-808.4 942.7,-953.7 970.7,-1107.4 812.7,-1107.4 812.7,-1107.4 812.7,-1107.4 657,-1107.4 515.7,-1107.4 477.8,-1106 341.3,-1069.4"/><path d="M810.7,-595.4C758.9,-625 704.7,-670 677.2,-694"/><polygon fill="#8a93a5" points="675.9,-691.9 672.3,-698.4 679.2,-695.6"/><path d="M1081.7,-492.6C1074.5,-528.2 1049.5,-641.1 1004.8,-724.4 995.6,-741.7 981.5,-759 970.6,-771.3"/><polygon fill="#8a93a5" points="968.8,-769.6 965.9,-776.4 972.4,-772.9"/><path d="M1040.6,-483.3C1015.3,-483.9 982.9,-483.9 954.2,-481.4"/><path d="M952.2,-481.4C928.2,-479.4 921.1,-476.3 901.5,-462.4 888.8,-453.5 734.5,-257.4 721.9,-248.4 697.5,-231.1 687.4,-233.7 659,-224.4"/><path d="M657,-224.4C623.6,-209.8 583.8,-199.9 552.7,-193.8"/><polygon fill="#8a93a5" points="553.4,-191.4 546.1,-192.5 552.5,-196.3"/><path d="M810.7,-481.4C601.3,-471.3 531,-438.2 341.3,-527.4"/><path d="M952.2,-481.4C872.2,-477.8 882.3,-555.8 812.7,-595.4"/><path d="M810.7,-595.4C741.4,-634.9 504.4,-597.2 396.1,-577.2"/><polygon fill="#8a93a5" points="396.8,-574.8 389.4,-575.9 395.9,-579.6"/><a href="../sourcefile/fdoc_graphs.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="757.9" y="-453.2" width="107.6" height="21.6"/><text x="811.7" y="-437.7">fdoc_graphs.f90</text></a><path d="M952.2,-481.4C916.1,-478.4 876.6,-466.4 848.8,-456.6"/><polygon fill="#8a93a5" points="849.8,-454.3 842.4,-454.2 848.1,-458.9"/><a href="../sourcefile/fdoc_highlight.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="441.7" y="-426.2" width="116.3" height="21.6"/><text x="499.9" y="-410.7">fdoc_highlight.f90</text></a><path d="M952.2,-481.4C890.4,-476.2 874.2,-488.9 812.7,-481.4"/><path d="M810.7,-481.4C762.2,-475.5 632,-446.1 556.7,-428.6"/><polygon fill="#8a93a5" points="557.5,-426.2 550.2,-427 556.4,-431"/><a href="../sourcefile/fdoc_generics.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="599.4" y="-81.2" width="117" height="21.6"/><text x="658" y="-65.7">fdoc_generics.f90</text></a><path d="M952.2,-147.4C936.2,-130.7 804,-100.6 722.7,-83.4"/><polygon fill="#8a93a5" points="723.3,-81.1 716,-82 722.3,-85.9"/><a href="../sourcefile/fdoc_stats.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="905.5" y="-453.2" width="95.3" height="21.6"/><text x="953.2" y="-437.7">fdoc_stats.f90</text></a><path d="M1046.4,-470.1C1031.7,-465.7 1014.8,-460.6 999.4,-456"/><polygon fill="#8a93a5" points="1000.5,-453.8 993.1,-454.1 999.1,-458.5"/><a href="../sourcefile/fdoc_assets.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="759" y="-81.2" width="105.5" height="21.6"/><text x="811.7" y="-65.7">fdoc_assets.f90</text></a><path d="M952.2,-147.4C935,-129.4 923.5,-135.2 901.5,-123.4 879.5,-111.7 855.2,-97 837.6,-86.1"/><polygon fill="#8a93a5" points="839,-84.1 831.7,-82.5 836.4,-88.3"/><path d="M339.3,-643.4C309.5,-643.4 297.4,-642.7 275,-662.4 197.2,-730.7 281.3,-850.9 180.7,-875.4"/><path d="M178.7,-875.4C147.9,-882.9 113.6,-892.8 87.2,-900.8"/><polygon fill="#8a93a5" points="86.7,-898.4 80.7,-902.7 88.1,-903.1"/><path d="M451.4,-749.5C401.9,-742 324.8,-738.9 275,-778.4 234.3,-810.7 264.8,-844.5 239,-889.4 228.4,-907.7 212.1,-925.3 199.5,-937.6"/><polygon fill="#8a93a5" points="198.1,-935.5 194.7,-942.1 201.4,-939.1"/><path d="M462.7,-748.1C455.1,-744.6 447.7,-740.1 441.7,-734.4 415.8,-709.8 433.2,-685.4 405.7,-662.4 382.8,-643.3 371.2,-643.5 341.3,-643.4"/><path d="M339.3,-643.4C309.1,-643.4 275.7,-643.4 247.4,-643.4"/><polygon fill="#8a93a5" points="247.6,-640.9 240.6,-643.4 247.6,-645.8"/><path d="M486.3,-748.5C473.5,-736.8 453.9,-717 441.7,-696.4 416.6,-653.9 439.9,-627 405.7,-591.4 402.1,-587.6 397.8,-584.4 393.2,-581.6"/><polygon fill="#8a93a5" points="394.4,-579.5 387,-578.4 392.1,-583.8"/><a href="../sourcefile/fdoc_fypp.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="294.1" y="-693.2" width="92.5" height="21.6"/><text x="340.3" y="-677.7">fdoc_fypp.f90</text></a><path d="M469.7,-748.2C460.6,-744.3 450.5,-739.6 441.7,-734.4 424.4,-724.4 423.2,-717.1 405.7,-707.4 398.6,-703.5 390.8,-699.9 383.1,-696.7"/><polygon fill="#8a93a5" points="384.4,-694.6 377,-694.3 382.6,-699.1"/><path d="M447.1,-869C383.4,-861.5 272.5,-853.8 180.7,-875.4"/><path d="M490.2,-865.2C477.3,-847.9 453.4,-813 441.7,-779.4 402.7,-666.7 431.1,-630 405.7,-513.4 389.9,-440.7 361.2,-356.8 348.1,-320.2"/><polygon fill="#8a93a5" points="350.5,-319.5 345.8,-313.7 345.9,-321.1"/><path d="M489.3,-887.4C467.8,-912 416.6,-969.8 405.7,-974.4 344,-1000.9 264.2,-983 218.1,-968.3"/><polygon fill="#8a93a5" points="219,-966 211.6,-966.1 217.5,-970.6"/><path d="M483.7,-887.6C465.8,-900.3 434.8,-921.1 405.7,-934.4 401,-936.6 396.1,-938.6 391,-940.4"/><polygon fill="#8a93a5" points="390.4,-938 384.6,-942.7 392,-942.7"/><a href="../sourcefile/fdoc_decl.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="294.5" y="-925.2" width="91.7" height="21.6"/><text x="340.3" y="-909.7">fdoc_decl.f90</text></a><path d="M452,-887.7C434,-892.1 413.3,-897.1 394.7,-901.5"/><polygon fill="#8a93a5" points="394.3,-899.1 388.1,-903.1 395.5,-903.9"/><a href="../sourcefile/fdoc_intrinsics.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="281.1" y="-809.2" width="118.5" height="21.6"/><text x="340.3" y="-793.7">fdoc_intrinsics.f90</text></a><path d="M476.3,-865.3C448.8,-851.6 402.1,-828.5 371.5,-813.4"/><polygon fill="#8a93a5" points="372.8,-811.3 365.5,-810.4 370.7,-815.7"/><path d="M297.5,-943.2C289.9,-940.6 282.1,-937.7 275,-934.4 230.1,-913.8 228.8,-864.1 180.7,-875.4"/><path d="M274.8,-954.4C264.9,-954.4 254.7,-954.4 244.8,-954.4"/><polygon fill="#8a93a5" points="245.1,-952 238.1,-954.4 245.1,-956.9"/><path d="M287.2,-943.3C282.7,-940.9 278.5,-938 275,-934.4 254.8,-914.5 202.5,-724.6 185.9,-662.8"/><polygon fill="#8a93a5" points="188.3,-662.2 184.1,-656.1 183.5,-663.5"/><path d="M650.2,-761.4C638.2,-781.3 612.4,-824.9 594,-863.4 575.6,-901.9 584.4,-918.9 558,-952.4 538.7,-977 525.4,-974 500.9,-993.4"/><path d="M498.9,-993.4C459.7,-1024.4 319.7,-996.7 275,-974.4 220.6,-947.4 239.8,-861.1 180.7,-875.4"/><path d="M604.1,-739.1C600.3,-736.8 596.9,-733.9 594,-730.4 546.7,-672.4 590.9,-462.7 558,-395.4 516.6,-310.8 419.2,-247.5 370.4,-219.8"/><polygon fill="#8a93a5" points="371.6,-217.7 364.3,-216.4 369.2,-221.9"/><path d="M498.9,-993.4C477.3,-1010.5 465.5,-1003.5 441.7,-1017.4 398.4,-1042.8 389.8,-1082.9 341.3,-1069.4"/><path d="M593.6,-740.4C539,-730.6 465.2,-714.7 441.7,-696.4 415.1,-675.7 431.2,-651.6 405.7,-629.4 382.7,-609.4 371.5,-610.1 341.3,-605.4"/><path d="M605.9,-739.2C601.5,-736.8 597.5,-733.9 594,-730.4 551.3,-686.8 514.9,-496 504.1,-434.6"/><polygon fill="#8a93a5" points="506.6,-434.5 503,-428 501.8,-435.3"/><path d="M806.9,-760.6C785.3,-823.9 678,-1136.1 659,-1145.4"/><path d="M657,-1145.4C570.5,-1187.8 537.2,-1157.4 441.7,-1169.4 397,-1175 386.3,-1180.8 341.3,-1183.4"/><path d="M339.3,-1183.4C189.8,-1187.1 82.4,-994.3 52,-932.9"/><polygon fill="#8a93a5" points="54.3,-932.1 49,-926.8 49.9,-934.2"/><path d="M778,-738.2C770.8,-734.6 763.6,-730.1 757.9,-724.4 748.9,-715.5 567.9,-322.4 558,-314.4 537.7,-298 523.9,-312.9 500.9,-300.4"/><path d="M805.7,-760.4C793.9,-785.6 762,-848.9 721.9,-891.4 642,-976 610.4,-992.3 500.9,-1031.4"/><path d="M766.8,-738.1C749.4,-733.7 729.1,-728.5 710.9,-723.8"/><polygon fill="#8a93a5" points="711.6,-721.4 704.2,-722.1 710.4,-726.2"/><path d="M775,-738.2C768.5,-734.7 762.4,-730.2 757.9,-724.4 707.4,-659.8 751.9,-619.8 721.9,-543.4 666.1,-401.6 554.4,-253.1 515,-203.1"/><polygon fill="#8a93a5" points="517.2,-201.8 510.9,-197.8 513.3,-204.9"/><path d="M782.7,-738.1C774.4,-734.3 765.5,-729.6 757.9,-724.4 739.7,-712 740.1,-702.7 721.9,-690.4 683.7,-664.8 383.3,-508.6 341.3,-527.4"/><path d="M763.9,-749.7C753.4,-749.8 741.9,-749.9 730.5,-750"/><polygon fill="#8a93a5" points="730.8,-747.5 723.8,-750 730.8,-752.4"/><path d="M657,-262.4C597.2,-225.7 411,-254.1 341.3,-262.4"/><path d="M807.2,-431.5C786.2,-366.8 669.9,-39.2 500.9,-108.4"/><path d="M793.1,-431.2C775.5,-420.3 747.4,-403.5 721.9,-391.4 694.8,-378.6 687.4,-376.8 659,-367.4"/><path d="M657,-367.4C629.7,-358.5 618.9,-367.7 594,-353.4 573.6,-341.7 578.4,-326.4 558,-314.4 535.5,-301.1 523.9,-312.9 500.9,-300.4"/><path d="M498.9,-300.4C467.3,-283.4 426.7,-284.1 394.6,-288.8"/><polygon fill="#8a93a5" points="394.2,-286.4 387.7,-289.9 395,-291.2"/><path d="M774.1,-453.7C767.9,-457.2 762,-461.7 757.9,-467.4 678.7,-577.5 782.8,-649.2 721.9,-770.4 686.8,-840.3 635.4,-825 594,-891.4 565.5,-937.3 594.3,-967.5 558,-1007.4 539.5,-1027.8 525.8,-1019.6 500.9,-1031.4"/><path d="M498.9,-1031.4C467.1,-1048.3 376.1,-1078.8 341.3,-1069.4"/><path d="M777.2,-453.7C770.2,-457.2 763.3,-461.8 757.9,-467.4 694.9,-534 669.8,-646 662,-690.9"/><polygon fill="#8a93a5" points="659.6,-690.4 660.8,-697.7 664.4,-691.2"/><path d="M806.3,-431.2C795.5,-404.7 765.3,-337.7 721.9,-296.4 698.8,-274.5 686,-279.1 659,-262.4"/><path d="M657,-262.4C631.5,-246.7 621.1,-251.2 594,-238.4 570.1,-227.1 544,-212.1 525.6,-200.9"/><polygon fill="#8a93a5" points="527.2,-199 519.9,-197.4 524.6,-203.2"/><path d="M657,-367.4C611.1,-352.4 483.5,-371.3 441.7,-395.4 377.9,-432.4 407.9,-495.8 341.3,-527.4"/><path d="M339.3,-527.4C312.3,-540.1 300.5,-531 275,-546.4 240.5,-567.3 209.9,-603.7 193.5,-625.5"/><polygon fill="#8a93a5" points="191.5,-624 189.4,-631.1 195.5,-626.9"/><path d="M768.2,-453.6C681.7,-476.5 485.4,-528.4 392.2,-553"/><polygon fill="#8a93a5" points="391.7,-550.6 385.5,-554.8 392.9,-555.3"/><path d="M467.7,-404.2C423.8,-387.9 341.6,-356 275,-321.4 231.1,-298.7 218.2,-230.2 180.7,-262.4"/><path d="M486.3,-404.5C473.6,-392.8 453.9,-373 441.7,-352.4 416.8,-310.3 435.4,-287.3 405.7,-248.4 396.8,-236.8 383.9,-227.1 372,-219.8"/><polygon fill="#8a93a5" points="373.3,-217.7 366,-216.3 370.8,-222"/><path d="M496.4,-426.5C487.6,-465.7 455.3,-600.4 405.7,-702.4 391.5,-731.7 369.5,-762.4 355.2,-781"/><polygon fill="#8a93a5" points="353.7,-779 351.3,-786 357.5,-782"/><path d="M599.1,-64C569.4,-62.3 532.8,-62.7 500.9,-70.4"/><path d="M599.3,-80.2C569.3,-86.3 532.4,-95.5 500.9,-108.4"/><path d="M636.8,-81.7C616.9,-92.6 585.8,-109.3 558,-122.4 533.1,-134.2 525,-133.2 500.9,-146.4"/><path d="M498.9,-146.4C475.4,-159.3 460.6,-146.4 441.7,-165.4 405.2,-202.2 441.3,-238.7 405.7,-276.4 402.1,-280.3 397.8,-283.5 393.2,-286.3"/><polygon fill="#8a93a5" points="392.2,-284.1 387.1,-289.5 394.4,-288.4"/><path d="M646.9,-81.7C630.1,-100.1 594.3,-136.9 558,-160.4 552.2,-164.2 545.6,-167.7 539.1,-170.8"/><polygon fill="#8a93a5" points="538.2,-168.5 532.9,-173.6 540.3,-173"/><path d="M780.4,-59.1C743.1,-45.8 681.9,-26.2 659,-31.4"/></g>
+</svg>
+</div>
+<h2 id="files-that-depend-on-this-one">Files that depend on this one</h2>
+<div class="graph"><svg width="260pt" height="30pt"
+ viewBox="0 0 260 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 25.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../sourcefile/fdoc_site_markdown.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="155.3" height="21.6"/><text x="77.7" y="-6.1">fdoc_site_markdown.f90</text></a><a href="../sourcefile/fdoc.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="191.3" y="-21.6" width="60.7" height="21.6"/><text x="221.6" y="-6.1">fdoc.f90</text></a><path d="M190.9,-10.8C182.9,-10.8 173.8,-10.8 164.4,-10.8"/><polygon fill="#8a93a5" points="164.6,-8.4 157.6,-10.8 164.6,-13.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<pre class="source"><code><a class="ln" id="ln-1" href="#ln-1"></a><span class="k">module</span> fdoc_site_markdown
+<a class="ln" id="ln-2" href="#ln-2"></a><span class="d">!! Writing the documentation as Markdown files, one for each page of the HTML site, at the same paths</span>
+<a class="ln" id="ln-3" href="#ln-3"></a><span class="d">!! with `.md` in place of `.html`. Documentation is already Markdown by this point: see</span>
+<a class="ln" id="ln-4" href="#ln-4"></a><span class="d">!! [[markdown_to_markdown]]. There are no graphs, search or `modules.json`.</span>
+<a class="ln" id="ln-5" href="#ln-5"></a><span class="d">!!</span>
+<a class="ln" id="ln-6" href="#ln-6"></a><span class="d">!! Pages are rendered and written in parallel, so nothing that renders a page calls a function returning</span>
+<a class="ln" id="ln-7" href="#ln-7"></a><span class="d">!! a deferred-length string (see `example/slen_race.f90`).</span>
+<a class="ln" id="ln-8" href="#ln-8"></a><span class="k">use</span> fdoc_util
+<a class="ln" id="ln-9" href="#ln-9"></a><span class="k">use</span> fdoc_buffer
+<a class="ln" id="ln-10" href="#ln-10"></a><span class="k">use</span> fdoc_model
+<a class="ln" id="ln-11" href="#ln-11"></a><span class="k">use</span> fdoc_settings, <span class="k">only</span>: settings_t
+<a class="ln" id="ln-12" href="#ln-12"></a><span class="k">use</span> fdoc_project, <span class="k">only</span>: project_t
+<a class="ln" id="ln-13" href="#ln-13"></a><span class="k">use</span> fdoc_pages, <span class="k">only</span>: page_t
+<a class="ln" id="ln-14" href="#ln-14"></a><span class="k">use</span> fdoc_urls, <span class="k">only</span>: entity_url, entity_anchor, markdown_url, is_shown
+<a class="ln" id="ln-15" href="#ln-15"></a><span class="k">use</span> fdoc_progress, <span class="k">only</span>: progress_start, progress_tick, progress_finish, warn
+<a class="ln" id="ln-16" href="#ln-16"></a><span class="k">use</span> fdoc_shell, <span class="k">only</span>: make_directory, quoted_path, run_command
+<a class="ln" id="ln-17" href="#ln-17"></a><span class="k">use</span> fdoc_site, <span class="k">only</span>: site_t, prepare_site, copy_project_files, page_directories, children_of, has_page, display_name, &amp;
+<a class="ln" id="ln-18" href="#ln-18"></a>                     entity_word, wants_source, logo_name, repeats_module, LIST_FILES, LIST_MODULES, LIST_PROCEDURES, LIST_ABSINT, &amp;
+<a class="ln" id="ln-19" href="#ln-19"></a>                     LIST_TYPES, LIST_PROGRAMS, LIST_BLOCKDATA, LIST_NAMELISTS, NUM_LISTS, LIST_FILE, LIST_TITLE, LIST_NOUN
+<a class="ln" id="ln-20" href="#ln-20"></a><span class="k">implicit</span> <span class="k">none</span>
+<a class="ln" id="ln-21" href="#ln-21"></a><span class="k">private</span>
+<a class="ln" id="ln-22" href="#ln-22"></a>
+<a class="ln" id="ln-23" href="#ln-23"></a><span class="k">public</span> :: write_markdown_site
+<a class="ln" id="ln-24" href="#ln-24"></a>
+<a class="ln" id="ln-25" href="#ln-25"></a><span class="k">character</span>, <span class="k">parameter</span> :: NL = <span class="k">achar</span>(<span class="n">10</span>)
+<a class="ln" id="ln-26" href="#ln-26"></a><span class="k">integer</span>, <span class="k">parameter</span> :: MAX_NESTING = <span class="n">16</span>  <span class="d">!! how many levels of containers a page shows</span>
+<a class="ln" id="ln-27" href="#ln-27"></a>
+<a class="ln" id="ln-28" href="#ln-28"></a><span class="d">!&gt; The directories of the output.</span>
+<a class="ln" id="ln-29" href="#ln-29"></a><span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: DIRECTORIES(*) = [<span class="k">character</span>(<span class="k">len</span>=<span class="n">10</span>) :: <span class="s">'lists'</span>, <span class="s">'module'</span>, <span class="s">'proc'</span>, <span class="s">'type'</span>, <span class="s">'interface'</span>, &amp;
+<a class="ln" id="ln-30" href="#ln-30"></a>                                                 <span class="s">'program'</span>, <span class="s">'blockdata'</span>, <span class="s">'namelist'</span>, <span class="s">'sourcefile'</span>, <span class="s">'page'</span>]
+<a class="ln" id="ln-31" href="#ln-31"></a>
+<a class="ln" id="ln-32" href="#ln-32"></a><span class="k">contains</span>
+<a class="ln" id="ln-33" href="#ln-33"></a>
+<a class="ln" id="ln-34" href="#ln-34"></a><span class="d">!&gt; Write `text` as inline code.</span>
+<a class="ln" id="ln-35" href="#ln-35"></a><span class="k">subroutine</span> add_code(text, b)
+<a class="ln" id="ln-36" href="#ln-36"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-37" href="#ln-37"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-38" href="#ln-38"></a>
+<a class="ln" id="ln-39" href="#ln-39"></a>    <span class="k">call</span> add(b, <span class="s">'`'</span>//text//<span class="s">'`'</span>)
+<a class="ln" id="ln-40" href="#ln-40"></a><span class="k">end</span> <span class="k">subroutine</span> add_code
+<a class="ln" id="ln-41" href="#ln-41"></a>
+<a class="ln" id="ln-42" href="#ln-42"></a><span class="d">!&gt; Write `text` as a section heading.</span>
+<a class="ln" id="ln-43" href="#ln-43"></a><span class="k">subroutine</span> add_heading(text, b)
+<a class="ln" id="ln-44" href="#ln-44"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the heading</span>
+<a class="ln" id="ln-45" href="#ln-45"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-46" href="#ln-46"></a>
+<a class="ln" id="ln-47" href="#ln-47"></a>    <span class="k">call</span> add(b, <span class="s">'## '</span>//text//NL//NL)
+<a class="ln" id="ln-48" href="#ln-48"></a><span class="k">end</span> <span class="k">subroutine</span> add_heading
+<a class="ln" id="ln-49" href="#ln-49"></a>
+<a class="ln" id="ln-50" href="#ln-50"></a><span class="d">!&gt; Write an empty HTML element that a link to entity `id` can go to.</span>
+<a class="ln" id="ln-51" href="#ln-51"></a><span class="k">subroutine</span> add_anchor(site, id, b)
+<a class="ln" id="ln-52" href="#ln-52"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-53" href="#ln-53"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the entity</span>
+<a class="ln" id="ln-54" href="#ln-54"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-55" href="#ln-55"></a>
+<a class="ln" id="ln-56" href="#ln-56"></a>    <span class="k">call</span> add(b, <span class="s">'&lt;a id="'</span>)
+<a class="ln" id="ln-57" href="#ln-57"></a>    <span class="k">call</span> entity_anchor(site%p%list, id, b)
+<a class="ln" id="ln-58" href="#ln-58"></a>    <span class="k">call</span> add(b, <span class="s">'"&gt;&lt;/a&gt;'</span>)
+<a class="ln" id="ln-59" href="#ln-59"></a><span class="k">end</span> <span class="k">subroutine</span> add_anchor
+<a class="ln" id="ln-60" href="#ln-60"></a>
+<a class="ln" id="ln-61" href="#ln-61"></a><span class="d">!&gt; Write `name` as code, linked to entity `id` if it can be, from a page one directory below the root.</span>
+<a class="ln" id="ln-62" href="#ln-62"></a><span class="k">subroutine</span> link_to(site, id, name, b)
+<a class="ln" id="ln-63" href="#ln-63"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-64" href="#ln-64"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the entity, or 0</span>
+<a class="ln" id="ln-65" href="#ln-65"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: name    <span class="d">!! the text</span>
+<a class="ln" id="ln-66" href="#ln-66"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-67" href="#ln-67"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: url, <span class="k">link</span>
+<a class="ln" id="ln-68" href="#ln-68"></a>
+<a class="ln" id="ln-69" href="#ln-69"></a>    url = <span class="s">''</span>
+<a class="ln" id="ln-70" href="#ln-70"></a>    <span class="k">if</span> (id &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-71" href="#ln-71"></a>        <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-72" href="#ln-72"></a>            <span class="k">if</span> (is_shown(site%p%list, id) <span class="k">.or.</span> <span class="k">allocated</span>(e%external_url)) <span class="k">call</span> entity_url(site%p%list, id, url)
+<a class="ln" id="ln-73" href="#ln-73"></a>        <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-74" href="#ln-74"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-75" href="#ln-75"></a>    <span class="k">if</span> (<span class="k">len</span>(url) == <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-76" href="#ln-76"></a>        <span class="k">call</span> add_code(name, b)
+<a class="ln" id="ln-77" href="#ln-77"></a>        <span class="k">return</span>
+<a class="ln" id="ln-78" href="#ln-78"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-79" href="#ln-79"></a>    <span class="k">call</span> add(b, <span class="s">'['</span>)
+<a class="ln" id="ln-80" href="#ln-80"></a>    <span class="k">call</span> add_code(name, b)
+<a class="ln" id="ln-81" href="#ln-81"></a>    <span class="k">if</span> (<span class="k">allocated</span>(site%p%list%box(id)%e%external_url)) <span class="k">then</span>
+<a class="ln" id="ln-82" href="#ln-82"></a>        <span class="k">call</span> add(b, <span class="s">']('</span>//url//<span class="s">')'</span>)
+<a class="ln" id="ln-83" href="#ln-83"></a>    <span class="k">else</span>
+<a class="ln" id="ln-84" href="#ln-84"></a>        <span class="k">call</span> markdown_url(url, <span class="k">link</span>)
+<a class="ln" id="ln-85" href="#ln-85"></a>        <span class="k">call</span> add(b, <span class="s">'](../'</span>//<span class="k">link</span>//<span class="s">')'</span>)
+<a class="ln" id="ln-86" href="#ln-86"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-87" href="#ln-87"></a><span class="k">end</span> <span class="k">subroutine</span> link_to
+<a class="ln" id="ln-88" href="#ln-88"></a>
+<a class="ln" id="ln-89" href="#ln-89"></a><span class="d">!&gt; Write text as a cell of a table, which has to stay on one line. Line breaks become HTML, and lines of</span>
+<a class="ln" id="ln-90" href="#ln-90"></a><span class="d">!&gt; a code block become inline code.</span>
+<a class="ln" id="ln-91" href="#ln-91"></a><span class="k">subroutine</span> add_cell(text, b)
+<a class="ln" id="ln-92" href="#ln-92"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-93" href="#ln-93"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the table</span>
+<a class="ln" id="ln-94" href="#ln-94"></a>    <span class="k">type</span>(buffer_t) :: line
+<a class="ln" id="ln-95" href="#ln-95"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: piece
+<a class="ln" id="ln-96" href="#ln-96"></a>    <span class="k">integer</span> :: first, last, at, next, k, stop_at
+<a class="ln" id="ln-97" href="#ln-97"></a>    <span class="k">logical</span> :: code, started
+<a class="ln" id="ln-98" href="#ln-98"></a>
+<a class="ln" id="ln-99" href="#ln-99"></a>    <span class="k">call</span> add(b, <span class="s">' '</span>)
+<a class="ln" id="ln-100" href="#ln-100"></a>    first = <span class="k">verify</span>(text, <span class="s">' '</span>//NL)
+<a class="ln" id="ln-101" href="#ln-101"></a>    last = <span class="k">verify</span>(text, <span class="s">' '</span>//NL, back=<span class="k">.true.</span>)
+<a class="ln" id="ln-102" href="#ln-102"></a>    code = <span class="k">.false.</span>
+<a class="ln" id="ln-103" href="#ln-103"></a>    started = <span class="k">.false.</span>
+<a class="ln" id="ln-104" href="#ln-104"></a>    at = first
+<a class="ln" id="ln-105" href="#ln-105"></a>    <span class="k">do</span> <span class="k">while</span> (at &gt; <span class="n">0</span> <span class="k">.and.</span> at &lt;= last)
+<a class="ln" id="ln-106" href="#ln-106"></a>        next = <span class="k">index</span>(text(at:last), NL)
+<a class="ln" id="ln-107" href="#ln-107"></a>        stop_at = <span class="k">merge</span>(at + next - <span class="n">2</span>, last, next &gt; <span class="n">0</span>)
+<a class="ln" id="ln-108" href="#ln-108"></a>        <span class="k">if</span> (starts_with(<span class="k">adjustl</span>(text(at:stop_at)), <span class="s">'```'</span>) <span class="k">.or.</span> starts_with(<span class="k">adjustl</span>(text(at:stop_at)), <span class="s">'~~~'</span>)) <span class="k">then</span>
+<a class="ln" id="ln-109" href="#ln-109"></a>            code = <span class="k">.not.</span> code
+<a class="ln" id="ln-110" href="#ln-110"></a>        <span class="k">else</span>
+<a class="ln" id="ln-111" href="#ln-111"></a>            <span class="k">if</span> (started) <span class="k">call</span> add(b, <span class="s">'&lt;br&gt;'</span>)
+<a class="ln" id="ln-112" href="#ln-112"></a>            started = <span class="k">.true.</span>
+<a class="ln" id="ln-113" href="#ln-113"></a>            <span class="k">if</span> (code) <span class="k">call</span> add(line, <span class="s">'`'</span>)
+<a class="ln" id="ln-114" href="#ln-114"></a>            <span class="k">call</span> add(line, text(at:stop_at))
+<a class="ln" id="ln-115" href="#ln-115"></a>            <span class="k">if</span> (code) <span class="k">call</span> add(line, <span class="s">'`'</span>)
+<a class="ln" id="ln-116" href="#ln-116"></a>            <span class="k">call</span> take(line, piece)
+<a class="ln" id="ln-117" href="#ln-117"></a>            <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(piece)
+<a class="ln" id="ln-118" href="#ln-118"></a>                <span class="k">if</span> (piece(k:k) == <span class="s">'|'</span>) <span class="k">call</span> add(b, <span class="s">'\'</span>)
+<a class="ln" id="ln-119" href="#ln-119"></a>                <span class="k">call</span> add(b, piece(k:k))
+<a class="ln" id="ln-120" href="#ln-120"></a>            <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-121" href="#ln-121"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-122" href="#ln-122"></a>        <span class="k">if</span> (next == <span class="n">0</span>) <span class="k">exit</span>
+<a class="ln" id="ln-123" href="#ln-123"></a>        at = at + next
+<a class="ln" id="ln-124" href="#ln-124"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-125" href="#ln-125"></a>    <span class="k">call</span> add(b, <span class="s">' |'</span>)
+<a class="ln" id="ln-126" href="#ln-126"></a><span class="k">end</span> <span class="k">subroutine</span> add_cell
+<a class="ln" id="ln-127" href="#ln-127"></a>
+<a class="ln" id="ln-128" href="#ln-128"></a><span class="d">!&gt; Write the contents of buffer `cell` as a cell of a table, leaving it empty.</span>
+<a class="ln" id="ln-129" href="#ln-129"></a><span class="k">subroutine</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-130" href="#ln-130"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: cell   <span class="d">!! the text</span>
+<a class="ln" id="ln-131" href="#ln-131"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the table</span>
+<a class="ln" id="ln-132" href="#ln-132"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: text
+<a class="ln" id="ln-133" href="#ln-133"></a>
+<a class="ln" id="ln-134" href="#ln-134"></a>    <span class="k">call</span> take(cell, text)
+<a class="ln" id="ln-135" href="#ln-135"></a>    <span class="k">call</span> add_cell(text, b)
+<a class="ln" id="ln-136" href="#ln-136"></a><span class="k">end</span> <span class="k">subroutine</span> add_buffer_cell
+<a class="ln" id="ln-137" href="#ln-137"></a>
+<a class="ln" id="ln-138" href="#ln-138"></a><span class="d">!&gt; Write the head of a table with the columns `titles`, separated by `|`.</span>
+<a class="ln" id="ln-139" href="#ln-139"></a><span class="k">subroutine</span> table_head(titles, b)
+<a class="ln" id="ln-140" href="#ln-140"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: titles  <span class="d">!! the titles</span>
+<a class="ln" id="ln-141" href="#ln-141"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the table</span>
+<a class="ln" id="ln-142" href="#ln-142"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-143" href="#ln-143"></a>
+<a class="ln" id="ln-144" href="#ln-144"></a>    <span class="k">call</span> add(b, <span class="s">'| '</span>//titles//<span class="s">' |'</span>//NL//<span class="s">'|'</span>)
+<a class="ln" id="ln-145" href="#ln-145"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">count</span>([(titles(k:k) == <span class="s">'|'</span>, k=<span class="n">1</span>, <span class="k">len</span>(titles))]) + <span class="n">1</span>
+<a class="ln" id="ln-146" href="#ln-146"></a>        <span class="k">call</span> add(b, <span class="s">' --- |'</span>)
+<a class="ln" id="ln-147" href="#ln-147"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-148" href="#ln-148"></a>    <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-149" href="#ln-149"></a><span class="k">end</span> <span class="k">subroutine</span> table_head
+<a class="ln" id="ln-150" href="#ln-150"></a>
+<a class="ln" id="ln-151" href="#ln-151"></a><span class="d">!&gt; Write the type of variable `e`, with a link to its derived type if `linked` is true. Without it, the</span>
+<a class="ln" id="ln-152" href="#ln-152"></a><span class="d">!&gt; result is plain Fortran, for a code block.</span>
+<a class="ln" id="ln-153" href="#ln-153"></a><span class="k">subroutine</span> add_type(site, e, linked, b)
+<a class="ln" id="ln-154" href="#ln-154"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-155" href="#ln-155"></a>    <span class="k">type</span>(entity_t), <span class="k">intent</span>(in) :: e         <span class="d">!! the variable</span>
+<a class="ln" id="ln-156" href="#ln-156"></a>    <span class="k">logical</span>, <span class="k">intent</span>(in) :: linked           <span class="d">!! true to link, and to mark the rest as code</span>
+<a class="ln" id="ln-157" href="#ln-157"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-158" href="#ln-158"></a>    <span class="k">logical</span> :: extra
+<a class="ln" id="ln-159" href="#ln-159"></a>
+<a class="ln" id="ln-160" href="#ln-160"></a>    <span class="k">if</span> (linked <span class="k">.and.</span> <span class="k">.not.</span> <span class="k">allocated</span>(e%proto)) <span class="k">call</span> add(b, <span class="s">'`'</span>)
+<a class="ln" id="ln-161" href="#ln-161"></a>    <span class="k">if</span> (linked <span class="k">.and.</span> <span class="k">allocated</span>(e%proto) <span class="k">.and.</span> (<span class="k">allocated</span>(e%type_kind) <span class="k">.or.</span> <span class="k">allocated</span>(e%strlen))) <span class="k">call</span> add(b, <span class="s">'`'</span>)
+<a class="ln" id="ln-162" href="#ln-162"></a>    <span class="k">call</span> add(b, e%vartype)
+<a class="ln" id="ln-163" href="#ln-163"></a>    <span class="k">if</span> (<span class="k">allocated</span>(e%type_kind) <span class="k">.and.</span> <span class="k">allocated</span>(e%strlen)) <span class="k">then</span>
+<a class="ln" id="ln-164" href="#ln-164"></a>        <span class="k">call</span> add(b, <span class="s">'(len='</span>//e%strlen//<span class="s">', kind='</span>//e%type_kind//<span class="s">')'</span>)
+<a class="ln" id="ln-165" href="#ln-165"></a>    <span class="k">else</span> <span class="k">if</span> (<span class="k">allocated</span>(e%type_kind)) <span class="k">then</span>
+<a class="ln" id="ln-166" href="#ln-166"></a>        <span class="k">call</span> add(b, <span class="s">'(kind='</span>//e%type_kind//<span class="s">')'</span>)
+<a class="ln" id="ln-167" href="#ln-167"></a>    <span class="k">else</span> <span class="k">if</span> (<span class="k">allocated</span>(e%strlen)) <span class="k">then</span>
+<a class="ln" id="ln-168" href="#ln-168"></a>        <span class="k">call</span> add(b, <span class="s">'(len='</span>//e%strlen//<span class="s">')'</span>)
+<a class="ln" id="ln-169" href="#ln-169"></a>    <span class="k">else</span> <span class="k">if</span> (<span class="k">allocated</span>(e%proto)) <span class="k">then</span>
+<a class="ln" id="ln-170" href="#ln-170"></a>        <span class="k">call</span> add(b, <span class="s">'('</span>)
+<a class="ln" id="ln-171" href="#ln-171"></a>        <span class="k">if</span> (linked) <span class="k">then</span>
+<a class="ln" id="ln-172" href="#ln-172"></a>            <span class="k">call</span> link_to(site, e%proto_id, e%proto(<span class="n">1</span>)%s, b)
+<a class="ln" id="ln-173" href="#ln-173"></a>        <span class="k">else</span>
+<a class="ln" id="ln-174" href="#ln-174"></a>            <span class="k">call</span> add(b, e%proto(<span class="n">1</span>)%s)
+<a class="ln" id="ln-175" href="#ln-175"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-176" href="#ln-176"></a>        extra = <span class="k">size</span>(e%proto) &gt; <span class="n">1</span>
+<a class="ln" id="ln-177" href="#ln-177"></a>        <span class="k">if</span> (extra) extra = <span class="k">len</span>(e%proto(<span class="n">2</span>)%s) &gt; <span class="n">0</span>
+<a class="ln" id="ln-178" href="#ln-178"></a>        <span class="k">if</span> (extra) <span class="k">call</span> add(b, <span class="s">'('</span>//e%proto(<span class="n">2</span>)%s//<span class="s">')'</span>)
+<a class="ln" id="ln-179" href="#ln-179"></a>        <span class="k">call</span> add(b, <span class="s">')'</span>)
+<a class="ln" id="ln-180" href="#ln-180"></a>        <span class="k">return</span>
+<a class="ln" id="ln-181" href="#ln-181"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-182" href="#ln-182"></a>    <span class="k">if</span> (linked) <span class="k">call</span> add(b, <span class="s">'`'</span>)
+<a class="ln" id="ln-183" href="#ln-183"></a><span class="k">end</span> <span class="k">subroutine</span> add_type
+<a class="ln" id="ln-184" href="#ln-184"></a>
+<a class="ln" id="ln-185" href="#ln-185"></a><span class="d">!&gt; Write the declaration of a procedure as a code block.</span>
+<a class="ln" id="ln-186" href="#ln-186"></a><span class="k">subroutine</span> signature(site, id, b)
+<a class="ln" id="ln-187" href="#ln-187"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-188" href="#ln-188"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the procedure</span>
+<a class="ln" id="ln-189" href="#ln-189"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-190" href="#ln-190"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-191" href="#ln-191"></a>
+<a class="ln" id="ln-192" href="#ln-192"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-193" href="#ln-193"></a>        <span class="k">call</span> add(b, <span class="s">'```fortran'</span>//NL)
+<a class="ln" id="ln-194" href="#ln-194"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%attribs)) <span class="k">then</span>
+<a class="ln" id="ln-195" href="#ln-195"></a>            <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%attribs)
+<a class="ln" id="ln-196" href="#ln-196"></a>                <span class="k">call</span> add(b, e%attribs(k)%s//<span class="s">' '</span>)
+<a class="ln" id="ln-197" href="#ln-197"></a>            <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-198" href="#ln-198"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-199" href="#ln-199"></a>        <span class="k">if</span> (e%<span class="k">kind</span> == E_FUNCTION <span class="k">.and.</span> e%<span class="k">result</span> &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-200" href="#ln-200"></a>            <span class="k">call</span> add_type(site, site%p%list%box(e%<span class="k">result</span>)%e, <span class="k">.false.</span>, b)
+<a class="ln" id="ln-201" href="#ln-201"></a>            <span class="k">call</span> add(b, <span class="s">' '</span>)
+<a class="ln" id="ln-202" href="#ln-202"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-203" href="#ln-203"></a>        <span class="k">select</span> <span class="k">case</span> (e%<span class="k">kind</span>)
+<a class="ln" id="ln-204" href="#ln-204"></a>        <span class="k">case</span> (E_FUNCTION); <span class="k">call</span> add(b, <span class="s">'function '</span>)
+<a class="ln" id="ln-205" href="#ln-205"></a>        <span class="k">case</span> (E_SUBROUTINE); <span class="k">call</span> add(b, <span class="s">'subroutine '</span>)
+<a class="ln" id="ln-206" href="#ln-206"></a>        <span class="k">case</span> (E_MODPROC); <span class="k">call</span> add(b, <span class="s">'module procedure '</span>)
+<a class="ln" id="ln-207" href="#ln-207"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-208" href="#ln-208"></a>        <span class="k">call</span> add(b, e%name)
+<a class="ln" id="ln-209" href="#ln-209"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%more%args)) <span class="k">then</span>
+<a class="ln" id="ln-210" href="#ln-210"></a>            <span class="k">call</span> add(b, <span class="s">'('</span>)
+<a class="ln" id="ln-211" href="#ln-211"></a>            <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%more%args)
+<a class="ln" id="ln-212" href="#ln-212"></a>                <span class="k">if</span> (k &gt; <span class="n">1</span>) <span class="k">call</span> add(b, <span class="s">', '</span>)
+<a class="ln" id="ln-213" href="#ln-213"></a>                <span class="k">call</span> add(b, e%more%args(k)%s)
+<a class="ln" id="ln-214" href="#ln-214"></a>            <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-215" href="#ln-215"></a>            <span class="k">call</span> add(b, <span class="s">')'</span>)
+<a class="ln" id="ln-216" href="#ln-216"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-217" href="#ln-217"></a>        <span class="k">if</span> (e%<span class="k">kind</span> == E_FUNCTION) <span class="k">then</span>
+<a class="ln" id="ln-218" href="#ln-218"></a>            <span class="k">if</span> (<span class="k">allocated</span>(e%more%result_name)) <span class="k">then</span>
+<a class="ln" id="ln-219" href="#ln-219"></a>                <span class="k">if</span> (lowercase(e%more%result_name) /= lowercase(e%name)) <span class="k">call</span> add(b, <span class="s">' result('</span>//e%more%result_name//<span class="s">')'</span>)
+<a class="ln" id="ln-220" href="#ln-220"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-221" href="#ln-221"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-222" href="#ln-222"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%more%bind_c)) <span class="k">call</span> add(b, <span class="s">' bind('</span>//e%more%bind_c//<span class="s">')'</span>)
+<a class="ln" id="ln-223" href="#ln-223"></a>        <span class="k">call</span> add(b, NL//<span class="s">'```'</span>//NL//NL)
+<a class="ln" id="ln-224" href="#ln-224"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-225" href="#ln-225"></a><span class="k">end</span> <span class="k">subroutine</span> signature
+<a class="ln" id="ln-226" href="#ln-226"></a>
+<a class="ln" id="ln-227" href="#ln-227"></a><span class="d">!&gt; Write the attributes of argument `e` as code.</span>
+<a class="ln" id="ln-228" href="#ln-228"></a><span class="k">subroutine</span> argument_attributes(e, b)
+<a class="ln" id="ln-229" href="#ln-229"></a>    <span class="k">type</span>(entity_t), <span class="k">intent</span>(in) :: e     <span class="d">!! the argument</span>
+<a class="ln" id="ln-230" href="#ln-230"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b  <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-231" href="#ln-231"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-232" href="#ln-232"></a>
+<a class="ln" id="ln-233" href="#ln-233"></a>    <span class="k">if</span> (e%<span class="k">parameter</span>) <span class="k">call</span> add(b, <span class="s">'`parameter` '</span>)
+<a class="ln" id="ln-234" href="#ln-234"></a>    <span class="k">if</span> (e%<span class="k">optional</span>) <span class="k">call</span> add(b, <span class="s">'`optional` '</span>)
+<a class="ln" id="ln-235" href="#ln-235"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%attribs)
+<a class="ln" id="ln-236" href="#ln-236"></a>        <span class="k">call</span> add(b, <span class="s">'`'</span>//e%attribs(k)%s//<span class="s">'` '</span>)
+<a class="ln" id="ln-237" href="#ln-237"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-238" href="#ln-238"></a>    <span class="k">if</span> (<span class="k">allocated</span>(e%<span class="k">dimension</span>)) <span class="k">then</span>
+<a class="ln" id="ln-239" href="#ln-239"></a>        <span class="k">if</span> (<span class="k">index</span>(e%<span class="k">dimension</span>, <span class="s">'('</span>) == <span class="n">1</span>) <span class="k">call</span> add(b, <span class="s">'`dimension'</span>//e%<span class="k">dimension</span>//<span class="s">'` '</span>)
+<a class="ln" id="ln-240" href="#ln-240"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-241" href="#ln-241"></a><span class="k">end</span> <span class="k">subroutine</span> argument_attributes
+<a class="ln" id="ln-242" href="#ln-242"></a>
+<a class="ln" id="ln-243" href="#ln-243"></a><span class="d">!&gt; Write the attributes of procedure `e` that say how it behaves, as code. Anything else is left out.</span>
+<a class="ln" id="ln-244" href="#ln-244"></a><span class="k">subroutine</span> procedure_attributes(e, b)
+<a class="ln" id="ln-245" href="#ln-245"></a>    <span class="k">type</span>(entity_t), <span class="k">intent</span>(in) :: e     <span class="d">!! the entity</span>
+<a class="ln" id="ln-246" href="#ln-246"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b  <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-247" href="#ln-247"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-248" href="#ln-248"></a>
+<a class="ln" id="ln-249" href="#ln-249"></a>    <span class="k">if</span> (<span class="k">.not.</span> is_procedure(e%<span class="k">kind</span>)) <span class="k">return</span>
+<a class="ln" id="ln-250" href="#ln-250"></a>    <span class="k">if</span> (<span class="k">allocated</span>(e%attribs)) <span class="k">then</span>
+<a class="ln" id="ln-251" href="#ln-251"></a>        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%attribs)
+<a class="ln" id="ln-252" href="#ln-252"></a>            <span class="k">select</span> <span class="k">case</span> (lowercase(e%attribs(k)%s))
+<a class="ln" id="ln-253" href="#ln-253"></a>            <span class="k">case</span> (<span class="s">'pure'</span>, <span class="s">'impure'</span>, <span class="s">'elemental'</span>, <span class="s">'recursive'</span>, <span class="s">'non_recursive'</span>)
+<a class="ln" id="ln-254" href="#ln-254"></a>                <span class="k">call</span> add(b, <span class="s">'`'</span>//lowercase(e%attribs(k)%s)//<span class="s">'` '</span>)
+<a class="ln" id="ln-255" href="#ln-255"></a>            <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-256" href="#ln-256"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-257" href="#ln-257"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-258" href="#ln-258"></a>    <span class="k">if</span> (<span class="k">allocated</span>(e%more%bind_c)) <span class="k">call</span> add(b, <span class="s">'`bind(C)` '</span>)
+<a class="ln" id="ln-259" href="#ln-259"></a>    <span class="k">if</span> (e%more%saved_state) <span class="k">call</span> add(b, <span class="s">'`saved state` '</span>)
+<a class="ln" id="ln-260" href="#ln-260"></a>    <span class="k">if</span> (e%more%common_block) <span class="k">call</span> add(b, <span class="s">'`common` '</span>)
+<a class="ln" id="ln-261" href="#ln-261"></a><span class="k">end</span> <span class="k">subroutine</span> procedure_attributes
+<a class="ln" id="ln-262" href="#ln-262"></a>
+<a class="ln" id="ln-263" href="#ln-263"></a><span class="d">!&gt; Write a table of dummy arguments, or with `components` of other variables, such as the components of</span>
+<a class="ln" id="ln-264" href="#ln-264"></a><span class="d">!&gt; a type. Those have no intent, and may have a default value and a permission.</span>
+<a class="ln" id="ln-265" href="#ln-265"></a><span class="k">subroutine</span> argument_table(site, ids, components, b)
+<a class="ln" id="ln-266" href="#ln-266"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-267" href="#ln-267"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: ids(:)           <span class="d">!! the variables</span>
+<a class="ln" id="ln-268" href="#ln-268"></a>    <span class="k">logical</span>, <span class="k">intent</span>(in) :: components       <span class="d">!! true for variables that are not arguments</span>
+<a class="ln" id="ln-269" href="#ln-269"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-270" href="#ln-270"></a>    <span class="k">type</span>(buffer_t) :: cell
+<a class="ln" id="ln-271" href="#ln-271"></a>    <span class="k">logical</span> :: defaults, intents
+<a class="ln" id="ln-272" href="#ln-272"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-273" href="#ln-273"></a>
+<a class="ln" id="ln-274" href="#ln-274"></a>    defaults = <span class="k">.false.</span>
+<a class="ln" id="ln-275" href="#ln-275"></a>    <span class="k">if</span> (components) defaults = <span class="k">any</span>([(<span class="k">allocated</span>(site%p%list%box(ids(k))%e%initial), k=<span class="n">1</span>, <span class="k">size</span>(ids))])
+<a class="ln" id="ln-276" href="#ln-276"></a>    intents = <span class="k">.not.</span> components
+<a class="ln" id="ln-277" href="#ln-277"></a>    <span class="k">if</span> (intents <span class="k">.and.</span> defaults) <span class="k">then</span>
+<a class="ln" id="ln-278" href="#ln-278"></a>        <span class="k">call</span> table_head(<span class="s">'Name | Type | Intent | Attributes | Default | Description'</span>, b)
+<a class="ln" id="ln-279" href="#ln-279"></a>    <span class="k">else</span> <span class="k">if</span> (intents) <span class="k">then</span>
+<a class="ln" id="ln-280" href="#ln-280"></a>        <span class="k">call</span> table_head(<span class="s">'Name | Type | Intent | Attributes | Description'</span>, b)
+<a class="ln" id="ln-281" href="#ln-281"></a>    <span class="k">else</span> <span class="k">if</span> (defaults) <span class="k">then</span>
+<a class="ln" id="ln-282" href="#ln-282"></a>        <span class="k">call</span> table_head(<span class="s">'Name | Type | Attributes | Default | Description'</span>, b)
+<a class="ln" id="ln-283" href="#ln-283"></a>    <span class="k">else</span>
+<a class="ln" id="ln-284" href="#ln-284"></a>        <span class="k">call</span> table_head(<span class="s">'Name | Type | Attributes | Description'</span>, b)
+<a class="ln" id="ln-285" href="#ln-285"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-286" href="#ln-286"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(ids)
+<a class="ln" id="ln-287" href="#ln-287"></a>        <span class="k">associate</span> (e =&gt; site%p%list%box(ids(k))%e)
+<a class="ln" id="ln-288" href="#ln-288"></a>            <span class="k">call</span> add(b, <span class="s">'|'</span>)
+<a class="ln" id="ln-289" href="#ln-289"></a>            <span class="k">call</span> add_anchor(site, ids(k), cell)
+<a class="ln" id="ln-290" href="#ln-290"></a>            <span class="k">call</span> add_code(e%name, cell)
+<a class="ln" id="ln-291" href="#ln-291"></a>            <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-292" href="#ln-292"></a>            <span class="k">if</span> (e%<span class="k">kind</span> == E_VARIABLE) <span class="k">then</span>
+<a class="ln" id="ln-293" href="#ln-293"></a>                <span class="k">call</span> add_type(site, e, <span class="k">.true.</span>, cell)
+<a class="ln" id="ln-294" href="#ln-294"></a>                <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-295" href="#ln-295"></a>                <span class="k">if</span> (intents) <span class="k">then</span>
+<a class="ln" id="ln-296" href="#ln-296"></a>                    <span class="k">if</span> (<span class="k">allocated</span>(e%<span class="k">intent</span>)) <span class="k">then</span>
+<a class="ln" id="ln-297" href="#ln-297"></a>                        <span class="k">if</span> (<span class="k">len</span>(e%<span class="k">intent</span>) &gt; <span class="n">0</span>) <span class="k">call</span> add_code(e%<span class="k">intent</span>, cell)
+<a class="ln" id="ln-298" href="#ln-298"></a>                    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-299" href="#ln-299"></a>                    <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-300" href="#ln-300"></a>                <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-301" href="#ln-301"></a>                <span class="k">if</span> (components <span class="k">.and.</span> <span class="k">allocated</span>(e%permission)) <span class="k">then</span>
+<a class="ln" id="ln-302" href="#ln-302"></a>                    <span class="k">if</span> (e%permission /= <span class="s">'public'</span>) <span class="k">call</span> add(cell, <span class="s">'`'</span>//e%permission//<span class="s">'` '</span>)
+<a class="ln" id="ln-303" href="#ln-303"></a>                <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-304" href="#ln-304"></a>                <span class="k">call</span> argument_attributes(e, cell)
+<a class="ln" id="ln-305" href="#ln-305"></a>                <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-306" href="#ln-306"></a>                <span class="k">if</span> (defaults) <span class="k">then</span>
+<a class="ln" id="ln-307" href="#ln-307"></a>                    <span class="k">if</span> (<span class="k">allocated</span>(e%initial)) <span class="k">then</span>
+<a class="ln" id="ln-308" href="#ln-308"></a>                        <span class="k">if</span> (e%points) <span class="k">then</span>
+<a class="ln" id="ln-309" href="#ln-309"></a>                            <span class="k">call</span> add_code(<span class="s">'=&gt; '</span>//e%initial, cell)
+<a class="ln" id="ln-310" href="#ln-310"></a>                        <span class="k">else</span>
+<a class="ln" id="ln-311" href="#ln-311"></a>                            <span class="k">call</span> add_code(e%initial, cell)
+<a class="ln" id="ln-312" href="#ln-312"></a>                        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-313" href="#ln-313"></a>                    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-314" href="#ln-314"></a>                    <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-315" href="#ln-315"></a>                <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-316" href="#ln-316"></a>                <span class="k">if</span> (<span class="k">allocated</span>(e%html)) <span class="k">then</span>
+<a class="ln" id="ln-317" href="#ln-317"></a>                    <span class="k">call</span> add_cell(e%html, b)
+<a class="ln" id="ln-318" href="#ln-318"></a>                <span class="k">else</span>
+<a class="ln" id="ln-319" href="#ln-319"></a>                    <span class="k">call</span> add(b, <span class="s">'  |'</span>)
+<a class="ln" id="ln-320" href="#ln-320"></a>                <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-321" href="#ln-321"></a>            <span class="k">else</span>
+<a class="ln" id="ln-322" href="#ln-322"></a>                <span class="c">! a dummy procedure with an interface</span>
+<a class="ln" id="ln-323" href="#ln-323"></a>                <span class="k">call</span> add(b, <span class="s">' `procedure` |'</span>)
+<a class="ln" id="ln-324" href="#ln-324"></a>                <span class="k">if</span> (intents) <span class="k">call</span> add(b, <span class="s">'  |'</span>)
+<a class="ln" id="ln-325" href="#ln-325"></a>                <span class="k">call</span> add(b, <span class="s">'  |'</span>)
+<a class="ln" id="ln-326" href="#ln-326"></a>                <span class="k">if</span> (defaults) <span class="k">call</span> add(b, <span class="s">'  |'</span>)
+<a class="ln" id="ln-327" href="#ln-327"></a>                <span class="k">if</span> (<span class="k">allocated</span>(e%summary)) <span class="k">then</span>
+<a class="ln" id="ln-328" href="#ln-328"></a>                    <span class="k">call</span> add_cell(e%summary, b)
+<a class="ln" id="ln-329" href="#ln-329"></a>                <span class="k">else</span>
+<a class="ln" id="ln-330" href="#ln-330"></a>                    <span class="k">call</span> add(b, <span class="s">'  |'</span>)
+<a class="ln" id="ln-331" href="#ln-331"></a>                <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-332" href="#ln-332"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-333" href="#ln-333"></a>            <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-334" href="#ln-334"></a>        <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-335" href="#ln-335"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-336" href="#ln-336"></a>    <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-337" href="#ln-337"></a><span class="k">end</span> <span class="k">subroutine</span> argument_table
+<a class="ln" id="ln-338" href="#ln-338"></a>
+<a class="ln" id="ln-339" href="#ln-339"></a><span class="d">!&gt; Write a table of type-bound procedures.</span>
+<a class="ln" id="ln-340" href="#ln-340"></a><span class="k">subroutine</span> binding_table(site, ids, b)
+<a class="ln" id="ln-341" href="#ln-341"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-342" href="#ln-342"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: ids(:)           <span class="d">!! the bindings</span>
+<a class="ln" id="ln-343" href="#ln-343"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-344" href="#ln-344"></a>    <span class="k">type</span>(buffer_t) :: cell
+<a class="ln" id="ln-345" href="#ln-345"></a>    <span class="k">integer</span> :: k, j
+<a class="ln" id="ln-346" href="#ln-346"></a>
+<a class="ln" id="ln-347" href="#ln-347"></a>    <span class="k">call</span> table_head(<span class="s">'Name | Binds to | Attributes | Description'</span>, b)
+<a class="ln" id="ln-348" href="#ln-348"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(ids)
+<a class="ln" id="ln-349" href="#ln-349"></a>        <span class="k">associate</span> (t =&gt; site%p%list%box(ids(k))%e)
+<a class="ln" id="ln-350" href="#ln-350"></a>            <span class="k">call</span> add(b, <span class="s">'|'</span>)
+<a class="ln" id="ln-351" href="#ln-351"></a>            <span class="k">call</span> add_anchor(site, ids(k), cell)
+<a class="ln" id="ln-352" href="#ln-352"></a>            <span class="k">call</span> add_code(t%name, cell)
+<a class="ln" id="ln-353" href="#ln-353"></a>            <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-354" href="#ln-354"></a>            <span class="k">if</span> (<span class="k">allocated</span>(t%more%proto_text)) <span class="k">then</span>
+<a class="ln" id="ln-355" href="#ln-355"></a>                <span class="k">call</span> link_to(site, t%proto_id, t%more%proto_text, cell)
+<a class="ln" id="ln-356" href="#ln-356"></a>            <span class="k">else</span> <span class="k">if</span> (<span class="k">allocated</span>(t%more%binding_ids) <span class="k">.and.</span> <span class="k">.not.</span> t%<span class="k">deferred</span>) <span class="k">then</span>
+<a class="ln" id="ln-357" href="#ln-357"></a>                <span class="k">do</span> j = <span class="n">1</span>, <span class="k">size</span>(t%more%binding_ids)
+<a class="ln" id="ln-358" href="#ln-358"></a>                    <span class="k">if</span> (j &gt; <span class="n">1</span>) <span class="k">call</span> add(cell, <span class="s">', '</span>)
+<a class="ln" id="ln-359" href="#ln-359"></a>                    <span class="k">call</span> link_to(site, t%more%binding_ids(j), t%more%bindings(j)%s, cell)
+<a class="ln" id="ln-360" href="#ln-360"></a>                <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-361" href="#ln-361"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-362" href="#ln-362"></a>            <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-363" href="#ln-363"></a>            <span class="k">if</span> (t%<span class="k">generic</span>) <span class="k">call</span> add(cell, <span class="s">'`generic` '</span>)
+<a class="ln" id="ln-364" href="#ln-364"></a>            <span class="k">if</span> (t%<span class="k">deferred</span>) <span class="k">call</span> add(cell, <span class="s">'`deferred` '</span>)
+<a class="ln" id="ln-365" href="#ln-365"></a>            <span class="k">if</span> (t%permission /= <span class="s">'public'</span>) <span class="k">call</span> add(cell, <span class="s">'`'</span>//t%permission//<span class="s">'` '</span>)
+<a class="ln" id="ln-366" href="#ln-366"></a>            <span class="k">do</span> j = <span class="n">1</span>, <span class="k">size</span>(t%attribs)
+<a class="ln" id="ln-367" href="#ln-367"></a>                <span class="k">call</span> add(cell, <span class="s">'`'</span>//t%attribs(j)%s//<span class="s">'` '</span>)
+<a class="ln" id="ln-368" href="#ln-368"></a>            <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-369" href="#ln-369"></a>            <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-370" href="#ln-370"></a>            <span class="k">if</span> (<span class="k">allocated</span>(t%html)) <span class="k">then</span>
+<a class="ln" id="ln-371" href="#ln-371"></a>                <span class="k">call</span> add_cell(t%html, b)
+<a class="ln" id="ln-372" href="#ln-372"></a>            <span class="k">else</span>
+<a class="ln" id="ln-373" href="#ln-373"></a>                <span class="k">call</span> add(b, <span class="s">'  |'</span>)
+<a class="ln" id="ln-374" href="#ln-374"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-375" href="#ln-375"></a>            <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-376" href="#ln-376"></a>        <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-377" href="#ln-377"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-378" href="#ln-378"></a>    <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-379" href="#ln-379"></a><span class="k">end</span> <span class="k">subroutine</span> binding_table
+<a class="ln" id="ln-380" href="#ln-380"></a>
+<a class="ln" id="ln-381" href="#ln-381"></a><span class="d">!&gt; Write a short entry for entity `id`.</span>
+<a class="ln" id="ln-382" href="#ln-382"></a><span class="k">subroutine</span> summary_item(site, id, b)
+<a class="ln" id="ln-383" href="#ln-383"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-384" href="#ln-384"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the entity</span>
+<a class="ln" id="ln-385" href="#ln-385"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-386" href="#ln-386"></a>    <span class="k">type</span>(buffer_t) :: words
+<a class="ln" id="ln-387" href="#ln-387"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: text
+<a class="ln" id="ln-388" href="#ln-388"></a>
+<a class="ln" id="ln-389" href="#ln-389"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-390" href="#ln-390"></a>        <span class="k">call</span> add(b, <span class="s">'### '</span>)
+<a class="ln" id="ln-391" href="#ln-391"></a>        <span class="k">call</span> add_anchor(site, id, b)
+<a class="ln" id="ln-392" href="#ln-392"></a>        <span class="k">call</span> link_to(site, id, e%name, b)
+<a class="ln" id="ln-393" href="#ln-393"></a>        <span class="k">call</span> add(b, NL//NL)
+<a class="ln" id="ln-394" href="#ln-394"></a>        <span class="k">call</span> procedure_attributes(e, words)
+<a class="ln" id="ln-395" href="#ln-395"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%permission)) <span class="k">then</span>
+<a class="ln" id="ln-396" href="#ln-396"></a>            <span class="k">if</span> (e%permission /= <span class="s">'public'</span>) <span class="k">call</span> add(words, <span class="s">'`'</span>//e%permission//<span class="s">'` '</span>)
+<a class="ln" id="ln-397" href="#ln-397"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-398" href="#ln-398"></a>        <span class="k">call</span> take(words, text)
+<a class="ln" id="ln-399" href="#ln-399"></a>        <span class="k">if</span> (<span class="k">len</span>(text) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, <span class="k">trim</span>(text)//NL//NL)
+<a class="ln" id="ln-400" href="#ln-400"></a>        <span class="k">select</span> <span class="k">case</span> (e%<span class="k">kind</span>)
+<a class="ln" id="ln-401" href="#ln-401"></a>        <span class="k">case</span> (E_SUBROUTINE, E_FUNCTION, E_MODPROC)
+<a class="ln" id="ln-402" href="#ln-402"></a>            <span class="k">call</span> signature(site, id, b)
+<a class="ln" id="ln-403" href="#ln-403"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-404" href="#ln-404"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%summary)) <span class="k">then</span>
+<a class="ln" id="ln-405" href="#ln-405"></a>            <span class="k">if</span> (<span class="k">len</span>(e%summary) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, e%summary//NL//NL)
+<a class="ln" id="ln-406" href="#ln-406"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-407" href="#ln-407"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-408" href="#ln-408"></a><span class="k">end</span> <span class="k">subroutine</span> summary_item
+<a class="ln" id="ln-409" href="#ln-409"></a>
+<a class="ln" id="ln-410" href="#ln-410"></a><span class="d">!&gt; Write a section of short entries, if there are any.</span>
+<a class="ln" id="ln-411" href="#ln-411"></a><span class="k">subroutine</span> summary_section(site, title, ids, b)
+<a class="ln" id="ln-412" href="#ln-412"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-413" href="#ln-413"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: title   <span class="d">!! the heading</span>
+<a class="ln" id="ln-414" href="#ln-414"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: ids(:)           <span class="d">!! the entities</span>
+<a class="ln" id="ln-415" href="#ln-415"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-416" href="#ln-416"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-417" href="#ln-417"></a>
+<a class="ln" id="ln-418" href="#ln-418"></a>    <span class="k">if</span> (<span class="k">size</span>(ids) == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-419" href="#ln-419"></a>    <span class="k">call</span> add_heading(title, b)
+<a class="ln" id="ln-420" href="#ln-420"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(ids)
+<a class="ln" id="ln-421" href="#ln-421"></a>        <span class="k">call</span> summary_item(site, ids(k), b)
+<a class="ln" id="ln-422" href="#ln-422"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-423" href="#ln-423"></a><span class="k">end</span> <span class="k">subroutine</span> summary_section
+<a class="ln" id="ln-424" href="#ln-424"></a>
+<a class="ln" id="ln-425" href="#ln-425"></a><span class="d">!&gt; Write links to `ids` as a list.</span>
+<a class="ln" id="ln-426" href="#ln-426"></a><span class="k">subroutine</span> link_list(site, ids, b)
+<a class="ln" id="ln-427" href="#ln-427"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-428" href="#ln-428"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: ids(:)           <span class="d">!! the entities</span>
+<a class="ln" id="ln-429" href="#ln-429"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-430" href="#ln-430"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-431" href="#ln-431"></a>
+<a class="ln" id="ln-432" href="#ln-432"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(ids)
+<a class="ln" id="ln-433" href="#ln-433"></a>        <span class="k">call</span> add(b, <span class="s">'- '</span>)
+<a class="ln" id="ln-434" href="#ln-434"></a>        <span class="k">call</span> link_to(site, ids(k), site%p%list%box(ids(k))%e%name, b)
+<a class="ln" id="ln-435" href="#ln-435"></a>        <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-436" href="#ln-436"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-437" href="#ln-437"></a>    <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-438" href="#ln-438"></a><span class="k">end</span> <span class="k">subroutine</span> link_list
+<a class="ln" id="ln-439" href="#ln-439"></a>
+<a class="ln" id="ln-440" href="#ln-440"></a><span class="d">!&gt; Write `words` as a list of code.</span>
+<a class="ln" id="ln-441" href="#ln-441"></a><span class="k">subroutine</span> word_list(words, b)
+<a class="ln" id="ln-442" href="#ln-442"></a>    <span class="k">type</span>(string_t), <span class="k">intent</span>(in) :: words(:)  <span class="d">!! the words</span>
+<a class="ln" id="ln-443" href="#ln-443"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-444" href="#ln-444"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-445" href="#ln-445"></a>
+<a class="ln" id="ln-446" href="#ln-446"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(words)
+<a class="ln" id="ln-447" href="#ln-447"></a>        <span class="k">call</span> add(b, <span class="s">'- `'</span>//words(k)%s//<span class="s">'`'</span>//NL)
+<a class="ln" id="ln-448" href="#ln-448"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-449" href="#ln-449"></a>    <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-450" href="#ln-450"></a><span class="k">end</span> <span class="k">subroutine</span> word_list
+<a class="ln" id="ln-451" href="#ln-451"></a>
+<a class="ln" id="ln-452" href="#ln-452"></a><span class="d">!&gt; Write the modules a unit uses, each once, however many `use` statements name it.</span>
+<a class="ln" id="ln-453" href="#ln-453"></a><span class="k">subroutine</span> uses_section(site, id, b)
+<a class="ln" id="ln-454" href="#ln-454"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-455" href="#ln-455"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the unit</span>
+<a class="ln" id="ln-456" href="#ln-456"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-457" href="#ln-457"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-458" href="#ln-458"></a>
+<a class="ln" id="ln-459" href="#ln-459"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-460" href="#ln-460"></a>        <span class="k">if</span> (<span class="k">.not.</span> <span class="k">allocated</span>(e%more%uses)) <span class="k">return</span>
+<a class="ln" id="ln-461" href="#ln-461"></a>        <span class="k">if</span> (<span class="k">size</span>(e%more%uses) == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-462" href="#ln-462"></a>        <span class="k">call</span> add_heading(<span class="s">'Uses'</span>, b)
+<a class="ln" id="ln-463" href="#ln-463"></a>        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%more%uses)
+<a class="ln" id="ln-464" href="#ln-464"></a>            <span class="k">if</span> (repeats_module(e%more%uses, k)) <span class="k">cycle</span>
+<a class="ln" id="ln-465" href="#ln-465"></a>            <span class="k">call</span> add(b, <span class="s">'- '</span>)
+<a class="ln" id="ln-466" href="#ln-466"></a>            <span class="k">call</span> link_to(site, e%more%uses(k)%<span class="k">target</span>, e%more%uses(k)%<span class="k">module</span>, b)
+<a class="ln" id="ln-467" href="#ln-467"></a>            <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-468" href="#ln-468"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-469" href="#ln-469"></a>        <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-470" href="#ln-470"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-471" href="#ln-471"></a><span class="k">end</span> <span class="k">subroutine</span> uses_section
+<a class="ln" id="ln-472" href="#ln-472"></a>
+<a class="ln" id="ln-473" href="#ln-473"></a><span class="d">!&gt; Write what a procedure or program calls.</span>
+<a class="ln" id="ln-474" href="#ln-474"></a><span class="k">subroutine</span> calls_section(site, id, b)
+<a class="ln" id="ln-475" href="#ln-475"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-476" href="#ln-476"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the procedure</span>
+<a class="ln" id="ln-477" href="#ln-477"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-478" href="#ln-478"></a>
+<a class="ln" id="ln-479" href="#ln-479"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-480" href="#ln-480"></a>        <span class="k">if</span> (<span class="k">.not.</span> <span class="k">allocated</span>(e%call_ids)) <span class="k">return</span>
+<a class="ln" id="ln-481" href="#ln-481"></a>        <span class="k">if</span> (<span class="k">size</span>(e%call_ids) == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-482" href="#ln-482"></a>        <span class="k">call</span> add_heading(<span class="s">'Calls'</span>, b)
+<a class="ln" id="ln-483" href="#ln-483"></a>        <span class="k">call</span> link_list(site, e%call_ids, b)
+<a class="ln" id="ln-484" href="#ln-484"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-485" href="#ln-485"></a><span class="k">end</span> <span class="k">subroutine</span> calls_section
+<a class="ln" id="ln-486" href="#ln-486"></a>
+<a class="ln" id="ln-487" href="#ln-487"></a><span class="d">!&gt; Write what is specific to a module, submodule, program or block data unit.</span>
+<a class="ln" id="ln-488" href="#ln-488"></a><span class="k">subroutine</span> unit_body(site, id, b)
+<a class="ln" id="ln-489" href="#ln-489"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-490" href="#ln-490"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the unit</span>
+<a class="ln" id="ln-491" href="#ln-491"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-492" href="#ln-492"></a>
+<a class="ln" id="ln-493" href="#ln-493"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-494" href="#ln-494"></a>        <span class="k">if</span> (e%<span class="k">kind</span> == E_SUBMODULE) <span class="k">then</span>
+<a class="ln" id="ln-495" href="#ln-495"></a>            <span class="k">call</span> add(b, <span class="s">'Submodule of '</span>)
+<a class="ln" id="ln-496" href="#ln-496"></a>            <span class="k">call</span> link_to(site, e%ancestor_id, e%more%ancestor, b)
+<a class="ln" id="ln-497" href="#ln-497"></a>            <span class="k">call</span> add(b, NL//NL)
+<a class="ln" id="ln-498" href="#ln-498"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-499" href="#ln-499"></a>        <span class="k">call</span> uses_section(site, id, b)
+<a class="ln" id="ln-500" href="#ln-500"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%more%descendants)) <span class="k">then</span>
+<a class="ln" id="ln-501" href="#ln-501"></a>            <span class="k">call</span> add_heading(<span class="s">'Submodules'</span>, b)
+<a class="ln" id="ln-502" href="#ln-502"></a>            <span class="k">call</span> link_list(site, e%more%descendants, b)
+<a class="ln" id="ln-503" href="#ln-503"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-504" href="#ln-504"></a>        <span class="k">if</span> (e%<span class="k">kind</span> == E_PROGRAM) <span class="k">call</span> calls_section(site, id, b)
+<a class="ln" id="ln-505" href="#ln-505"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-506" href="#ln-506"></a><span class="k">end</span> <span class="k">subroutine</span> unit_body
+<a class="ln" id="ln-507" href="#ln-507"></a>
+<a class="ln" id="ln-508" href="#ln-508"></a><span class="d">!&gt; Write what is specific to a procedure.</span>
+<a class="ln" id="ln-509" href="#ln-509"></a><span class="k">subroutine</span> procedure_body(site, id, b)
+<a class="ln" id="ln-510" href="#ln-510"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-511" href="#ln-511"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the procedure</span>
+<a class="ln" id="ln-512" href="#ln-512"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-513" href="#ln-513"></a>
+<a class="ln" id="ln-514" href="#ln-514"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-515" href="#ln-515"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%more%arg_ids)) <span class="k">then</span>
+<a class="ln" id="ln-516" href="#ln-516"></a>            <span class="k">if</span> (<span class="k">size</span>(e%more%arg_ids) &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-517" href="#ln-517"></a>                <span class="k">call</span> add_heading(<span class="s">'Arguments'</span>, b)
+<a class="ln" id="ln-518" href="#ln-518"></a>                <span class="k">call</span> argument_table(site, e%more%arg_ids, <span class="k">.false.</span>, b)
+<a class="ln" id="ln-519" href="#ln-519"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-520" href="#ln-520"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-521" href="#ln-521"></a>        <span class="k">if</span> (e%<span class="k">result</span> &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-522" href="#ln-522"></a>            <span class="k">call</span> add_heading(<span class="s">'Result'</span>, b)
+<a class="ln" id="ln-523" href="#ln-523"></a>            <span class="k">call</span> argument_table(site, [e%<span class="k">result</span>], <span class="k">.true.</span>, b)
+<a class="ln" id="ln-524" href="#ln-524"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-525" href="#ln-525"></a>        <span class="k">if</span> (e%implements &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-526" href="#ln-526"></a>            <span class="k">call</span> add(b, <span class="k">merge</span>(<span class="s">'Implements  '</span>, <span class="s">'Implemented '</span>, e%<span class="k">kind</span> == E_MODPROC)//<span class="s">' '</span>)
+<a class="ln" id="ln-527" href="#ln-527"></a>            <span class="k">call</span> link_to(site, e%implements, site%p%list%box(e%implements)%e%name, b)
+<a class="ln" id="ln-528" href="#ln-528"></a>            <span class="k">call</span> add(b, NL//NL)
+<a class="ln" id="ln-529" href="#ln-529"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-530" href="#ln-530"></a>        <span class="k">call</span> uses_section(site, id, b)
+<a class="ln" id="ln-531" href="#ln-531"></a>        <span class="k">call</span> calls_section(site, id, b)
+<a class="ln" id="ln-532" href="#ln-532"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-533" href="#ln-533"></a><span class="k">end</span> <span class="k">subroutine</span> procedure_body
+<a class="ln" id="ln-534" href="#ln-534"></a>
+<a class="ln" id="ln-535" href="#ln-535"></a><span class="d">!&gt; Write what is specific to a generic interface: the procedures in it.</span>
+<a class="ln" id="ln-536" href="#ln-536"></a><span class="k">subroutine</span> interface_body(site, id, b)
+<a class="ln" id="ln-537" href="#ln-537"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-538" href="#ln-538"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the interface</span>
+<a class="ln" id="ln-539" href="#ln-539"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-540" href="#ln-540"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-541" href="#ln-541"></a>
+<a class="ln" id="ln-542" href="#ln-542"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-543" href="#ln-543"></a>        <span class="k">call</span> add_heading(<span class="s">'Procedures'</span>, b)
+<a class="ln" id="ln-544" href="#ln-544"></a>        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%more%modproc_ids)
+<a class="ln" id="ln-545" href="#ln-545"></a>            <span class="k">if</span> (e%more%modproc_ids(k) == <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-546" href="#ln-546"></a>                <span class="k">call</span> add(b, <span class="s">'### `'</span>//e%more%modprocs(k)%s//<span class="s">'`'</span>//NL//NL)
+<a class="ln" id="ln-547" href="#ln-547"></a>            <span class="k">else</span>
+<a class="ln" id="ln-548" href="#ln-548"></a>                <span class="k">call</span> summary_item(site, e%more%modproc_ids(k), b)
+<a class="ln" id="ln-549" href="#ln-549"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-550" href="#ln-550"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-551" href="#ln-551"></a>        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%children)
+<a class="ln" id="ln-552" href="#ln-552"></a>            <span class="k">if</span> (site%p%list%box(e%children(k))%e%<span class="k">kind</span> == E_NONE) <span class="k">cycle</span>
+<a class="ln" id="ln-553" href="#ln-553"></a>            <span class="k">if</span> (<span class="k">allocated</span>(site%p%list%box(e%children(k))%e%more%args)) <span class="k">call</span> summary_item(site, e%children(k), b)
+<a class="ln" id="ln-554" href="#ln-554"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-555" href="#ln-555"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-556" href="#ln-556"></a><span class="k">end</span> <span class="k">subroutine</span> interface_body
+<a class="ln" id="ln-557" href="#ln-557"></a>
+<a class="ln" id="ln-558" href="#ln-558"></a><span class="d">!&gt; Write what is specific to a derived type.</span>
+<a class="ln" id="ln-559" href="#ln-559"></a><span class="k">subroutine</span> type_body(site, id, variables, bindings, finals, b)
+<a class="ln" id="ln-560" href="#ln-560"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-561" href="#ln-561"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the type</span>
+<a class="ln" id="ln-562" href="#ln-562"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: variables(:)     <span class="d">!! its components</span>
+<a class="ln" id="ln-563" href="#ln-563"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: bindings(:)      <span class="d">!! its bindings</span>
+<a class="ln" id="ln-564" href="#ln-564"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: finals(:)        <span class="d">!! its final procedures</span>
+<a class="ln" id="ln-565" href="#ln-565"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-566" href="#ln-566"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-567" href="#ln-567"></a>
+<a class="ln" id="ln-568" href="#ln-568"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-569" href="#ln-569"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%more%<span class="k">extends</span>)) <span class="k">then</span>
+<a class="ln" id="ln-570" href="#ln-570"></a>            <span class="k">call</span> add(b, <span class="s">'Extends '</span>)
+<a class="ln" id="ln-571" href="#ln-571"></a>            <span class="k">call</span> link_to(site, e%extends_id, e%more%<span class="k">extends</span>, b)
+<a class="ln" id="ln-572" href="#ln-572"></a>            <span class="k">call</span> add(b, NL//NL)
+<a class="ln" id="ln-573" href="#ln-573"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-574" href="#ln-574"></a>        <span class="k">if</span> (<span class="k">size</span>(e%attribs) &gt; <span class="n">0</span>) <span class="k">call</span> word_list(e%attribs, b)
+<a class="ln" id="ln-575" href="#ln-575"></a>        <span class="k">if</span> (<span class="k">size</span>(variables) &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-576" href="#ln-576"></a>            <span class="k">call</span> add_heading(<span class="s">'Components'</span>, b)
+<a class="ln" id="ln-577" href="#ln-577"></a>            <span class="k">call</span> argument_table(site, variables, <span class="k">.true.</span>, b)
+<a class="ln" id="ln-578" href="#ln-578"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-579" href="#ln-579"></a>        <span class="k">if</span> (e%constructor &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-580" href="#ln-580"></a>            <span class="k">call</span> add_heading(<span class="s">'Constructor'</span>, b)
+<a class="ln" id="ln-581" href="#ln-581"></a>            <span class="k">call</span> summary_item(site, e%constructor, b)
+<a class="ln" id="ln-582" href="#ln-582"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-583" href="#ln-583"></a>        <span class="k">if</span> (<span class="k">size</span>(bindings) &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-584" href="#ln-584"></a>            <span class="k">call</span> add_heading(<span class="s">'Type-bound procedures'</span>, b)
+<a class="ln" id="ln-585" href="#ln-585"></a>            <span class="k">call</span> binding_table(site, bindings, b)
+<a class="ln" id="ln-586" href="#ln-586"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-587" href="#ln-587"></a>        <span class="k">if</span> (<span class="k">size</span>(finals) &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-588" href="#ln-588"></a>            <span class="k">call</span> add_heading(<span class="s">'Final procedures'</span>, b)
+<a class="ln" id="ln-589" href="#ln-589"></a>            <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(finals)
+<a class="ln" id="ln-590" href="#ln-590"></a>                <span class="k">call</span> add(b, <span class="s">'- '</span>)
+<a class="ln" id="ln-591" href="#ln-591"></a>                <span class="k">call</span> link_to(site, site%p%list%box(finals(k))%e%proto_id, site%p%list%box(finals(k))%e%name, b)
+<a class="ln" id="ln-592" href="#ln-592"></a>                <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-593" href="#ln-593"></a>            <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-594" href="#ln-594"></a>            <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-595" href="#ln-595"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-596" href="#ln-596"></a>        <span class="k">associate</span> (uses =&gt; site%type_uses(site%use_slot(id)))
+<a class="ln" id="ln-597" href="#ln-597"></a>            <span class="k">if</span> (<span class="k">allocated</span>(uses%arguments) <span class="k">.or.</span> <span class="k">allocated</span>(uses%results) <span class="k">.or.</span> <span class="k">allocated</span>(uses%components) <span class="k">.or.</span> &amp;
+<a class="ln" id="ln-598" href="#ln-598"></a>                <span class="k">allocated</span>(uses%variables)) <span class="k">call</span> add_heading(<span class="s">'Where it is used'</span>, b)
+<a class="ln" id="ln-599" href="#ln-599"></a>            <span class="k">call</span> use_group(site, <span class="s">'Argument of'</span>, uses%arguments, b)
+<a class="ln" id="ln-600" href="#ln-600"></a>            <span class="k">call</span> use_group(site, <span class="s">'Returned by'</span>, uses%results, b)
+<a class="ln" id="ln-601" href="#ln-601"></a>            <span class="k">call</span> use_group(site, <span class="s">'Component of'</span>, uses%components, b)
+<a class="ln" id="ln-602" href="#ln-602"></a>            <span class="k">call</span> use_group(site, <span class="s">'Module variables'</span>, uses%variables, b)
+<a class="ln" id="ln-603" href="#ln-603"></a>        <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-604" href="#ln-604"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-605" href="#ln-605"></a><span class="k">end</span> <span class="k">subroutine</span> type_body
+<a class="ln" id="ln-606" href="#ln-606"></a>
+<a class="ln" id="ln-607" href="#ln-607"></a><span class="d">!&gt; Write a group of `ids` where a type is used.</span>
+<a class="ln" id="ln-608" href="#ln-608"></a><span class="k">subroutine</span> use_group(site, title, ids, b)
+<a class="ln" id="ln-609" href="#ln-609"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-610" href="#ln-610"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: title   <span class="d">!! the heading</span>
+<a class="ln" id="ln-611" href="#ln-611"></a>    <span class="k">integer</span>, <span class="k">allocatable</span>, <span class="k">intent</span>(in) :: ids(:)  <span class="d">!! the entities, if any</span>
+<a class="ln" id="ln-612" href="#ln-612"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-613" href="#ln-613"></a>
+<a class="ln" id="ln-614" href="#ln-614"></a>    <span class="k">if</span> (<span class="k">.not.</span> <span class="k">allocated</span>(ids)) <span class="k">return</span>
+<a class="ln" id="ln-615" href="#ln-615"></a>    <span class="k">call</span> add(b, <span class="s">'### '</span>//title//<span class="s">' ('</span>//<span class="k">trim</span>(int_text(<span class="k">size</span>(ids)))//<span class="s">')'</span>//NL//NL)
+<a class="ln" id="ln-616" href="#ln-616"></a>    <span class="k">call</span> link_list(site, ids, b)
+<a class="ln" id="ln-617" href="#ln-617"></a><span class="k">end</span> <span class="k">subroutine</span> use_group
+<a class="ln" id="ln-618" href="#ln-618"></a>
+<a class="ln" id="ln-619" href="#ln-619"></a><span class="d">!&gt; Write what is specific to a source file.</span>
+<a class="ln" id="ln-620" href="#ln-620"></a><span class="k">subroutine</span> file_body(site, id, b)
+<a class="ln" id="ln-621" href="#ln-621"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-622" href="#ln-622"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the file</span>
+<a class="ln" id="ln-623" href="#ln-623"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-624" href="#ln-624"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: units(:)
+<a class="ln" id="ln-625" href="#ln-625"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-626" href="#ln-626"></a>
+<a class="ln" id="ln-627" href="#ln-627"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-628" href="#ln-628"></a>        <span class="k">allocate</span> (units(<span class="n">0</span>))
+<a class="ln" id="ln-629" href="#ln-629"></a>        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(e%children)
+<a class="ln" id="ln-630" href="#ln-630"></a>            <span class="k">select</span> <span class="k">case</span> (site%p%list%box(e%children(k))%e%<span class="k">kind</span>)
+<a class="ln" id="ln-631" href="#ln-631"></a>            <span class="k">case</span> (E_MODULE, E_SUBMODULE, E_PROGRAM, E_BLOCKDATA, E_SUBROUTINE, E_FUNCTION)
+<a class="ln" id="ln-632" href="#ln-632"></a>                <span class="k">call</span> push_int(units, e%children(k))
+<a class="ln" id="ln-633" href="#ln-633"></a>            <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-634" href="#ln-634"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-635" href="#ln-635"></a>        <span class="k">call</span> summary_section(site, <span class="s">'Contents'</span>, units, b)
+<a class="ln" id="ln-636" href="#ln-636"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-637" href="#ln-637"></a><span class="k">end</span> <span class="k">subroutine</span> file_body
+<a class="ln" id="ln-638" href="#ln-638"></a>
+<a class="ln" id="ln-639" href="#ln-639"></a><span class="d">!&gt; Write enumerations.</span>
+<a class="ln" id="ln-640" href="#ln-640"></a><span class="k">subroutine</span> enum_sections(site, ids, b)
+<a class="ln" id="ln-641" href="#ln-641"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-642" href="#ln-642"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: ids(:)           <span class="d">!! the enumerations</span>
+<a class="ln" id="ln-643" href="#ln-643"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-644" href="#ln-644"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-645" href="#ln-645"></a>
+<a class="ln" id="ln-646" href="#ln-646"></a>    <span class="k">if</span> (<span class="k">size</span>(ids) == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-647" href="#ln-647"></a>    <span class="k">call</span> add_heading(<span class="s">'Enumerations'</span>, b)
+<a class="ln" id="ln-648" href="#ln-648"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(ids)
+<a class="ln" id="ln-649" href="#ln-649"></a>        <span class="k">call</span> add_anchor(site, ids(k), b)
+<a class="ln" id="ln-650" href="#ln-650"></a>        <span class="k">call</span> add(b, NL//NL)
+<a class="ln" id="ln-651" href="#ln-651"></a>        <span class="k">call</span> argument_table(site, site%p%list%box(ids(k))%e%children, <span class="k">.true.</span>, b)
+<a class="ln" id="ln-652" href="#ln-652"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-653" href="#ln-653"></a><span class="k">end</span> <span class="k">subroutine</span> enum_sections
+<a class="ln" id="ln-654" href="#ln-654"></a>
+<a class="ln" id="ln-655" href="#ln-655"></a><span class="d">!&gt; Write common blocks.</span>
+<a class="ln" id="ln-656" href="#ln-656"></a><span class="k">subroutine</span> common_sections(site, ids, b)
+<a class="ln" id="ln-657" href="#ln-657"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-658" href="#ln-658"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: ids(:)           <span class="d">!! the common blocks</span>
+<a class="ln" id="ln-659" href="#ln-659"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-660" href="#ln-660"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-661" href="#ln-661"></a>
+<a class="ln" id="ln-662" href="#ln-662"></a>    <span class="k">if</span> (<span class="k">size</span>(ids) == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-663" href="#ln-663"></a>    <span class="k">call</span> add_heading(<span class="s">'Common blocks'</span>, b)
+<a class="ln" id="ln-664" href="#ln-664"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(ids)
+<a class="ln" id="ln-665" href="#ln-665"></a>        <span class="k">associate</span> (e =&gt; site%p%list%box(ids(k))%e)
+<a class="ln" id="ln-666" href="#ln-666"></a>            <span class="k">call</span> add(b, <span class="s">'### '</span>)
+<a class="ln" id="ln-667" href="#ln-667"></a>            <span class="k">call</span> add_anchor(site, ids(k), b)
+<a class="ln" id="ln-668" href="#ln-668"></a>            <span class="k">call</span> add_code(e%name, b)
+<a class="ln" id="ln-669" href="#ln-669"></a>            <span class="k">call</span> add(b, NL//NL)
+<a class="ln" id="ln-670" href="#ln-670"></a>            <span class="k">if</span> (<span class="k">allocated</span>(e%html)) <span class="k">call</span> add(b, e%html//NL//NL)
+<a class="ln" id="ln-671" href="#ln-671"></a>            <span class="k">call</span> word_list(e%more%args, b)
+<a class="ln" id="ln-672" href="#ln-672"></a>        <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-673" href="#ln-673"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-674" href="#ln-674"></a><span class="k">end</span> <span class="k">subroutine</span> common_sections
+<a class="ln" id="ln-675" href="#ln-675"></a>
+<a class="ln" id="ln-676" href="#ln-676"></a><span class="d">!&gt; Write `code` as a code block, with a fence longer than any run of backticks in it.</span>
+<a class="ln" id="ln-677" href="#ln-677"></a><span class="k">subroutine</span> code_block(code, b)
+<a class="ln" id="ln-678" href="#ln-678"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: code    <span class="d">!! the code</span>
+<a class="ln" id="ln-679" href="#ln-679"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-680" href="#ln-680"></a>    <span class="k">integer</span> :: k, run, longest
+<a class="ln" id="ln-681" href="#ln-681"></a>
+<a class="ln" id="ln-682" href="#ln-682"></a>    longest = <span class="n">2</span>
+<a class="ln" id="ln-683" href="#ln-683"></a>    run = <span class="n">0</span>
+<a class="ln" id="ln-684" href="#ln-684"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(code)
+<a class="ln" id="ln-685" href="#ln-685"></a>        <span class="k">if</span> (code(k:k) == <span class="s">'`'</span>) <span class="k">then</span>
+<a class="ln" id="ln-686" href="#ln-686"></a>            run = run + <span class="n">1</span>
+<a class="ln" id="ln-687" href="#ln-687"></a>            longest = <span class="k">max</span>(longest, run)
+<a class="ln" id="ln-688" href="#ln-688"></a>        <span class="k">else</span>
+<a class="ln" id="ln-689" href="#ln-689"></a>            run = <span class="n">0</span>
+<a class="ln" id="ln-690" href="#ln-690"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-691" href="#ln-691"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-692" href="#ln-692"></a>    <span class="k">call</span> add(b, <span class="k">repeat</span>(<span class="s">'`'</span>, longest + <span class="n">1</span>)//<span class="s">'fortran'</span>//NL)
+<a class="ln" id="ln-693" href="#ln-693"></a>    <span class="k">call</span> add(b, code)
+<a class="ln" id="ln-694" href="#ln-694"></a>    <span class="k">if</span> (<span class="k">len</span>(code) &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-695" href="#ln-695"></a>        <span class="k">if</span> (code(<span class="k">len</span>(code):<span class="k">len</span>(code)) /= NL) <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-696" href="#ln-696"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-697" href="#ln-697"></a>    <span class="k">call</span> add(b, <span class="k">repeat</span>(<span class="s">'`'</span>, longest + <span class="n">1</span>)//NL//NL)
+<a class="ln" id="ln-698" href="#ln-698"></a><span class="k">end</span> <span class="k">subroutine</span> code_block
+<a class="ln" id="ln-699" href="#ln-699"></a>
+<a class="ln" id="ln-700" href="#ln-700"></a><span class="d">!&gt; Write the source of entity `id`, if it is wanted.</span>
+<a class="ln" id="ln-701" href="#ln-701"></a><span class="k">subroutine</span> source_section(site, id, b)
+<a class="ln" id="ln-702" href="#ln-702"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-703" href="#ln-703"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the entity</span>
+<a class="ln" id="ln-704" href="#ln-704"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-705" href="#ln-705"></a>
+<a class="ln" id="ln-706" href="#ln-706"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-707" href="#ln-707"></a>        <span class="k">select</span> <span class="k">case</span> (e%<span class="k">kind</span>)
+<a class="ln" id="ln-708" href="#ln-708"></a>        <span class="k">case</span> (E_FILE)
+<a class="ln" id="ln-709" href="#ln-709"></a>            <span class="k">if</span> (site%s%incl_src <span class="k">.and.</span> <span class="k">allocated</span>(e%source_text)) <span class="k">then</span>
+<a class="ln" id="ln-710" href="#ln-710"></a>                <span class="k">call</span> add_heading(<span class="s">'Source'</span>, b)
+<a class="ln" id="ln-711" href="#ln-711"></a>                <span class="k">call</span> code_block(e%source_text, b)
+<a class="ln" id="ln-712" href="#ln-712"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-713" href="#ln-713"></a>        <span class="k">case</span> (E_SUBROUTINE, E_FUNCTION, E_MODPROC, E_TYPE)
+<a class="ln" id="ln-714" href="#ln-714"></a>            <span class="k">if</span> (<span class="k">.not.</span> wants_source(site, id) <span class="k">.or.</span> e%source_first == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-715" href="#ln-715"></a>            <span class="k">call</span> add_heading(<span class="s">'Source'</span>, b)
+<a class="ln" id="ln-716" href="#ln-716"></a>            <span class="k">call</span> code_block(site%p%list%box(e%file)%e%source_text(e%source_first:e%source_last), b)
+<a class="ln" id="ln-717" href="#ln-717"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-718" href="#ln-718"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-719" href="#ln-719"></a><span class="k">end</span> <span class="k">subroutine</span> source_section
+<a class="ln" id="ln-720" href="#ln-720"></a>
+<a class="ln" id="ln-721" href="#ln-721"></a><span class="d">!&gt; Write the entities that hold entity `id`, if any, as a path of links.</span>
+<a class="ln" id="ln-722" href="#ln-722"></a><span class="k">subroutine</span> breadcrumbs(site, id, b)
+<a class="ln" id="ln-723" href="#ln-723"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-724" href="#ln-724"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the entity</span>
+<a class="ln" id="ln-725" href="#ln-725"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-726" href="#ln-726"></a>    <span class="k">integer</span> :: chain(MAX_NESTING)
+<a class="ln" id="ln-727" href="#ln-727"></a>    <span class="k">integer</span> :: k, n, up
+<a class="ln" id="ln-728" href="#ln-728"></a>
+<a class="ln" id="ln-729" href="#ln-729"></a>    n = <span class="n">0</span>
+<a class="ln" id="ln-730" href="#ln-730"></a>    up = site%p%list%box(id)%e%parent
+<a class="ln" id="ln-731" href="#ln-731"></a>    <span class="k">do</span> <span class="k">while</span> (up &gt; <span class="n">0</span> <span class="k">.and.</span> n &lt; MAX_NESTING)
+<a class="ln" id="ln-732" href="#ln-732"></a>        n = n + <span class="n">1</span>
+<a class="ln" id="ln-733" href="#ln-733"></a>        chain(n) = up
+<a class="ln" id="ln-734" href="#ln-734"></a>        up = site%p%list%box(up)%e%parent
+<a class="ln" id="ln-735" href="#ln-735"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-736" href="#ln-736"></a>    <span class="k">if</span> (n == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-737" href="#ln-737"></a>    <span class="k">do</span> k = n, <span class="n">1</span>, -<span class="n">1</span>
+<a class="ln" id="ln-738" href="#ln-738"></a>        <span class="k">call</span> link_to(site, chain(k), display_name(site%p%list%box(chain(k))%e), b)
+<a class="ln" id="ln-739" href="#ln-739"></a>        <span class="k">if</span> (k &gt; <span class="n">1</span>) <span class="k">call</span> add(b, <span class="s">' &gt; '</span>)
+<a class="ln" id="ln-740" href="#ln-740"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-741" href="#ln-741"></a>    <span class="k">call</span> add(b, NL//NL)
+<a class="ln" id="ln-742" href="#ln-742"></a><span class="k">end</span> <span class="k">subroutine</span> breadcrumbs
+<a class="ln" id="ln-743" href="#ln-743"></a>
+<a class="ln" id="ln-744" href="#ln-744"></a><span class="d">!&gt; Write the title of the page of entity `id`, what is known about it, and its documentation.</span>
+<a class="ln" id="ln-745" href="#ln-745"></a><span class="k">subroutine</span> entity_title(site, id, word, b)
+<a class="ln" id="ln-746" href="#ln-746"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-747" href="#ln-747"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the entity</span>
+<a class="ln" id="ln-748" href="#ln-748"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: word    <span class="d">!! what it is</span>
+<a class="ln" id="ln-749" href="#ln-749"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-750" href="#ln-750"></a>    <span class="k">type</span>(buffer_t) :: words
+<a class="ln" id="ln-751" href="#ln-751"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: text
+<a class="ln" id="ln-752" href="#ln-752"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-753" href="#ln-753"></a>
+<a class="ln" id="ln-754" href="#ln-754"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-755" href="#ln-755"></a>        <span class="k">call</span> breadcrumbs(site, id, b)
+<a class="ln" id="ln-756" href="#ln-756"></a>        <span class="k">call</span> add(b, <span class="s">'# '</span>//word//<span class="s">' '</span>)
+<a class="ln" id="ln-757" href="#ln-757"></a>        <span class="k">call</span> add_code(display_name(e), b)
+<a class="ln" id="ln-758" href="#ln-758"></a>        <span class="k">call</span> add(b, NL//NL)
+<a class="ln" id="ln-759" href="#ln-759"></a>        <span class="k">call</span> procedure_attributes(e, words)
+<a class="ln" id="ln-760" href="#ln-760"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%permission)) <span class="k">then</span>
+<a class="ln" id="ln-761" href="#ln-761"></a>            <span class="k">if</span> (e%permission /= <span class="s">'public'</span> <span class="k">.and.</span> e%<span class="k">kind</span> /= E_MODULE <span class="k">.and.</span> e%<span class="k">kind</span> /= E_SUBMODULE <span class="k">.and.</span> e%<span class="k">kind</span> /= E_FILE <span class="k">.and.</span> &amp;
+<a class="ln" id="ln-762" href="#ln-762"></a>                e%<span class="k">kind</span> /= E_PROGRAM) <span class="k">call</span> add(words, <span class="s">'`'</span>//e%permission//<span class="s">'` '</span>)
+<a class="ln" id="ln-763" href="#ln-763"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-764" href="#ln-764"></a>        <span class="k">call</span> take(words, text)
+<a class="ln" id="ln-765" href="#ln-765"></a>        <span class="k">if</span> (<span class="k">len</span>(text) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, <span class="k">trim</span>(text)//NL//NL)
+<a class="ln" id="ln-766" href="#ln-766"></a>        k = <span class="n">0</span>
+<a class="ln" id="ln-767" href="#ln-767"></a>        <span class="k">do</span> <span class="k">while</span> (k &lt; <span class="k">size</span>(e%meta))
+<a class="ln" id="ln-768" href="#ln-768"></a>            k = k + <span class="n">1</span>
+<a class="ln" id="ln-769" href="#ln-769"></a>            <span class="k">select</span> <span class="k">case</span> (e%meta(k)%key)
+<a class="ln" id="ln-770" href="#ln-770"></a>            <span class="k">case</span> (<span class="s">'author'</span>, <span class="s">'date'</span>, <span class="s">'version'</span>, <span class="s">'since'</span>, <span class="s">'license'</span>, <span class="s">'category'</span>)
+<a class="ln" id="ln-771" href="#ln-771"></a>                <span class="k">call</span> add(words, <span class="s">'- **'</span>//e%meta(k)%key//<span class="s">':** '</span>//join(e%meta(k)%values, <span class="s">' '</span>)//NL)
+<a class="ln" id="ln-772" href="#ln-772"></a>            <span class="k">case</span> (<span class="s">'deprecated'</span>)
+<a class="ln" id="ln-773" href="#ln-773"></a>                <span class="k">call</span> add(words, <span class="s">'- **deprecated**'</span>//NL)
+<a class="ln" id="ln-774" href="#ln-774"></a>            <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-775" href="#ln-775"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-776" href="#ln-776"></a>        <span class="k">call</span> take(words, text)
+<a class="ln" id="ln-777" href="#ln-777"></a>        <span class="k">if</span> (<span class="k">len</span>(text) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, text//NL)
+<a class="ln" id="ln-778" href="#ln-778"></a>        <span class="k">select</span> <span class="k">case</span> (e%<span class="k">kind</span>)
+<a class="ln" id="ln-779" href="#ln-779"></a>        <span class="k">case</span> (E_SUBROUTINE, E_FUNCTION, E_MODPROC)
+<a class="ln" id="ln-780" href="#ln-780"></a>            <span class="k">call</span> signature(site, id, b)
+<a class="ln" id="ln-781" href="#ln-781"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-782" href="#ln-782"></a>        <span class="k">if</span> (<span class="k">allocated</span>(e%html)) <span class="k">then</span>
+<a class="ln" id="ln-783" href="#ln-783"></a>            <span class="k">if</span> (<span class="k">len</span>(e%html) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, e%html//NL//NL)
+<a class="ln" id="ln-784" href="#ln-784"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-785" href="#ln-785"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-786" href="#ln-786"></a><span class="k">end</span> <span class="k">subroutine</span> entity_title
+<a class="ln" id="ln-787" href="#ln-787"></a>
+<a class="ln" id="ln-788" href="#ln-788"></a><span class="d">!&gt; Render the page of entity `id`.</span>
+<a class="ln" id="ln-789" href="#ln-789"></a><span class="k">subroutine</span> entity_page(site, id, text)
+<a class="ln" id="ln-790" href="#ln-790"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site                    <span class="d">!! the site</span>
+<a class="ln" id="ln-791" href="#ln-791"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id                           <span class="d">!! the entity</span>
+<a class="ln" id="ln-792" href="#ln-792"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! the page</span>
+<a class="ln" id="ln-793" href="#ln-793"></a>    <span class="k">type</span>(buffer_t) :: b
+<a class="ln" id="ln-794" href="#ln-794"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: variables(:), functions(:), subroutines(:), interfaces(:), abstracts(:), types(:)
+<a class="ln" id="ln-795" href="#ln-795"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: bindings(:), finals(:), lists(:), blocks(:), implementations(:), enums(:)
+<a class="ln" id="ln-796" href="#ln-796"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: word
+<a class="ln" id="ln-797" href="#ln-797"></a>
+<a class="ln" id="ln-798" href="#ln-798"></a>    <span class="k">call</span> children_of(site, id, <span class="n">1</span>, variables)
+<a class="ln" id="ln-799" href="#ln-799"></a>    <span class="k">call</span> children_of(site, id, <span class="n">2</span>, functions)
+<a class="ln" id="ln-800" href="#ln-800"></a>    <span class="k">call</span> children_of(site, id, <span class="n">3</span>, subroutines)
+<a class="ln" id="ln-801" href="#ln-801"></a>    <span class="k">call</span> children_of(site, id, <span class="n">4</span>, interfaces)
+<a class="ln" id="ln-802" href="#ln-802"></a>    <span class="k">call</span> children_of(site, id, <span class="n">5</span>, abstracts)
+<a class="ln" id="ln-803" href="#ln-803"></a>    <span class="k">call</span> children_of(site, id, <span class="n">6</span>, types)
+<a class="ln" id="ln-804" href="#ln-804"></a>    <span class="k">call</span> children_of(site, id, <span class="n">7</span>, bindings)
+<a class="ln" id="ln-805" href="#ln-805"></a>    <span class="k">call</span> children_of(site, id, <span class="n">8</span>, finals)
+<a class="ln" id="ln-806" href="#ln-806"></a>    <span class="k">call</span> children_of(site, id, <span class="n">9</span>, lists)
+<a class="ln" id="ln-807" href="#ln-807"></a>    <span class="k">call</span> children_of(site, id, <span class="n">10</span>, blocks)
+<a class="ln" id="ln-808" href="#ln-808"></a>    <span class="k">call</span> children_of(site, id, <span class="n">11</span>, enums)
+<a class="ln" id="ln-809" href="#ln-809"></a>    <span class="k">call</span> children_of(site, id, <span class="n">12</span>, implementations)
+<a class="ln" id="ln-810" href="#ln-810"></a>
+<a class="ln" id="ln-811" href="#ln-811"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-812" href="#ln-812"></a>        <span class="k">call</span> entity_word(e, word)
+<a class="ln" id="ln-813" href="#ln-813"></a>        <span class="k">call</span> entity_title(site, id, word, b)
+<a class="ln" id="ln-814" href="#ln-814"></a>        <span class="k">select</span> <span class="k">case</span> (e%<span class="k">kind</span>)
+<a class="ln" id="ln-815" href="#ln-815"></a>        <span class="k">case</span> (E_SUBROUTINE, E_FUNCTION, E_MODPROC)
+<a class="ln" id="ln-816" href="#ln-816"></a>            <span class="k">call</span> procedure_body(site, id, b)
+<a class="ln" id="ln-817" href="#ln-817"></a>        <span class="k">case</span> (E_INTERFACE)
+<a class="ln" id="ln-818" href="#ln-818"></a>            <span class="k">call</span> interface_body(site, id, b)
+<a class="ln" id="ln-819" href="#ln-819"></a>        <span class="k">case</span> (E_TYPE)
+<a class="ln" id="ln-820" href="#ln-820"></a>            <span class="k">call</span> type_body(site, id, variables, bindings, finals, b)
+<a class="ln" id="ln-821" href="#ln-821"></a>        <span class="k">case</span> (E_NAMELIST)
+<a class="ln" id="ln-822" href="#ln-822"></a>            <span class="k">if</span> (<span class="k">allocated</span>(e%more%args)) <span class="k">then</span>
+<a class="ln" id="ln-823" href="#ln-823"></a>                <span class="k">call</span> add_heading(<span class="s">'Variables'</span>, b)
+<a class="ln" id="ln-824" href="#ln-824"></a>                <span class="k">call</span> word_list(e%more%args, b)
+<a class="ln" id="ln-825" href="#ln-825"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-826" href="#ln-826"></a>        <span class="k">case</span> (E_FILE)
+<a class="ln" id="ln-827" href="#ln-827"></a>            <span class="k">call</span> file_body(site, id, b)
+<a class="ln" id="ln-828" href="#ln-828"></a>        <span class="k">case</span> default
+<a class="ln" id="ln-829" href="#ln-829"></a>            <span class="k">call</span> unit_body(site, id, b)
+<a class="ln" id="ln-830" href="#ln-830"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-831" href="#ln-831"></a>
+<a class="ln" id="ln-832" href="#ln-832"></a>        <span class="k">if</span> (e%<span class="k">kind</span> /= E_FILE <span class="k">.and.</span> e%<span class="k">kind</span> /= E_INTERFACE <span class="k">.and.</span> e%<span class="k">kind</span> /= E_TYPE <span class="k">.and.</span> e%<span class="k">kind</span> /= E_NAMELIST) <span class="k">then</span>
+<a class="ln" id="ln-833" href="#ln-833"></a>            <span class="k">if</span> (<span class="k">size</span>(variables) &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-834" href="#ln-834"></a>                <span class="k">call</span> add_heading(<span class="s">'Variables'</span>, b)
+<a class="ln" id="ln-835" href="#ln-835"></a>                <span class="k">call</span> argument_table(site, variables, <span class="k">.true.</span>, b)
+<a class="ln" id="ln-836" href="#ln-836"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-837" href="#ln-837"></a>            <span class="k">call</span> enum_sections(site, enums, b)
+<a class="ln" id="ln-838" href="#ln-838"></a>            <span class="k">call</span> common_sections(site, blocks, b)
+<a class="ln" id="ln-839" href="#ln-839"></a>            <span class="k">call</span> summary_section(site, <span class="s">'Interfaces'</span>, interfaces, b)
+<a class="ln" id="ln-840" href="#ln-840"></a>            <span class="k">call</span> summary_section(site, <span class="s">'Abstract interfaces'</span>, abstracts, b)
+<a class="ln" id="ln-841" href="#ln-841"></a>            <span class="k">call</span> summary_section(site, <span class="s">'Types'</span>, types, b)
+<a class="ln" id="ln-842" href="#ln-842"></a>            <span class="k">call</span> summary_section(site, <span class="s">'Namelists'</span>, lists, b)
+<a class="ln" id="ln-843" href="#ln-843"></a>            <span class="k">call</span> summary_section(site, <span class="s">'Functions'</span>, functions, b)
+<a class="ln" id="ln-844" href="#ln-844"></a>            <span class="k">call</span> summary_section(site, <span class="s">'Subroutines'</span>, subroutines, b)
+<a class="ln" id="ln-845" href="#ln-845"></a>            <span class="k">call</span> summary_section(site, <span class="s">'Module procedures'</span>, implementations, b)
+<a class="ln" id="ln-846" href="#ln-846"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-847" href="#ln-847"></a>        <span class="k">call</span> source_section(site, id, b)
+<a class="ln" id="ln-848" href="#ln-848"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-849" href="#ln-849"></a>    <span class="k">call</span> finish_page(b, text)
+<a class="ln" id="ln-850" href="#ln-850"></a><span class="k">end</span> <span class="k">subroutine</span> entity_page
+<a class="ln" id="ln-851" href="#ln-851"></a>
+<a class="ln" id="ln-852" href="#ln-852"></a><span class="d">!&gt; The text of a finished page, ending in one line break.</span>
+<a class="ln" id="ln-853" href="#ln-853"></a><span class="k">subroutine</span> finish_page(b, text)
+<a class="ln" id="ln-854" href="#ln-854"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b                  <span class="d">!! the page</span>
+<a class="ln" id="ln-855" href="#ln-855"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! the text</span>
+<a class="ln" id="ln-856" href="#ln-856"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: whole
+<a class="ln" id="ln-857" href="#ln-857"></a>    <span class="k">integer</span> :: last
+<a class="ln" id="ln-858" href="#ln-858"></a>
+<a class="ln" id="ln-859" href="#ln-859"></a>    <span class="k">call</span> take(b, whole)
+<a class="ln" id="ln-860" href="#ln-860"></a>    last = <span class="k">verify</span>(whole, <span class="s">' '</span>//NL, back=<span class="k">.true.</span>)
+<a class="ln" id="ln-861" href="#ln-861"></a>    text = whole(:last)//NL
+<a class="ln" id="ln-862" href="#ln-862"></a><span class="k">end</span> <span class="k">subroutine</span> finish_page
+<a class="ln" id="ln-863" href="#ln-863"></a>
+<a class="ln" id="ln-864" href="#ln-864"></a><span class="d">!&gt; Write the cell for what the entries of list `which` say about entity `id`, besides their name.</span>
+<a class="ln" id="ln-865" href="#ln-865"></a><span class="k">subroutine</span> list_columns(site, which, id, b)
+<a class="ln" id="ln-866" href="#ln-866"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site        <span class="d">!! the site</span>
+<a class="ln" id="ln-867" href="#ln-867"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: which            <span class="d">!! the list</span>
+<a class="ln" id="ln-868" href="#ln-868"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id               <span class="d">!! the entity</span>
+<a class="ln" id="ln-869" href="#ln-869"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b      <span class="d">!! the table</span>
+<a class="ln" id="ln-870" href="#ln-870"></a>    <span class="k">type</span>(buffer_t) :: cell
+<a class="ln" id="ln-871" href="#ln-871"></a>
+<a class="ln" id="ln-872" href="#ln-872"></a>    <span class="k">associate</span> (e =&gt; site%p%list%box(id)%e)
+<a class="ln" id="ln-873" href="#ln-873"></a>        <span class="k">select</span> <span class="k">case</span> (which)
+<a class="ln" id="ln-874" href="#ln-874"></a>        <span class="k">case</span> (LIST_MODULES, LIST_PROGRAMS, LIST_BLOCKDATA)
+<a class="ln" id="ln-875" href="#ln-875"></a>            <span class="k">call</span> location(e%file)
+<a class="ln" id="ln-876" href="#ln-876"></a>        <span class="k">case</span> (LIST_PROCEDURES)
+<a class="ln" id="ln-877" href="#ln-877"></a>            <span class="k">call</span> location(e%parent)
+<a class="ln" id="ln-878" href="#ln-878"></a>            <span class="k">if</span> (e%iface /= IFACE_NONE <span class="k">.or.</span> e%<span class="k">kind</span> == E_INTERFACE) <span class="k">then</span>
+<a class="ln" id="ln-879" href="#ln-879"></a>                <span class="k">call</span> add_cell(<span class="s">'`interface`'</span>, b)
+<a class="ln" id="ln-880" href="#ln-880"></a>            <span class="k">else</span> <span class="k">if</span> (e%<span class="k">kind</span> == E_FUNCTION) <span class="k">then</span>
+<a class="ln" id="ln-881" href="#ln-881"></a>                <span class="k">call</span> add_cell(<span class="s">'`function`'</span>, b)
+<a class="ln" id="ln-882" href="#ln-882"></a>            <span class="k">else</span> <span class="k">if</span> (e%<span class="k">kind</span> == E_SUBROUTINE) <span class="k">then</span>
+<a class="ln" id="ln-883" href="#ln-883"></a>                <span class="k">call</span> add_cell(<span class="s">'`subroutine`'</span>, b)
+<a class="ln" id="ln-884" href="#ln-884"></a>            <span class="k">else</span>
+<a class="ln" id="ln-885" href="#ln-885"></a>                <span class="k">call</span> add_cell(<span class="s">'`procedure`'</span>, b)
+<a class="ln" id="ln-886" href="#ln-886"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-887" href="#ln-887"></a>        <span class="k">case</span> (LIST_ABSINT, LIST_NAMELISTS)
+<a class="ln" id="ln-888" href="#ln-888"></a>            <span class="k">call</span> location(e%parent)
+<a class="ln" id="ln-889" href="#ln-889"></a>        <span class="k">case</span> (LIST_TYPES)
+<a class="ln" id="ln-890" href="#ln-890"></a>            <span class="k">call</span> location(e%parent)
+<a class="ln" id="ln-891" href="#ln-891"></a>            <span class="k">if</span> (<span class="k">allocated</span>(e%more%<span class="k">extends</span>)) <span class="k">call</span> link_to(site, e%extends_id, e%more%<span class="k">extends</span>, cell)
+<a class="ln" id="ln-892" href="#ln-892"></a>            <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-893" href="#ln-893"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-894" href="#ln-894"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-895" href="#ln-895"></a>
+<a class="ln" id="ln-896" href="#ln-896"></a><span class="k">contains</span>
+<a class="ln" id="ln-897" href="#ln-897"></a>
+<a class="ln" id="ln-898" href="#ln-898"></a>    <span class="d">!&gt; Write a column linking to entity `where`.</span>
+<a class="ln" id="ln-899" href="#ln-899"></a>    <span class="k">subroutine</span> location(<span class="k">where</span>)
+<a class="ln" id="ln-900" href="#ln-900"></a>        <span class="k">integer</span>, <span class="k">intent</span>(in) :: <span class="k">where</span>    <span class="d">!! the entity</span>
+<a class="ln" id="ln-901" href="#ln-901"></a>
+<a class="ln" id="ln-902" href="#ln-902"></a>        <span class="k">if</span> (<span class="k">where</span> &gt; <span class="n">0</span>) <span class="k">call</span> link_to(site, <span class="k">where</span>, display_name(site%p%list%box(<span class="k">where</span>)%e), cell)
+<a class="ln" id="ln-903" href="#ln-903"></a>        <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-904" href="#ln-904"></a>    <span class="k">end</span> <span class="k">subroutine</span> location
+<a class="ln" id="ln-905" href="#ln-905"></a>
+<a class="ln" id="ln-906" href="#ln-906"></a><span class="k">end</span> <span class="k">subroutine</span> list_columns
+<a class="ln" id="ln-907" href="#ln-907"></a>
+<a class="ln" id="ln-908" href="#ln-908"></a><span class="d">!&gt; Render a list page.</span>
+<a class="ln" id="ln-909" href="#ln-909"></a><span class="k">subroutine</span> list_page(site, which, text)
+<a class="ln" id="ln-910" href="#ln-910"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site                    <span class="d">!! the site</span>
+<a class="ln" id="ln-911" href="#ln-911"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: which                        <span class="d">!! the list</span>
+<a class="ln" id="ln-912" href="#ln-912"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! the page</span>
+<a class="ln" id="ln-913" href="#ln-913"></a>    <span class="k">type</span>(buffer_t) :: b, cell
+<a class="ln" id="ln-914" href="#ln-914"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-915" href="#ln-915"></a>
+<a class="ln" id="ln-916" href="#ln-916"></a>    <span class="k">call</span> add(b, <span class="s">'# '</span>//<span class="k">trim</span>(LIST_TITLE(which))//NL//NL)
+<a class="ln" id="ln-917" href="#ln-917"></a>    <span class="k">select</span> <span class="k">case</span> (which)
+<a class="ln" id="ln-918" href="#ln-918"></a>    <span class="k">case</span> (LIST_MODULES, LIST_PROGRAMS, LIST_BLOCKDATA)
+<a class="ln" id="ln-919" href="#ln-919"></a>        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Source File | Description'</span>, b)
+<a class="ln" id="ln-920" href="#ln-920"></a>    <span class="k">case</span> (LIST_PROCEDURES)
+<a class="ln" id="ln-921" href="#ln-921"></a>        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Location | Type | Description'</span>, b)
+<a class="ln" id="ln-922" href="#ln-922"></a>    <span class="k">case</span> (LIST_ABSINT, LIST_NAMELISTS)
+<a class="ln" id="ln-923" href="#ln-923"></a>        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Location | Description'</span>, b)
+<a class="ln" id="ln-924" href="#ln-924"></a>    <span class="k">case</span> (LIST_TYPES)
+<a class="ln" id="ln-925" href="#ln-925"></a>        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Location | Extends | Description'</span>, b)
+<a class="ln" id="ln-926" href="#ln-926"></a>    <span class="k">case</span> default
+<a class="ln" id="ln-927" href="#ln-927"></a>        <span class="k">call</span> table_head(<span class="k">trim</span>(LIST_NOUN(which))//<span class="s">' | Description'</span>, b)
+<a class="ln" id="ln-928" href="#ln-928"></a>    <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-929" href="#ln-929"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(site%members(which)%ids)
+<a class="ln" id="ln-930" href="#ln-930"></a>        <span class="k">associate</span> (id =&gt; site%members(which)%ids(k))
+<a class="ln" id="ln-931" href="#ln-931"></a>            <span class="k">call</span> add(b, <span class="s">'|'</span>)
+<a class="ln" id="ln-932" href="#ln-932"></a>            <span class="k">call</span> link_to(site, id, display_name(site%p%list%box(id)%e), cell)
+<a class="ln" id="ln-933" href="#ln-933"></a>            <span class="k">call</span> add_buffer_cell(cell, b)
+<a class="ln" id="ln-934" href="#ln-934"></a>            <span class="k">call</span> list_columns(site, which, id, b)
+<a class="ln" id="ln-935" href="#ln-935"></a>            <span class="k">if</span> (<span class="k">allocated</span>(site%p%list%box(id)%e%summary)) <span class="k">then</span>
+<a class="ln" id="ln-936" href="#ln-936"></a>                <span class="k">call</span> add_cell(site%p%list%box(id)%e%summary, b)
+<a class="ln" id="ln-937" href="#ln-937"></a>            <span class="k">else</span>
+<a class="ln" id="ln-938" href="#ln-938"></a>                <span class="k">call</span> add(b, <span class="s">'  |'</span>)
+<a class="ln" id="ln-939" href="#ln-939"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-940" href="#ln-940"></a>            <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-941" href="#ln-941"></a>        <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-942" href="#ln-942"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-943" href="#ln-943"></a>    <span class="k">call</span> finish_page(b, text)
+<a class="ln" id="ln-944" href="#ln-944"></a><span class="k">end</span> <span class="k">subroutine</span> list_page
+<a class="ln" id="ln-945" href="#ln-945"></a>
+<a class="ln" id="ln-946" href="#ln-946"></a><span class="d">!&gt; Write a line with a link to `url`, if it is set.</span>
+<a class="ln" id="ln-947" href="#ln-947"></a><span class="k">subroutine</span> link_line(url, label, b)
+<a class="ln" id="ln-948" href="#ln-948"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(in) :: url    <span class="d">!! the link</span>
+<a class="ln" id="ln-949" href="#ln-949"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: label               <span class="d">!! what it is</span>
+<a class="ln" id="ln-950" href="#ln-950"></a>    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: b                  <span class="d">!! the Markdown</span>
+<a class="ln" id="ln-951" href="#ln-951"></a>
+<a class="ln" id="ln-952" href="#ln-952"></a>    <span class="k">if</span> (<span class="k">allocated</span>(url)) <span class="k">call</span> add(b, <span class="s">'- ['</span>//label//<span class="s">']('</span>//url//<span class="s">')'</span>//NL)
+<a class="ln" id="ln-953" href="#ln-953"></a><span class="k">end</span> <span class="k">subroutine</span> link_line
+<a class="ln" id="ln-954" href="#ln-954"></a>
+<a class="ln" id="ln-955" href="#ln-955"></a><span class="d">!&gt; Render the front page.</span>
+<a class="ln" id="ln-956" href="#ln-956"></a><span class="k">subroutine</span> index_page(site, front, text)
+<a class="ln" id="ln-957" href="#ln-957"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site                    <span class="d">!! the site</span>
+<a class="ln" id="ln-958" href="#ln-958"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: front               <span class="d">!! the project file's text</span>
+<a class="ln" id="ln-959" href="#ln-959"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! the page</span>
+<a class="ln" id="ln-960" href="#ln-960"></a>    <span class="k">type</span>(buffer_t) :: b, links
+<a class="ln" id="ln-961" href="#ln-961"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: name
+<a class="ln" id="ln-962" href="#ln-962"></a>    <span class="k">integer</span> :: k, up, depth
+<a class="ln" id="ln-963" href="#ln-963"></a>
+<a class="ln" id="ln-964" href="#ln-964"></a>    <span class="k">associate</span> (s =&gt; site%s)
+<a class="ln" id="ln-965" href="#ln-965"></a>        <span class="k">call</span> logo_name(s, name)
+<a class="ln" id="ln-966" href="#ln-966"></a>        <span class="k">if</span> (<span class="k">len</span>(name) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, <span class="s">'![]('</span>//name//<span class="s">')'</span>//NL//NL)
+<a class="ln" id="ln-967" href="#ln-967"></a>        <span class="k">call</span> add(b, <span class="s">'# '</span>//s%project//NL//NL)
+<a class="ln" id="ln-968" href="#ln-968"></a>        <span class="k">if</span> (<span class="k">allocated</span>(s%summary)) <span class="k">call</span> add(b, s%summary//NL//NL)
+<a class="ln" id="ln-969" href="#ln-969"></a>        <span class="k">if</span> (<span class="k">allocated</span>(s%author)) <span class="k">call</span> add(b, <span class="s">'By '</span>//s%author//NL//NL)
+<a class="ln" id="ln-970" href="#ln-970"></a>        <span class="k">call</span> link_line(s%project_github, <span class="s">'Source on GitHub'</span>, links)
+<a class="ln" id="ln-971" href="#ln-971"></a>        <span class="k">call</span> link_line(s%project_gitlab, <span class="s">'Source on GitLab'</span>, links)
+<a class="ln" id="ln-972" href="#ln-972"></a>        <span class="k">call</span> link_line(s%project_bitbucket, <span class="s">'Source on Bitbucket'</span>, links)
+<a class="ln" id="ln-973" href="#ln-973"></a>        <span class="k">call</span> link_line(s%project_sourceforge, <span class="s">'Source on SourceForge'</span>, links)
+<a class="ln" id="ln-974" href="#ln-974"></a>        <span class="k">call</span> link_line(s%project_website, <span class="s">'Project website'</span>, links)
+<a class="ln" id="ln-975" href="#ln-975"></a>        <span class="k">call</span> link_line(s%project_download, <span class="s">'Download'</span>, links)
+<a class="ln" id="ln-976" href="#ln-976"></a>        <span class="k">call</span> take(links, name)
+<a class="ln" id="ln-977" href="#ln-977"></a>        <span class="k">if</span> (<span class="k">len</span>(name) &gt; <span class="n">0</span>) <span class="k">call</span> add(b, name//NL)
+<a class="ln" id="ln-978" href="#ln-978"></a>        <span class="k">do</span> k = <span class="n">1</span>, NUM_LISTS
+<a class="ln" id="ln-979" href="#ln-979"></a>            <span class="k">if</span> (<span class="k">size</span>(site%members(k)%ids) == <span class="n">0</span>) <span class="k">cycle</span>
+<a class="ln" id="ln-980" href="#ln-980"></a>            <span class="k">call</span> add(b, <span class="s">'- ['</span>//<span class="k">trim</span>(LIST_TITLE(k))//<span class="s">'](lists/'</span>//<span class="k">trim</span>(LIST_FILE(k))//<span class="s">'.md) ('</span>// &amp;
+<a class="ln" id="ln-981" href="#ln-981"></a>                     <span class="k">trim</span>(int_text(<span class="k">size</span>(site%members(k)%ids)))//<span class="s">')'</span>//NL)
+<a class="ln" id="ln-982" href="#ln-982"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-983" href="#ln-983"></a>        <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-984" href="#ln-984"></a>        <span class="k">if</span> (<span class="k">size</span>(site%pages) &gt; <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-985" href="#ln-985"></a>            <span class="k">call</span> add_heading(<span class="s">'Pages'</span>, b)
+<a class="ln" id="ln-986" href="#ln-986"></a>            <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(site%pages)
+<a class="ln" id="ln-987" href="#ln-987"></a>                depth = <span class="n">0</span>
+<a class="ln" id="ln-988" href="#ln-988"></a>                up = site%pages(k)%parent
+<a class="ln" id="ln-989" href="#ln-989"></a>                <span class="k">do</span> <span class="k">while</span> (up &gt; <span class="n">0</span>)
+<a class="ln" id="ln-990" href="#ln-990"></a>                    depth = depth + <span class="n">1</span>
+<a class="ln" id="ln-991" href="#ln-991"></a>                    up = site%pages(up)%parent
+<a class="ln" id="ln-992" href="#ln-992"></a>                <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-993" href="#ln-993"></a>                <span class="k">call</span> add(b, <span class="k">repeat</span>(<span class="s">'  '</span>, depth)//<span class="s">'- ['</span>//site%pages(k)%title//<span class="s">'](page/'</span>// &amp;
+<a class="ln" id="ln-994" href="#ln-994"></a>                         site%pages(k)%path(:<span class="k">len</span>(site%pages(k)%path) - <span class="n">5</span>)//<span class="s">'.md)'</span>//NL)
+<a class="ln" id="ln-995" href="#ln-995"></a>            <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-996" href="#ln-996"></a>            <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-997" href="#ln-997"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-998" href="#ln-998"></a>        <span class="k">call</span> add(b, front)
+<a class="ln" id="ln-999" href="#ln-999"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-1000" href="#ln-1000"></a>    <span class="k">call</span> finish_page(b, text)
+<a class="ln" id="ln-1001" href="#ln-1001"></a><span class="k">end</span> <span class="k">subroutine</span> index_page
+<a class="ln" id="ln-1002" href="#ln-1002"></a>
+<a class="ln" id="ln-1003" href="#ln-1003"></a><span class="d">!&gt; Render static page `k`.</span>
+<a class="ln" id="ln-1004" href="#ln-1004"></a><span class="k">subroutine</span> static_page(site, k, text)
+<a class="ln" id="ln-1005" href="#ln-1005"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site                    <span class="d">!! the site</span>
+<a class="ln" id="ln-1006" href="#ln-1006"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: k                            <span class="d">!! the page</span>
+<a class="ln" id="ln-1007" href="#ln-1007"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! the page</span>
+<a class="ln" id="ln-1008" href="#ln-1008"></a>    <span class="k">type</span>(buffer_t) :: b
+<a class="ln" id="ln-1009" href="#ln-1009"></a>
+<a class="ln" id="ln-1010" href="#ln-1010"></a>    <span class="k">associate</span> (page =&gt; site%pages(k))
+<a class="ln" id="ln-1011" href="#ln-1011"></a>        <span class="k">call</span> add(b, <span class="s">'# '</span>//page%title//NL//NL)
+<a class="ln" id="ln-1012" href="#ln-1012"></a>        <span class="k">if</span> (<span class="k">allocated</span>(page%author)) <span class="k">call</span> add(b, <span class="s">'- **author:** '</span>//page%author//NL)
+<a class="ln" id="ln-1013" href="#ln-1013"></a>        <span class="k">if</span> (<span class="k">allocated</span>(page%date)) <span class="k">call</span> add(b, <span class="s">'- **date:** '</span>//page%date//NL)
+<a class="ln" id="ln-1014" href="#ln-1014"></a>        <span class="k">if</span> (<span class="k">allocated</span>(page%author) <span class="k">.or.</span> <span class="k">allocated</span>(page%date)) <span class="k">call</span> add(b, NL)
+<a class="ln" id="ln-1015" href="#ln-1015"></a>        <span class="k">call</span> add(b, page%html)
+<a class="ln" id="ln-1016" href="#ln-1016"></a>    <span class="k">end</span> <span class="k">associate</span>
+<a class="ln" id="ln-1017" href="#ln-1017"></a>    <span class="k">call</span> finish_page(b, text)
+<a class="ln" id="ln-1018" href="#ln-1018"></a><span class="k">end</span> <span class="k">subroutine</span> static_page
+<a class="ln" id="ln-1019" href="#ln-1019"></a>
+<a class="ln" id="ln-1020" href="#ln-1020"></a><span class="d">!&gt; Render the page of entity `id` and write it.</span>
+<a class="ln" id="ln-1021" href="#ln-1021"></a><span class="k">subroutine</span> write_entity_page(site, id, directory, <span class="k">stat</span>)
+<a class="ln" id="ln-1022" href="#ln-1022"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site            <span class="d">!! the site</span>
+<a class="ln" id="ln-1023" href="#ln-1023"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: id                   <span class="d">!! the entity</span>
+<a class="ln" id="ln-1024" href="#ln-1024"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: directory   <span class="d">!! the output directory</span>
+<a class="ln" id="ln-1025" href="#ln-1025"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>                <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-1026" href="#ln-1026"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: text, url, errmsg
+<a class="ln" id="ln-1027" href="#ln-1027"></a>
+<a class="ln" id="ln-1028" href="#ln-1028"></a>    <span class="k">call</span> entity_page(site, id, text)
+<a class="ln" id="ln-1029" href="#ln-1029"></a>    <span class="k">call</span> entity_url(site%p%list, id, url)
+<a class="ln" id="ln-1030" href="#ln-1030"></a>    <span class="k">call</span> write_whole_file(directory//<span class="s">'/'</span>//url(:<span class="k">len</span>(url) - <span class="n">5</span>)//<span class="s">'.md'</span>, text, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-1031" href="#ln-1031"></a><span class="k">end</span> <span class="k">subroutine</span> write_entity_page
+<a class="ln" id="ln-1032" href="#ln-1032"></a>
+<a class="ln" id="ln-1033" href="#ln-1033"></a><span class="d">!&gt; Render the pages of entities `ids` and write them, in parallel.</span>
+<a class="ln" id="ln-1034" href="#ln-1034"></a><span class="k">subroutine</span> write_entity_pages(site, ids, directory, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-1035" href="#ln-1035"></a>    <span class="k">type</span>(site_t), <span class="k">intent</span>(in) :: site                    <span class="d">!! the site</span>
+<a class="ln" id="ln-1036" href="#ln-1036"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: ids(:)                       <span class="d">!! the entities</span>
+<a class="ln" id="ln-1037" href="#ln-1037"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: directory           <span class="d">!! the output directory</span>
+<a class="ln" id="ln-1038" href="#ln-1038"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>                        <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-1039" href="#ln-1039"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: errmsg <span class="d">!! what is wrong</span>
+<a class="ln" id="ln-1040" href="#ln-1040"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: results(:)
+<a class="ln" id="ln-1041" href="#ln-1041"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-1042" href="#ln-1042"></a>
+<a class="ln" id="ln-1043" href="#ln-1043"></a>    <span class="k">allocate</span> (results(<span class="k">size</span>(ids)))
+<a class="ln" id="ln-1044" href="#ln-1044"></a>    <span class="k">call</span> progress_start(<span class="s">'Rendering pages'</span>, <span class="k">size</span>(ids))
+<a class="ln" id="ln-1045" href="#ln-1045"></a>    <span class="c">!$omp parallel do schedule(dynamic) num_threads(max(1, site%s%parallel)) default(shared) private(k)</span>
+<a class="ln" id="ln-1046" href="#ln-1046"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(ids)
+<a class="ln" id="ln-1047" href="#ln-1047"></a>        <span class="k">call</span> write_entity_page(site, ids(k), directory, results(k))
+<a class="ln" id="ln-1048" href="#ln-1048"></a>        <span class="k">call</span> progress_tick()
+<a class="ln" id="ln-1049" href="#ln-1049"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-1050" href="#ln-1050"></a>    <span class="c">!$omp end parallel do</span>
+<a class="ln" id="ln-1051" href="#ln-1051"></a>    <span class="k">call</span> progress_finish()
+<a class="ln" id="ln-1052" href="#ln-1052"></a>    <span class="k">stat</span> = <span class="n">0</span>
+<a class="ln" id="ln-1053" href="#ln-1053"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(ids)
+<a class="ln" id="ln-1054" href="#ln-1054"></a>        <span class="k">if</span> (results(k) == <span class="n">0</span>) <span class="k">cycle</span>
+<a class="ln" id="ln-1055" href="#ln-1055"></a>        <span class="k">stat</span> = results(k)
+<a class="ln" id="ln-1056" href="#ln-1056"></a>        errmsg = <span class="s">'could not write the page of '</span>//site%p%list%box(ids(k))%e%name
+<a class="ln" id="ln-1057" href="#ln-1057"></a>        <span class="k">return</span>
+<a class="ln" id="ln-1058" href="#ln-1058"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-1059" href="#ln-1059"></a><span class="k">end</span> <span class="k">subroutine</span> write_entity_pages
+<a class="ln" id="ln-1060" href="#ln-1060"></a>
+<a class="ln" id="ln-1061" href="#ln-1061"></a><span class="d">!&gt; Run formatter `command` on the Markdown files in `directory`, if there is one. The files are complete</span>
+<a class="ln" id="ln-1062" href="#ln-1062"></a><span class="d">!&gt; without it, so a formatter that is missing or fails only gets a warning.</span>
+<a class="ln" id="ln-1063" href="#ln-1063"></a><span class="k">subroutine</span> format_pages(command, directory)
+<a class="ln" id="ln-1064" href="#ln-1064"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: command     <span class="d">!! the command, or empty for none</span>
+<a class="ln" id="ln-1065" href="#ln-1065"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: directory   <span class="d">!! the output directory</span>
+<a class="ln" id="ln-1066" href="#ln-1066"></a>    <span class="k">integer</span> :: <span class="k">stat</span>
+<a class="ln" id="ln-1067" href="#ln-1067"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="n">16</span>) :: status_text
+<a class="ln" id="ln-1068" href="#ln-1068"></a>
+<a class="ln" id="ln-1069" href="#ln-1069"></a>    <span class="k">if</span> (<span class="k">len_trim</span>(command) == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-1070" href="#ln-1070"></a>    <span class="k">call</span> run_command(command//<span class="s">' '</span>//quoted_path(directory), <span class="k">stat</span>)
+<a class="ln" id="ln-1071" href="#ln-1071"></a>    <span class="k">if</span> (<span class="k">stat</span> == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-1072" href="#ln-1072"></a>    <span class="k">write</span> (status_text, <span class="s">'(i0)'</span>) <span class="k">stat</span>
+<a class="ln" id="ln-1073" href="#ln-1073"></a>    <span class="k">call</span> warn(<span class="s">'the Markdown files are not formatted: "'</span>//command//<span class="s">'" failed with status '</span>//<span class="k">trim</span>(status_text))
+<a class="ln" id="ln-1074" href="#ln-1074"></a><span class="k">end</span> <span class="k">subroutine</span> format_pages
+<a class="ln" id="ln-1075" href="#ln-1075"></a>
+<a class="ln" id="ln-1076" href="#ln-1076"></a><span class="d">!&gt; Write the documentation as Markdown files.</span>
+<a class="ln" id="ln-1077" href="#ln-1077"></a><span class="k">subroutine</span> write_markdown_site(p, s, front, pages_in, <span class="k">count</span>, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-1078" href="#ln-1078"></a>    <span class="k">type</span>(project_t), <span class="k">intent</span>(inout), <span class="k">target</span> :: p         <span class="d">!! the project</span>
+<a class="ln" id="ln-1079" href="#ln-1079"></a>    <span class="k">type</span>(settings_t), <span class="k">intent</span>(in), <span class="k">target</span> :: s           <span class="d">!! the settings</span>
+<a class="ln" id="ln-1080" href="#ln-1080"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: front               <span class="d">!! the project file's text</span>
+<a class="ln" id="ln-1081" href="#ln-1081"></a>    <span class="k">type</span>(page_t), <span class="k">intent</span>(in), <span class="k">target</span> :: pages_in(:)     <span class="d">!! the static pages</span>
+<a class="ln" id="ln-1082" href="#ln-1082"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">count</span>                       <span class="d">!! how many pages were written</span>
+<a class="ln" id="ln-1083" href="#ln-1083"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>                        <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-1084" href="#ln-1084"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: errmsg <span class="d">!! what is wrong</span>
+<a class="ln" id="ln-1085" href="#ln-1085"></a>    <span class="k">type</span>(site_t) :: site
+<a class="ln" id="ln-1086" href="#ln-1086"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: ids(:)
+<a class="ln" id="ln-1087" href="#ln-1087"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: text, directory
+<a class="ln" id="ln-1088" href="#ln-1088"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-1089" href="#ln-1089"></a>
+<a class="ln" id="ln-1090" href="#ln-1090"></a>    <span class="k">call</span> prepare_site(site, p, s, pages_in)
+<a class="ln" id="ln-1091" href="#ln-1091"></a>    <span class="k">allocate</span> (ids(<span class="n">0</span>))
+<a class="ln" id="ln-1092" href="#ln-1092"></a>    <span class="k">do</span> k = <span class="n">1</span>, p%list%n
+<a class="ln" id="ln-1093" href="#ln-1093"></a>        <span class="k">if</span> (has_page(site, k)) <span class="k">call</span> push_int(ids, k)
+<a class="ln" id="ln-1094" href="#ln-1094"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-1095" href="#ln-1095"></a>
+<a class="ln" id="ln-1096" href="#ln-1096"></a>    directory = s%output_dir
+<a class="ln" id="ln-1097" href="#ln-1097"></a>    <span class="k">call</span> make_directory(directory, <span class="k">stat</span>)
+<a class="ln" id="ln-1098" href="#ln-1098"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(DIRECTORIES)
+<a class="ln" id="ln-1099" href="#ln-1099"></a>        <span class="k">if</span> (<span class="k">stat</span> /= <span class="n">0</span>) <span class="k">exit</span>
+<a class="ln" id="ln-1100" href="#ln-1100"></a>        <span class="k">call</span> make_directory(directory//<span class="s">'/'</span>//<span class="k">trim</span>(DIRECTORIES(k)), <span class="k">stat</span>)
+<a class="ln" id="ln-1101" href="#ln-1101"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-1102" href="#ln-1102"></a>    <span class="k">if</span> (<span class="k">stat</span> /= <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-1103" href="#ln-1103"></a>        errmsg = <span class="s">'could not create '</span>//directory
+<a class="ln" id="ln-1104" href="#ln-1104"></a>        <span class="k">return</span>
+<a class="ln" id="ln-1105" href="#ln-1105"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-1106" href="#ln-1106"></a>    <span class="k">call</span> page_directories(directory, pages_in)
+<a class="ln" id="ln-1107" href="#ln-1107"></a>
+<a class="ln" id="ln-1108" href="#ln-1108"></a>    <span class="k">call</span> write_entity_pages(site, ids, directory, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-1109" href="#ln-1109"></a>    <span class="k">if</span> (<span class="k">stat</span> /= <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-1110" href="#ln-1110"></a>    <span class="k">count</span> = <span class="k">size</span>(ids)
+<a class="ln" id="ln-1111" href="#ln-1111"></a>
+<a class="ln" id="ln-1112" href="#ln-1112"></a>    <span class="k">do</span> k = <span class="n">1</span>, NUM_LISTS
+<a class="ln" id="ln-1113" href="#ln-1113"></a>        <span class="k">if</span> (<span class="k">size</span>(site%members(k)%ids) == <span class="n">0</span>) <span class="k">cycle</span>
+<a class="ln" id="ln-1114" href="#ln-1114"></a>        <span class="k">call</span> list_page(site, k, text)
+<a class="ln" id="ln-1115" href="#ln-1115"></a>        <span class="k">call</span> write_whole_file(directory//<span class="s">'/lists/'</span>//<span class="k">trim</span>(LIST_FILE(k))//<span class="s">'.md'</span>, text, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-1116" href="#ln-1116"></a>        <span class="k">if</span> (<span class="k">stat</span> /= <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-1117" href="#ln-1117"></a>        <span class="k">count</span> = <span class="k">count</span> + <span class="n">1</span>
+<a class="ln" id="ln-1118" href="#ln-1118"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-1119" href="#ln-1119"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(pages_in)
+<a class="ln" id="ln-1120" href="#ln-1120"></a>        <span class="k">call</span> static_page(site, k, text)
+<a class="ln" id="ln-1121" href="#ln-1121"></a>        <span class="k">call</span> write_whole_file(directory//<span class="s">'/page/'</span>//pages_in(k)%path(:<span class="k">len</span>(pages_in(k)%path) - <span class="n">5</span>)//<span class="s">'.md'</span>, text, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-1122" href="#ln-1122"></a>        <span class="k">if</span> (<span class="k">stat</span> /= <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-1123" href="#ln-1123"></a>        <span class="k">count</span> = <span class="k">count</span> + <span class="n">1</span>
+<a class="ln" id="ln-1124" href="#ln-1124"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-1125" href="#ln-1125"></a>    <span class="k">call</span> index_page(site, front, text)
+<a class="ln" id="ln-1126" href="#ln-1126"></a>    <span class="k">call</span> write_whole_file(directory//<span class="s">'/index.md'</span>, text, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-1127" href="#ln-1127"></a>    <span class="k">if</span> (<span class="k">stat</span> /= <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-1128" href="#ln-1128"></a>    <span class="k">count</span> = <span class="k">count</span> + <span class="n">1</span>
+<a class="ln" id="ln-1129" href="#ln-1129"></a>    <span class="c">! Before the project's own files arrive, as they are not the formatter's to change</span>
+<a class="ln" id="ln-1130" href="#ln-1130"></a>    <span class="k">call</span> format_pages(s%markdown_formatter, directory)
+<a class="ln" id="ln-1131" href="#ln-1131"></a>    <span class="k">call</span> copy_project_files(s, directory, pages_in)
+<a class="ln" id="ln-1132" href="#ln-1132"></a><span class="k">end</span> <span class="k">subroutine</span> write_markdown_site
+<a class="ln" id="ln-1133" href="#ln-1133"></a>
+<a class="ln" id="ln-1134" href="#ln-1134"></a><span class="k">end</span> <span class="k">module</span> fdoc_site_markdown
+<a class="ln" id="ln-1135" href="#ln-1135"></a></code></pre>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

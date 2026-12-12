@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fdoc_highlight &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a class="here" href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4>Subroutines</h4><ul><li><a href="../proc/highlight_data.html"><span class="ico ico-s" title="subroutine" aria-hidden="true">S</span>highlight_data</a></li><li><a href="../proc/highlight_fortran.html"><span class="ico ico-s" title="subroutine" aria-hidden="true">S</span>highlight_fortran</a></li><li><a href="../proc/line_start.html"><span class="ico ico-s" title="subroutine" aria-hidden="true">S</span>line_start</a></li></ul>
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><ul data-list="modules"></ul>
+<h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_highlight.f90.html">fdoc_highlight.f90</a></div>
+<h1><span class="kind">module</span>fdoc_highlight</h1>
+<div class="doc">
+<p>Syntax highlighting of Fortran, from fformat's tokens. Classes: <code>k</code> keywords and intrinsics,
+<code>c</code> comments, <code>d</code> doc comments, <code>s</code> strings, <code>n</code> numbers, <code>p</code> preprocessor lines.</p>
+<p>JSON and TOML get a simple scan of their own, with the same classes: <code>k</code> keys, <code>s</code> strings, <code>n</code>
+numbers, dates and literals such as <code>true</code>, <code>p</code> TOML table headers and <code>c</code> TOML comments.</p>
+</div>
+<h2 id="uses">Uses</h2>
+<ul class="chips"><li><a href="https://jacobwilliams.github.io/fformat/module/ffmt_tokens.html">ffmt_tokens</a></li><li><a href="https://jacobwilliams.github.io/fformat/module/ffmt_lexer.html">ffmt_lexer</a></li><li><a href="../module/fdoc_buffer.html">fdoc_buffer</a></li><li><a href="../module/fdoc_util.html">fdoc_util</a></li><li><a href="../module/fdoc_intrinsics.html">fdoc_intrinsics</a></li></ul>
+<div class="graph"><svg width="375pt" height="210pt"
+ viewBox="0 0 375 210" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 205.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../module/fdoc_highlight.html" fill="white" stroke="none"><rect fill="#3657c9" stroke="#f0a868" stroke-width="2" rx="7.2" x="272.8" y="-121.6" width="94.6" height="21.6"/><text x="320.1" y="-106.1">fdoc_highlight</text></a><a href="https://jacobwilliams.github.io/fformat/module/ffmt_tokens.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="147.6" y="-201.6" width="81.6" height="21.6"/><text x="188.4" y="-186.1">ffmt_tokens</text></a><path d="M305.2,-122.5C289.4,-135.4 262.3,-156.4 236.8,-170.8 233.5,-172.6 230.1,-174.4 226.6,-176.1"/><polygon fill="#8a93a5" points="225.7,-173.8 220.3,-178.9 227.7,-178.2"/><a href="https://jacobwilliams.github.io/fformat/module/ffmt_lexer.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="152.7" y="-161.6" width="71.5" height="21.6"/><text x="188.4" y="-146.1">ffmt_lexer</text></a><path d="M280.9,-122.6C265.6,-127.3 248,-132.7 232.2,-137.6"/><polygon fill="#8a93a5" points="231.6,-135.2 225.7,-139.6 233.1,-139.9"/><a href="../module/fdoc_buffer.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="148.7" y="-121.6" width="79.4" height="21.6"/><text x="188.4" y="-106.1">fdoc_buffer</text></a><path d="M271.9,-110.8C260.4,-110.8 248,-110.8 236.5,-110.8"/><polygon fill="#8a93a5" points="236.8,-108.4 229.8,-110.8 236.8,-113.3"/><a href="../module/fdoc_util.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="157" y="-81.6" width="62.8" height="21.6"/><text x="188.4" y="-66.1">fdoc_util</text></a><path d="M280.9,-99C264.2,-93.9 244.6,-87.8 227.9,-82.7"/><polygon fill="#8a93a5" points="228.8,-80.4 221.4,-80.7 227.4,-85.1"/><a href="../module/fdoc_intrinsics.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="140" y="-41.6" width="96.8" height="21.6"/><text x="188.4" y="-26.1">fdoc_intrinsics</text></a><path d="M305.2,-99.1C289.4,-86.2 262.3,-65.2 236.8,-50.8 233.5,-49 230.1,-47.2 226.6,-45.5"/><polygon fill="#8a93a5" points="227.7,-43.4 220.3,-42.7 225.7,-47.8"/><a href="http://fortranwiki.org/fortran/show/iso_fortran_env" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="0" y="-141.6" width="104" height="21.6"/><text x="52" y="-126.1">iso_fortran_env</text></a><path d="M159.4,-82C152.9,-84.8 146.2,-87.8 140,-90.8 123.6,-98.8 120.6,-103 104,-110.8 100,-112.7 95.7,-114.6 91.4,-116.4"/><polygon fill="#8a93a5" points="90.7,-114 85.2,-118.9 92.6,-118.6"/><a href="https://jacobwilliams.github.io/fformat/module/ffmt_strings.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="11.2" y="-101.6" width="81.6" height="21.6"/><text x="52" y="-86.1">ffmt_strings</text></a><path d="M156.6,-75.4C140.2,-77.8 119.8,-80.9 101.4,-83.6"/><polygon fill="#8a93a5" points="101.2,-81.2 94.6,-84.6 101.9,-86"/><a href="https://jacobwilliams.github.io/fformat/module/ffmt_fs.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="25" y="-61.6" width="54" height="21.6"/><text x="52" y="-46.1">ffmt_fs</text></a><path d="M156.6,-66.2C135.9,-63.1 108.7,-59.1 87.3,-55.9"/><polygon fill="#8a93a5" points="87.9,-53.5 80.7,-54.9 87.2,-58.4"/><a href="https://jacobwilliams.github.io/fformat/module/ffmt_io.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="25" y="-21.6" width="54" height="21.6"/><text x="52" y="-6.1">ffmt_io</text></a><path d="M159.4,-59.6C152.9,-56.8 146.2,-53.8 140,-50.8 123.6,-42.8 120.6,-38.6 104,-30.8 98.6,-28.3 92.8,-25.8 87.1,-23.5"/><polygon fill="#8a93a5" points="88.3,-21.3 80.9,-21 86.5,-25.8"/></g>
+</svg>
+</div>
+<h2 id="used-by">Used by</h2>
+<ul class="chips"><li><a href="../module/fdoc_markdown.html">fdoc_markdown</a></li><li><a href="../module/fdoc_site.html">fdoc_site</a></li></ul>
+<div class="graph"><svg width="834pt" height="119pt"
+ viewBox="0 0 834 119" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 114.7)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../module/fdoc_highlight.html" fill="white" stroke="none"><rect fill="#3657c9" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-21.6" width="94.6" height="21.6"/><text x="47.3" y="-6.1">fdoc_highlight</text></a><a href="../module/fdoc_markdown.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="130.6" y="-60.6" width="106.2" height="21.6"/><text x="183.7" y="-45.1">fdoc_markdown</text></a><path d="M143.8,-38.5C129.2,-34.3 112.3,-29.4 96.9,-24.9"/><polygon fill="#8a93a5" points="97.8,-22.6 90.4,-23 96.5,-27.3"/><a href="../module/fdoc_site.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="500.1" y="-40.6" width="66.4" height="21.6"/><text x="533.3" y="-25.1">fdoc_site</text></a><path d="M499.8,-28.5C418.5,-25.3 205.5,-17 103.8,-13"/><polygon fill="#8a93a5" points="104.1,-10.5 97,-12.7 103.9,-15.4"/><a href="../module/fdoc_pages.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="382.5" y="-79.6" width="81.6" height="21.6"/><text x="423.3" y="-64.1">fdoc_pages</text></a><path d="M501,-41.1C489.3,-45.3 475.8,-50.2 463.4,-54.7"/><polygon fill="#8a93a5" points="462.6,-52.3 456.9,-57 464.3,-57"/><a href="../module/fdoc.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="772.1" y="-79.6" width="54" height="21.6"/><text x="799.1" y="-64.1">fdoc</text></a><path d="M422.3,-107.8C355.5,-102.1 337.3,-106.8 272.8,-88.8 252,-83 229.7,-73.1 212.8,-64.8"/><polygon fill="#8a93a5" points="214.1,-62.7 206.8,-61.7 211.9,-67.1"/><path d="M771.9,-58.9C761,-55.2 748.1,-51.3 736.1,-48.8 681.1,-37.5 616.2,-32.9 575.2,-31"/><polygon fill="#8a93a5" points="575.4,-28.6 568.3,-30.7 575.2,-33.5"/><a href="../module/fdoc_docs.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="272.8" y="-79.6" width="73.7" height="21.6"/><text x="309.6" y="-64.1">fdoc_docs</text></a><path d="M532.3,-107.8C484.4,-105 472.1,-111.9 424.3,-107.8"/><path d="M422.3,-107.8C393.1,-105.3 361.8,-93.5 339.8,-83.5"/><polygon fill="#8a93a5" points="340.9,-81.3 333.5,-80.6 338.8,-85.8"/><path d="M771.9,-78.7C761,-82.4 748.1,-86.3 736.1,-88.8 647.9,-107 624.1,-115.7 534.3,-107.8"/><path d="M532.3,-107.8C503.6,-106.1 472.9,-94 451.6,-83.7"/><polygon fill="#8a93a5" points="452.9,-81.6 445.6,-80.6 450.7,-86"/><a href="../module/fdoc_site_markdown.html" fill="white" stroke="none"><rect fill="#3657c9" rx="7.2" x="602.5" y="-79.6" width="133.6" height="21.6"/><text x="669.3" y="-64.1">fdoc_site_markdown</text></a><path d="M771.7,-68.8C763.7,-68.8 754.5,-68.8 745,-68.8"/><polygon fill="#8a93a5" points="745.1,-66.4 738.1,-68.8 745.1,-71.3"/><path d="M272.5,-63.3C264,-62 254.8,-60.6 245.7,-59.1"/><polygon fill="#8a93a5" points="246.1,-56.7 238.8,-58.1 245.3,-61.6"/><path d="M387.2,-57.5C374.5,-54 360,-50.6 346.5,-48.8 313.2,-44.5 275.9,-44.4 245.4,-45.6"/><polygon fill="#8a93a5" points="245.4,-43.1 238.5,-45.9 245.6,-48"/><path d="M382,-68.8C373.3,-68.8 364,-68.8 355.1,-68.8"/><polygon fill="#8a93a5" points="355.3,-66.4 348.3,-68.8 355.3,-71.3"/><path d="M629.6,-57.5C612.3,-52.5 591.9,-46.6 574.4,-41.5"/><polygon fill="#8a93a5" points="575.5,-39.2 568.1,-39.6 574.1,-43.9"/><path d="M602.3,-68.8C561.3,-68.8 509.6,-68.8 472.5,-68.8"/><polygon fill="#8a93a5" points="472.9,-66.4 465.9,-68.8 472.9,-71.3"/></g>
+</svg>
+</div>
+<h2 id="subroutines">Subroutines</h2>
+<div class="item" id="proc-highlight_data"><h3><a href="../proc/highlight_data.html">highlight_data</a></h3>
+<div class="sig"><span class="k">subroutine</span> highlight_data(<span class="intent attr-in" title="intent(in)">code</span>, <span class="intent attr-in" title="intent(in)">toml</span>, <span class="intent attr-inout" title="intent(inout)">out</span>)</div>
+<p>Write <code>code</code>, JSON or TOML, as highlighted HTML. A key is a string followed by <code>:</code> in JSON, and what
+comes before <code>=</code> at the start of a line or after <code>{</code> or <code>,</code> in TOML.</p>
+</div>
+<div class="item" id="proc-highlight_fortran"><h3><a href="../proc/highlight_fortran.html">highlight_fortran</a></h3>
+<div class="sig"><span class="k">subroutine</span> highlight_fortran(<span class="intent attr-in" title="intent(in)">code</span>, <span class="intent attr-inout" title="intent(inout)">out</span>, <span class="intent attr-in" title="intent(in)">line_anchors</span>)</div>
+<p>Write <code>code</code> as highlighted HTML. With <code>line_anchors</code>, each line starts with an anchor <code>ln-N</code>.</p>
+</div>
+<div class="item" id="proc-line_start"><h3><a href="../proc/line_start.html">line_start</a><span class="attr attr-private">private</span></h3>
+<div class="sig"><span class="k">subroutine</span> line_start(<span class="intent attr-inout" title="intent(inout)">out</span>, <span class="intent attr-in" title="intent(in)">line</span>)</div>
+<p>Write the anchor of line <code>line</code>.</p>
+</div>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

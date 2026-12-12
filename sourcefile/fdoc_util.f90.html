@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fdoc_util.f90 &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a class="here" href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><ul data-list="files"></ul>
+<h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<h1><span class="kind">file</span>fdoc_util.f90</h1>
+<h2 id="contents">Contents</h2>
+<div class="item" id="module-fdoc_util"><h3><a href="../module/fdoc_util.html">fdoc_util</a><span class="attr attr-private">private</span></h3>
+<p>String, date and path helpers shared by the rest of fdoc.</p>
+</div>
+<h2 id="files-that-depend-on-this-one">Files that depend on this one</h2>
+<div class="graph"><svg width="1419pt" height="886pt"
+ viewBox="0 0 1419 886" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 882.2)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../sourcefile/fdoc_util.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-432.9" width="84.5" height="21.6"/><text x="42.3" y="-417.5">fdoc_util.f90</text></a><a href="../sourcefile/fdoc.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="1350.5" y="-372.9" width="60.7" height="21.6"/><text x="1380.8" y="-357.5">fdoc.f90</text></a><path d="M493.1,-860.1C395,-841.2 357.2,-888.3 269.2,-841.1 211.7,-810.3 227.9,-768 177.8,-726.1"/><a href="../sourcefile/fdoc_cli.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="294.5" y="-831.9" width="80.2" height="21.6"/><text x="334.6" y="-816.5">fdoc_cli.f90</text></a><path d="M493.1,-860.1C453.7,-855.4 409.9,-844 378.6,-834.8"/><polygon fill="#8a93a5" points="379.3,-832.5 371.9,-832.8 377.9,-837.2"/><a href="../sourcefile/fdoc_docs.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="758.3" y="-565.9" width="95.3" height="21.6"/><text x="805.9" y="-550.5">fdoc_docs.f90</text></a><path d="M1235.8,-591.1C1173.1,-626 963,-588.3 862,-567.3"/><polygon fill="#8a93a5" points="862.6,-564.9 855.3,-565.8 861.6,-569.7"/><a href="../sourcefile/fdoc_links.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="759" y="-525.9" width="93.9" height="21.6"/><text x="805.9" y="-510.5">fdoc_links.f90</text></a><path d="M946.4,-515.1C918.7,-509.7 887.4,-509.2 861.4,-510.3"/><polygon fill="#8a93a5" points="861.6,-507.8 854.7,-510.6 861.8,-512.7"/><a href="../sourcefile/fdoc_markdown.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="588.3" y="-641.9" width="127.9" height="21.6"/><text x="652.2" y="-626.5">fdoc_markdown.f90</text></a><path d="M1078.1,-669.1C942.3,-707.6 773.2,-667.8 695.7,-644.9"/><polygon fill="#8a93a5" points="696.4,-642.5 689,-642.9 695,-647.2"/><a href="../sourcefile/fdoc_output.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="753.9" y="-143.9" width="104" height="21.6"/><text x="805.9" y="-128.5">fdoc_output.f90</text></a><path d="M1078.1,-56.1C992.5,-68.2 896,-100.3 844.3,-119"/><polygon fill="#8a93a5" points="843.6,-116.6 837.9,-121.3 845.3,-121.2"/><a href="../sourcefile/fdoc_pages.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="895.7" y="-640.9" width="103.3" height="21.6"/><text x="947.4" y="-625.5">fdoc_pages.f90</text></a><path d="M1235.8,-591.1C1168.1,-628.7 1154.6,-648 1080.1,-669.1"/><path d="M1078.1,-669.1C1060,-674.3 1013.9,-657.8 981.8,-644.6"/><polygon fill="#8a93a5" points="982.8,-642.4 975.4,-642 980.9,-646.9"/><a href="../sourcefile/fdoc_project.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="598.7" y="-411.9" width="106.9" height="21.6"/><text x="652.2" y="-396.5">fdoc_project.f90</text></a><path d="M1377,-373.2C1366.5,-411.9 1325.8,-541 1237.8,-591.1"/><path d="M1235.8,-591.1C1178.4,-623.8 1013.2,-527.8 948.4,-515.1"/><path d="M946.4,-515.1C895.8,-495.4 908.4,-453.1 859.7,-429.1 814.4,-406.8 757,-400.5 714.3,-399.4"/><polygon fill="#8a93a5" points="714.5,-396.9 707.4,-399.2 714.4,-401.8"/><a href="../sourcefile/fdoc_project_file.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="269.2" y="-679.9" width="130.8" height="21.6"/><text x="334.6" y="-664.5">fdoc_project_file.f90</text></a><path d="M1078.1,-669.1C937.1,-712 950.8,-827.9 806.9,-860.1"/><path d="M804.9,-860.1C757.1,-868.7 445.1,-712.2 399.9,-694.1 391.1,-690.6 381.5,-686.8 372.5,-683.3"/><polygon fill="#8a93a5" points="373.6,-681.1 366.2,-680.9 371.8,-685.7"/><a href="../sourcefile/fdoc_settings.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="120.5" y="-660.9" width="112.7" height="21.6"/><text x="176.8" y="-645.5">fdoc_settings.f90</text></a><path d="M804.9,-860.1C670.4,-889.7 631.8,-876.6 495.1,-860.1"/><path d="M493.1,-860.1C484.5,-858.7 272.6,-714.7 201.1,-666"/><polygon fill="#8a93a5" points="202.7,-664.1 195.5,-662.2 199.9,-668.2"/><a href="../sourcefile/fdoc_site.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="1035" y="-200.9" width="88.1" height="21.6"/><text x="1079.1" y="-185.5">fdoc_site.f90</text></a><path d="M1235.8,-56.1C1168.4,-30.4 1110.2,-129.2 1088.8,-171.6"/><polygon fill="#8a93a5" points="1086.7,-170.4 1085.8,-177.7 1091.1,-172.5"/><a href="../sourcefile/fdoc_site_markdown.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="1159.2" y="-372.9" width="155.3" height="21.6"/><text x="1236.8" y="-357.5">fdoc_site_markdown.f90</text></a><path d="M1350,-362.1C1342,-362.1 1332.9,-362.1 1323.4,-362.1"/><polygon fill="#8a93a5" points="1323.5,-359.7 1316.5,-362.1 1323.5,-364.6"/><a href="../sourcefile/fdoc_urls.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="449.7" y="-181.9" width="88.8" height="21.6"/><text x="494.1" y="-166.5">fdoc_urls.f90</text></a><path d="M1379.4,-350.8C1377.1,-301.2 1360.1,-102.8 1237.8,-56.1"/><path d="M1235.8,-56.1C1171.2,-31.5 1149.2,-52.1 1080.1,-56.1"/><path d="M1078.1,-56.1C1020.6,-59.5 1006,-54.8 948.4,-56.1"/><path d="M946.4,-56.1C882.2,-57.6 871,-89.4 806.9,-94.1"/><path d="M804.9,-94.1C708.2,-101.2 678.6,-84.8 588.3,-120.1 569.9,-127.3 569.4,-136.3 552.3,-146.1 545.8,-149.8 538.6,-153.4 531.6,-156.5"/><polygon fill="#8a93a5" points="531,-154.2 525.6,-159.2 533,-158.6"/><path d="M299.3,-809.9C289.3,-806.1 278.6,-801.4 269.2,-796.1 224.6,-771.1 217.1,-759 177.8,-726.1"/><path d="M294.2,-811.5C285.2,-807.9 276.2,-802.9 269.2,-796.1 240,-767.9 255,-746.4 233.2,-712.1 222.5,-695.3 207.3,-678.6 195.5,-666.8"/><polygon fill="#8a93a5" points="197.5,-665.3 190.8,-662.2 194,-668.8"/><a href="../sourcefile/fdoc_decl.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="131" y="-373.9" width="91.7" height="21.6"/><text x="176.8" y="-358.5">fdoc_decl.f90</text></a><path d="M142.8,-374.3C135.4,-377 127.6,-380.1 120.5,-383.1 104.1,-390.2 86.2,-399.2 71.8,-406.7"/><polygon fill="#8a93a5" points="71,-404.4 65.9,-409.8 73.2,-408.7"/><path d="M772.6,-566.3C765.3,-569.9 757.9,-574.5 752.1,-580.1 726.8,-604.8 744.8,-630.4 716.1,-651.1 577.4,-751.2 505.7,-690.7 335.6,-708.1"/><path d="M778.6,-566.4C770,-570.4 760.5,-575.2 752.1,-580.1 735.1,-590.2 733.4,-596.6 716.1,-606.1 709,-610 701.1,-613.6 693.5,-616.8"/><polygon fill="#8a93a5" points="692.9,-614.4 687.3,-619.3 694.7,-619"/><a href="../sourcefile/fdoc_model.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="282.9" y="-295.9" width="103.3" height="21.6"/><text x="334.6" y="-280.5">fdoc_model.f90</text></a><path d="M651.2,-516.1C623.8,-494.9 608,-498.6 588.3,-470.1 535.9,-394.9 586,-298.2 495.1,-286.1"/><path d="M767.1,-543.9C761.8,-541.5 756.6,-538.6 752.1,-535.1 709.8,-503 677.2,-448 662.3,-419.5"/><polygon fill="#8a93a5" points="664.6,-418.6 659.2,-413.5 660.2,-420.9"/><path d="M757.9,-558C727.8,-559 688,-559 653.2,-554.1"/><path d="M757.9,-547.2C719.6,-540.1 669.5,-528.7 653.2,-516.1"/><path d="M651.2,-516.1C558.6,-444.5 595.2,-381 552.3,-272.1 540.2,-241.6 520.3,-208.9 507.4,-189.3"/><polygon fill="#8a93a5" points="509.6,-188.2 503.7,-183.7 505.5,-190.9"/><a href="../sourcefile/fdoc_fypp.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="130.6" y="-413.9" width="92.5" height="21.6"/><text x="176.8" y="-398.5">fdoc_fypp.f90</text></a><path d="M130.2,-409.7C118.4,-411.4 105.6,-413.2 93.6,-414.9"/><polygon fill="#8a93a5" points="93.5,-412.5 86.9,-415.9 94.2,-417.3"/><a href="../sourcefile/fdoc_generics.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="593.7" y="-67.9" width="117" height="21.6"/><text x="652.2" y="-52.5">fdoc_generics.f90</text></a><path d="M620.8,-68.4C610.4,-72.5 598.7,-77.3 588.3,-82.1 545.6,-101.9 536.5,-109.9 495.1,-132.1"/><path d="M493.1,-132.1C429.5,-166.2 399.7,-138.2 335.6,-171.1"/><path d="M493.1,-132.1C469.5,-144.8 457.7,-135.5 435.9,-151.1 413.3,-167.4 368.3,-234.4 347.1,-267.1"/><polygon fill="#8a93a5" points="345.1,-265.7 343.3,-272.9 349.2,-268.4"/><path d="M610.9,-68.4C602.8,-71.9 594.8,-76.4 588.3,-82.1 563.7,-103.6 576.5,-124.2 552.3,-146.1 548,-149.9 543.2,-153.2 538.1,-156.1"/><polygon fill="#8a93a5" points="537,-153.9 531.8,-159.2 539.2,-158.2"/><a href="../sourcefile/fdoc_graphs.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="752.1" y="-257.9" width="107.6" height="21.6"/><text x="805.9" y="-242.5">fdoc_graphs.f90</text></a><path d="M651.2,-210.1C556.7,-193 531,-204.8 435.9,-191.1 390.9,-184.7 376,-150.4 335.6,-171.1"/><path d="M775,-258.4C744.7,-268.9 696.5,-283.4 653.2,-286.1"/><path d="M651.2,-286.1C581.9,-290.5 563.8,-296 495.1,-286.1"/><path d="M794,-258.2C767.8,-284.8 701,-352.6 669.7,-384.3"/><polygon fill="#8a93a5" points="668.2,-382.4 665.1,-389.1 671.7,-385.8"/><path d="M793.3,-258.2C781.5,-270 763.3,-289.9 752.1,-310.1 727,-355.5 753.7,-385.4 716.1,-421.1 642.3,-491.1 583.5,-429.9 495.1,-480.1"/><path d="M764.6,-235.9C734.2,-227.8 691.3,-217.1 653.2,-210.1"/><path d="M651.2,-210.1C614.2,-203.4 573,-193 542.2,-184.6"/><polygon fill="#8a93a5" points="543.1,-182.3 535.7,-182.8 541.8,-187"/><a href="../sourcefile/fdoc_highlight.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="435.9" y="-373.9" width="116.3" height="21.6"/><text x="494.1" y="-358.5">fdoc_highlight.f90</text></a><path d="M461.9,-351.8C430.5,-341.3 380.4,-326.9 335.6,-324.1"/><a href="../sourcefile/fdoc_input.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="286.5" y="-413.9" width="96.1" height="21.6"/><text x="334.6" y="-398.5">fdoc_input.f90</text></a><path d="M306.5,-414.4C275.8,-426.1 224.1,-442.7 177.8,-442.1"/><path d="M175.8,-442.1C148.4,-441.8 118.2,-437.5 93.5,-433"/><polygon fill="#8a93a5" points="94.2,-430.7 86.9,-431.8 93.3,-435.5"/><path d="M286.4,-403.1C269.1,-403.1 249.4,-403.1 231.5,-403.1"/><polygon fill="#8a93a5" points="232,-400.7 225,-403.1 232,-405.6"/><path d="M326.5,-414.4C301.8,-453.5 219.5,-584 189.2,-632.1"/><polygon fill="#8a93a5" points="187.3,-630.6 185.6,-637.8 191.4,-633.2"/><path d="M769.7,-526.3C763.6,-528.9 757.5,-531.8 752.1,-535.1 733.6,-546.5 734.8,-557.1 716.1,-568.1 664.5,-598.6 644.4,-590.1 588.3,-611.1 503.4,-642.9 485.4,-658.9 399.9,-689.1 371.8,-699.1 365.2,-704.7 335.6,-708.1"/><path d="M758.8,-505.4C710.8,-493.2 636.1,-467.8 588.3,-421.1 560.9,-394.4 574.1,-374.4 552.3,-343.1 531.7,-313.7 530.6,-291.2 495.1,-286.1"/><path d="M777.2,-503.9C768.9,-500 759.9,-495.3 752.1,-490.1 720.1,-468.9 688,-437.7 669.4,-418.4"/><polygon fill="#8a93a5" points="671.2,-416.9 664.6,-413.5 667.7,-420.2"/><path d="M493.1,-594.1C465.6,-595.7 456.1,-599.4 435.9,-618.1 410,-642.2 427.1,-666.5 399.9,-689.1 377,-708.2 365.2,-704.7 335.6,-708.1"/><path d="M333.6,-708.1C264.4,-716.2 231.3,-770.8 177.8,-726.1"/><path d="M642.5,-620C629.1,-602 603,-565.2 588.3,-530.1 562.1,-468.1 597.5,-432.9 552.3,-383.1 551,-381.7 549.6,-380.4 548.1,-379.2"/><polygon fill="#8a93a5" points="549.5,-377.2 542.3,-375.2 546.7,-381.2"/><path d="M624.5,-619.9C593.8,-608 541.5,-591.5 495.1,-594.1"/><path d="M493.1,-594.1C423.2,-598.1 402.7,-574.2 335.6,-594.1"/><path d="M282.5,-292.9C251.3,-298.8 211.1,-308.7 177.8,-324.1"/><path d="M797.6,-121.8C783.9,-101.8 752.7,-60 716.1,-37.1 691.3,-21.6 682.3,-19.9 653.2,-18.1"/><path d="M651.2,-134.1C622.4,-142.2 612,-139.9 588.3,-158.1 532.4,-200.9 564.7,-296.1 495.1,-286.1"/><path d="M493.1,-286.1C460.8,-281.5 424.4,-281 394.7,-281.7"/><polygon fill="#8a93a5" points="395,-279.3 388.1,-281.9 395.1,-284.2"/><path d="M798.4,-144.3C788.2,-161.8 768.1,-196.8 752.1,-227.1 735.2,-259.1 733.7,-268.5 716.1,-300.1 699.6,-329.7 678.4,-362.9 665.3,-382.9"/><polygon fill="#8a93a5" points="663.4,-381.4 661.6,-388.6 667.5,-384.1"/><path d="M795.4,-144C765,-178.5 667.9,-289 588.3,-381.1 572.2,-399.7 569,-405.1 552.3,-423.1 527.9,-449.4 526.3,-462.4 495.1,-480.1"/><path d="M493.1,-480.1C416.2,-519.6 418.4,-569.6 335.6,-594.1"/><path d="M753.8,-126.8C723.9,-124.8 685.8,-125 653.2,-134.1"/><path d="M651.2,-134.1C616.6,-143.8 577.2,-153.1 546.7,-160"/><polygon fill="#8a93a5" points="546.5,-157.5 540.2,-161.4 547.6,-162.3"/><path d="M921.7,-641.4C860.7,-668.4 697,-736.9 552.3,-760.1 501.2,-768.3 486.2,-772.4 435.9,-760.1 387.1,-748.2 385.5,-703 335.6,-708.1"/><path d="M921.8,-618.9C913.4,-614.8 904,-610 895.7,-605.1 879,-595.2 876.6,-589.9 859.7,-580.1 853.6,-576.6 846.9,-573.1 840.4,-570"/><polygon fill="#8a93a5" points="841.6,-567.8 834.2,-567 839.5,-572.2"/><path d="M804.9,-594.1C783.9,-591.4 731.9,-605.8 694.7,-617.4"/><polygon fill="#8a93a5" points="694.4,-615 688.4,-619.4 695.8,-619.6"/><path d="M942,-619.2C931.3,-594.1 902.1,-531.8 859.7,-495.1 813.6,-455.2 747.7,-429.2 702.8,-414.9"/><polygon fill="#8a93a5" points="703.6,-412.5 696.1,-412.8 702.1,-417.2"/><path d="M895.7,-635.4C849.1,-640.1 778,-646.8 716.1,-651.1 609.2,-658.5 485.1,-663.8 408.4,-666.6"/><polygon fill="#8a93a5" points="408.7,-664.2 401.8,-666.9 408.9,-669.1"/><path d="M912.5,-618.9C884.5,-610.2 843.6,-598.9 806.9,-594.1"/><path d="M804.9,-594.1C735.8,-585.1 722.3,-563.7 653.2,-554.1"/><a href="../sourcefile/fdoc_parser.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="441.7" y="-413.9" width="104.7" height="21.6"/><text x="494.1" y="-398.5">fdoc_parser.f90</text></a><path d="M455.9,-391.9C424.2,-382.6 377.2,-369.9 335.6,-362.1"/><path d="M333.6,-362.1C298.5,-355.6 210.2,-309.1 177.8,-324.1"/><path d="M333.6,-362.1C299.9,-355.9 261.5,-356 231.2,-357.8"/><polygon fill="#8a93a5" points="231.2,-355.4 224.4,-358.3 231.5,-360.3"/><path d="M449.3,-391.9C444.5,-389.5 439.9,-386.6 435.9,-383.1 408.9,-359.2 426.6,-334.6 399.9,-310.1 395.6,-306.2 390.6,-302.8 385.3,-300"/><polygon fill="#8a93a5" points="386.7,-297.9 379.4,-297.1 384.6,-302.3"/><path d="M453.7,-414.3C446.9,-417.8 440.6,-422.3 435.9,-428.1 384.8,-491.7 439.4,-536.7 399.9,-608.1 390,-626.1 373,-641.9 358.9,-652.9"/><polygon fill="#8a93a5" points="357.6,-650.8 353.5,-657 360.6,-654.7"/><path d="M458.1,-414.4C450.3,-418 442.4,-422.5 435.9,-428.1 371.1,-485 418.2,-569.6 335.6,-594.1"/><path d="M333.6,-594.1C291.8,-606.5 244.9,-623.9 213.6,-636"/><polygon fill="#8a93a5" points="213,-633.6 207.4,-638.4 214.8,-638.1"/><path d="M493.1,-442.1C353.3,-451.4 317.9,-443.8 177.8,-442.1"/><path d="M622.1,-412.3C591.2,-423.4 540.5,-439.1 495.1,-442.1"/><path d="M493.1,-442.1C471.1,-443.6 416.9,-428.6 378.2,-416.8"/><polygon fill="#8a93a5" points="379.1,-414.5 371.7,-414.8 377.7,-419.2"/><path d="M642.9,-390C621.8,-363.1 563.1,-295.9 495.1,-286.1"/><path d="M598.3,-401.8C584.4,-402 569.3,-402.2 555.1,-402.4"/><polygon fill="#8a93a5" points="555.3,-399.9 548.3,-402.4 555.4,-404.8"/><path d="M617.3,-412.3C607.6,-416.1 597.2,-420.8 588.3,-426.1 570.4,-436.8 570.1,-445.3 552.3,-456.1 528.7,-470.4 519.1,-466.5 495.1,-480.1"/><path d="M643.7,-390C618.7,-353.2 538.4,-234.9 507.4,-189.3"/><polygon fill="#8a93a5" points="509.5,-188.1 503.6,-183.6 505.5,-190.8"/><path d="M304.9,-680.3C260.6,-697.5 180.4,-728.3 177.8,-726.1"/><path d="M175.8,-726.1C149,-703.7 138.5,-700.1 120.5,-670.1 74.3,-593.2 53.3,-486.2 46.2,-442.2"/><polygon fill="#8a93a5" points="48.6,-441.8 45.1,-435.3 43.8,-442.6"/><path d="M268.9,-661.2C260,-660.2 250.9,-659 242.1,-658"/><polygon fill="#8a93a5" points="242.4,-655.5 235.2,-657.1 241.8,-660.4"/><path d="M169.5,-639.1C148.4,-602.9 80.9,-486.9 54.3,-441.1"/><polygon fill="#8a93a5" points="56.5,-440 50.8,-435.1 52.2,-442.4"/><path d="M1076,-179.1C1069.9,-150.7 1049.4,-74.8 999,-42.1 869.7,41.6 807,-27.5 653.2,-18.1"/><path d="M651.2,-18.1C569.8,-14.5 513.3,-77.4 335.6,-171.1"/><path d="M333.6,-171.1C246.9,-214.8 265.9,-283.3 177.8,-324.1"/><path d="M175.8,-324.1C152.3,-335.1 142.5,-329.2 120.5,-343.1 94.6,-359.5 70.9,-386.2 56.8,-404"/><polygon fill="#8a93a5" points="55,-402.3 52.6,-409.3 58.9,-405.3"/><path d="M1067.2,-178.9C1046.3,-158.1 998.3,-114.2 948.4,-94.1"/><path d="M946.4,-94.1C872.5,-64.5 780.4,-57.2 719.4,-56"/><polygon fill="#8a93a5" points="719.5,-53.6 712.5,-55.9 719.5,-58.5"/><path d="M946.4,-247.1C921.4,-252.9 893.2,-253.9 868.7,-253.1"/><polygon fill="#8a93a5" points="868.8,-250.7 861.7,-252.8 868.6,-255.5"/><path d="M946.4,-247.1C877.4,-263.1 871.3,-294.7 806.9,-324.1"/><path d="M804.9,-324.1C726.4,-360 625.7,-366.3 560.8,-366"/><polygon fill="#8a93a5" points="561.2,-363.5 554.2,-365.9 561.2,-368.4"/><path d="M1058.7,-201.4C1034,-215.1 989.6,-237.6 948.4,-247.1"/><path d="M946.4,-247.1C907.9,-256.1 898.3,-235.7 859.7,-227.1 741.2,-200.7 700.9,-150.6 588.3,-196.1 534.9,-217.7 552.2,-293.7 495.1,-286.1"/><path d="M1076.5,-201.2C1070,-244.3 1044.2,-404.4 999,-529.1 988.2,-559.3 970.5,-592.1 959.2,-611.8"/><polygon fill="#8a93a5" points="957.2,-610.4 955.8,-617.7 961.5,-612.9"/><path d="M804.9,-324.1C781.5,-334.8 774.2,-334.8 752.1,-348.1 734.8,-358.6 733.7,-366.1 716.1,-376.1 709.2,-380.1 701.6,-383.7 694.1,-386.8"/><polygon fill="#8a93a5" points="693.6,-384.4 688.1,-389.3 695.5,-388.9"/><path d="M1066.3,-201.1C1000.4,-262.4 680.8,-558 653.2,-554.1"/><path d="M651.2,-554.1C621.5,-550.2 615.5,-542.6 588.3,-530.1 545.5,-510.6 536.9,-458.7 495.1,-480.1"/><path d="M946.4,-94.1C888.6,-71.7 868.7,-89.6 806.9,-94.1"/><path d="M946.4,-362.1C884.8,-355.5 868.9,-362 806.9,-362.1"/><path d="M804.9,-362.1C752.6,-362.2 387.8,-327.3 335.6,-324.1"/><path d="M333.6,-324.1C264.6,-318.5 240.6,-295 177.8,-324.1"/><path d="M1158.9,-367.6C1100.8,-370.4 1019.3,-371.5 948.4,-362.1"/><path d="M946.4,-362.1C813.5,-340.9 787.5,-277.6 653.2,-286.1"/><path d="M1223.8,-373.3C1178.9,-415.2 1020.3,-563 966.5,-613.3"/><polygon fill="#8a93a5" points="965,-611.3 961.5,-617.9 968.3,-614.9"/><path d="M804.9,-362.1C763.7,-362.2 718.2,-375.8 687.8,-387"/><polygon fill="#8a93a5" points="687.2,-384.6 681.5,-389.3 688.9,-389.2"/><path d="M1231.2,-373.2C1211.4,-418.4 1129.4,-590.5 999,-650.1 942.7,-675.9 921.7,-656.4 859.7,-658.1 811.9,-659.5 799.9,-659.2 752.1,-658.1 679.2,-656.6 660.5,-660.7 588.3,-651.1 559.7,-647.3 363.2,-585.9 335.6,-594.1"/><path d="M1225.6,-350.8C1199,-321.4 1127.3,-242.3 1095.6,-207.2"/><polygon fill="#8a93a5" points="1097.7,-205.9 1091.2,-202.4 1094.1,-209.2"/><path d="M1231.9,-350.9C1211.8,-294.5 1113.5,-46.3 948.4,-56.1"/><path d="M449.5,-160.9C416.4,-155.4 370.7,-153.1 335.6,-171.1"/><path d="M477.7,-182.3C449.6,-202.6 390,-245.7 357.6,-269.2"/><polygon fill="#8a93a5" points="356.2,-267.1 352,-273.2 359.1,-271.1"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<pre class="source"><code><a class="ln" id="ln-1" href="#ln-1"></a><span class="k">module</span> fdoc_util
+<a class="ln" id="ln-2" href="#ln-2"></a><span class="d">!! String, date and path helpers shared by the rest of fdoc.</span>
+<a class="ln" id="ln-3" href="#ln-3"></a><span class="k">use</span>, <span class="k">intrinsic</span> :: iso_fortran_env, <span class="k">only</span>: int64
+<a class="ln" id="ln-4" href="#ln-4"></a><span class="k">use</span> ffmt_strings, <span class="k">only</span>: string_t, lowercase
+<a class="ln" id="ln-5" href="#ln-5"></a><span class="k">use</span> ffmt_fs, <span class="k">only</span>: absolute_path, join_path
+<a class="ln" id="ln-6" href="#ln-6"></a><span class="k">use</span> ffmt_io, <span class="k">only</span>: read_file, write_file
+<a class="ln" id="ln-7" href="#ln-7"></a><span class="k">implicit</span> <span class="k">none</span>
+<a class="ln" id="ln-8" href="#ln-8"></a><span class="k">private</span>
+<a class="ln" id="ln-9" href="#ln-9"></a>
+<a class="ln" id="ln-10" href="#ln-10"></a><span class="k">public</span> :: string_t, lowercase
+<a class="ln" id="ln-11" href="#ln-11"></a><span class="k">public</span> :: name_index_t, index_find, index_set
+<a class="ln" id="ln-12" href="#ln-12"></a><span class="k">public</span> :: unique_tag
+<a class="ln" id="ln-13" href="#ln-13"></a><span class="k">public</span> :: read_whole_file, write_whole_file, remove_file, last_separator
+<a class="ln" id="ln-14" href="#ln-14"></a><span class="k">public</span> :: is_digit, digits_value, lower_char, lower_in_place
+<a class="ln" id="ln-15" href="#ln-15"></a><span class="k">public</span> :: strip, starts_with, ends_with, split_lines, split_words, split_on, join, push, contains_string
+<a class="ln" id="ln-16" href="#ln-16"></a><span class="k">public</span> :: parse_bool, parse_int, expand_vars, strftime, resolve_path, sort_strings
+<a class="ln" id="ln-17" href="#ln-17"></a><span class="k">public</span> :: top_split, top_index, closing_paren, remove_blanks, starts_word, word_at, push_int
+<a class="ln" id="ln-18" href="#ln-18"></a>
+<a class="ln" id="ln-19" href="#ln-19"></a><span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: WHITESPACE = <span class="s">' '</span>//<span class="k">achar</span>(<span class="n">9</span>)//<span class="k">achar</span>(<span class="n">10</span>)//<span class="k">achar</span>(<span class="n">11</span>)//<span class="k">achar</span>(<span class="n">12</span>)//<span class="k">achar</span>(<span class="n">13</span>)
+<a class="ln" id="ln-20" href="#ln-20"></a>
+<a class="ln" id="ln-21" href="#ln-21"></a>
+<a class="ln" id="ln-22" href="#ln-22"></a><span class="k">type</span> :: name_index_t
+<a class="ln" id="ln-23" href="#ln-23"></a>    <span class="d">!! A hash table from names to positive integers, for lookups in long lists.</span>
+<a class="ln" id="ln-24" href="#ln-24"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: slots(:)        <span class="d">!! each slot's entry, or 0</span>
+<a class="ln" id="ln-25" href="#ln-25"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: keys(:)  <span class="d">!! the names</span>
+<a class="ln" id="ln-26" href="#ln-26"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: values(:)       <span class="d">!! their values</span>
+<a class="ln" id="ln-27" href="#ln-27"></a>    <span class="k">integer</span> :: n = <span class="n">0</span>                        <span class="d">!! how many there are</span>
+<a class="ln" id="ln-28" href="#ln-28"></a><span class="k">end</span> <span class="k">type</span> name_index_t
+<a class="ln" id="ln-29" href="#ln-29"></a>
+<a class="ln" id="ln-30" href="#ln-30"></a><span class="k">contains</span>
+<a class="ln" id="ln-31" href="#ln-31"></a>
+<a class="ln" id="ln-32" href="#ln-32"></a><span class="d">!&gt; Read all of file `path`. This can be called from parallel code, as all file I/O of threads has to</span>
+<a class="ln" id="ln-33" href="#ln-33"></a><span class="d">!&gt; take turns: libgfortran 16 can crash otherwise (see `example/io_race.f90`).</span>
+<a class="ln" id="ln-34" href="#ln-34"></a><span class="k">subroutine</span> read_whole_file(path, text, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-35" href="#ln-35"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path                    <span class="d">!! the file</span>
+<a class="ln" id="ln-36" href="#ln-36"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text      <span class="d">!! its contents, or `''`</span>
+<a class="ln" id="ln-37" href="#ln-37"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>                            <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-38" href="#ln-38"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: errmsg    <span class="d">!! what is wrong</span>
+<a class="ln" id="ln-39" href="#ln-39"></a>
+<a class="ln" id="ln-40" href="#ln-40"></a>    <span class="c">!$omp critical (file_io)</span>
+<a class="ln" id="ln-41" href="#ln-41"></a>    <span class="k">call</span> read_file(path, text, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-42" href="#ln-42"></a>    <span class="c">!$omp end critical (file_io)</span>
+<a class="ln" id="ln-43" href="#ln-43"></a><span class="k">end</span> <span class="k">subroutine</span> read_whole_file
+<a class="ln" id="ln-44" href="#ln-44"></a>
+<a class="ln" id="ln-45" href="#ln-45"></a><span class="d">!&gt; Replace the contents of file `path`. This can be called from parallel code.</span>
+<a class="ln" id="ln-46" href="#ln-46"></a><span class="k">subroutine</span> write_whole_file(path, text, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-47" href="#ln-47"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path                    <span class="d">!! the file</span>
+<a class="ln" id="ln-48" href="#ln-48"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text                    <span class="d">!! its new contents</span>
+<a class="ln" id="ln-49" href="#ln-49"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>                            <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-50" href="#ln-50"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: errmsg    <span class="d">!! what is wrong</span>
+<a class="ln" id="ln-51" href="#ln-51"></a>
+<a class="ln" id="ln-52" href="#ln-52"></a>    <span class="c">!$omp critical (file_io)</span>
+<a class="ln" id="ln-53" href="#ln-53"></a>    <span class="k">call</span> write_file(path, text, <span class="k">stat</span>, errmsg)
+<a class="ln" id="ln-54" href="#ln-54"></a>    <span class="c">!$omp end critical (file_io)</span>
+<a class="ln" id="ln-55" href="#ln-55"></a><span class="k">end</span> <span class="k">subroutine</span> write_whole_file
+<a class="ln" id="ln-56" href="#ln-56"></a>
+<a class="ln" id="ln-57" href="#ln-57"></a><span class="d">!&gt; Delete file `path`, if it can be. This can be called from parallel code.</span>
+<a class="ln" id="ln-58" href="#ln-58"></a><span class="k">subroutine</span> remove_file(path)
+<a class="ln" id="ln-59" href="#ln-59"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the file</span>
+<a class="ln" id="ln-60" href="#ln-60"></a>    <span class="k">integer</span> :: unit, status
+<a class="ln" id="ln-61" href="#ln-61"></a>
+<a class="ln" id="ln-62" href="#ln-62"></a>    <span class="c">!$omp critical (file_io)</span>
+<a class="ln" id="ln-63" href="#ln-63"></a>    <span class="k">open</span> (newunit=unit, file=path, status=<span class="s">'old'</span>, iostat=status)
+<a class="ln" id="ln-64" href="#ln-64"></a>    <span class="k">if</span> (status == <span class="n">0</span>) <span class="k">close</span> (unit, status=<span class="s">'delete'</span>, iostat=status)
+<a class="ln" id="ln-65" href="#ln-65"></a>    <span class="c">!$omp end critical (file_io)</span>
+<a class="ln" id="ln-66" href="#ln-66"></a><span class="k">end</span> <span class="k">subroutine</span> remove_file
+<a class="ln" id="ln-67" href="#ln-67"></a>
+<a class="ln" id="ln-68" href="#ln-68"></a><span class="d">!&gt; The position of the last separator in `path`, `/` or `\`, or 0.</span>
+<a class="ln" id="ln-69" href="#ln-69"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> last_separator(path)
+<a class="ln" id="ln-70" href="#ln-70"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the path</span>
+<a class="ln" id="ln-71" href="#ln-71"></a>
+<a class="ln" id="ln-72" href="#ln-72"></a>    last_separator = <span class="k">max</span>(<span class="k">index</span>(path, <span class="s">'/'</span>, back=<span class="k">.true.</span>), <span class="k">index</span>(path, <span class="s">'\'</span>, back=<span class="k">.true.</span>))
+<a class="ln" id="ln-73" href="#ln-73"></a><span class="k">end</span> <span class="k">function</span> last_separator
+<a class="ln" id="ln-74" href="#ln-74"></a>
+<a class="ln" id="ln-75" href="#ln-75"></a><span class="d">!&gt; True if `c` is a digit.</span>
+<a class="ln" id="ln-76" href="#ln-76"></a><span class="k">elemental</span> <span class="k">logical</span> <span class="k">function</span> is_digit(c)
+<a class="ln" id="ln-77" href="#ln-77"></a>    <span class="k">character</span>, <span class="k">intent</span>(in) :: c  <span class="d">!! the character</span>
+<a class="ln" id="ln-78" href="#ln-78"></a>
+<a class="ln" id="ln-79" href="#ln-79"></a>    is_digit = c &gt;= <span class="s">'0'</span> <span class="k">.and.</span> c &lt;= <span class="s">'9'</span>
+<a class="ln" id="ln-80" href="#ln-80"></a><span class="k">end</span> <span class="k">function</span> is_digit
+<a class="ln" id="ln-81" href="#ln-81"></a>
+<a class="ln" id="ln-82" href="#ln-82"></a><span class="d">!&gt; The value of `text`, without an internal `read`, as those take a lock.</span>
+<a class="ln" id="ln-83" href="#ln-83"></a><span class="k">pure</span> <span class="k">subroutine</span> digits_value(text, <span class="k">value</span>, <span class="k">stat</span>)
+<a class="ln" id="ln-84" href="#ln-84"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the digits</span>
+<a class="ln" id="ln-85" href="#ln-85"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">value</span>           <span class="d">!! their value</span>
+<a class="ln" id="ln-86" href="#ln-86"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>            <span class="d">!! nonzero if there are none, or something else</span>
+<a class="ln" id="ln-87" href="#ln-87"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-88" href="#ln-88"></a>
+<a class="ln" id="ln-89" href="#ln-89"></a>    <span class="k">value</span> = <span class="n">0</span>
+<a class="ln" id="ln-90" href="#ln-90"></a>    <span class="k">stat</span> = <span class="k">merge</span>(<span class="n">1</span>, <span class="n">0</span>, <span class="k">len</span>(text) == <span class="n">0</span>)
+<a class="ln" id="ln-91" href="#ln-91"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(text)
+<a class="ln" id="ln-92" href="#ln-92"></a>        <span class="k">if</span> (<span class="k">.not.</span> is_digit(text(k:k))) <span class="k">then</span>
+<a class="ln" id="ln-93" href="#ln-93"></a>            <span class="k">stat</span> = <span class="n">1</span>
+<a class="ln" id="ln-94" href="#ln-94"></a>            <span class="k">return</span>
+<a class="ln" id="ln-95" href="#ln-95"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-96" href="#ln-96"></a>        <span class="k">value</span> = <span class="n">10</span>*<span class="k">value</span> + <span class="k">iachar</span>(text(k:k)) - <span class="k">iachar</span>(<span class="s">'0'</span>)
+<a class="ln" id="ln-97" href="#ln-97"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-98" href="#ln-98"></a><span class="k">end</span> <span class="k">subroutine</span> digits_value
+<a class="ln" id="ln-99" href="#ln-99"></a>
+<a class="ln" id="ln-100" href="#ln-100"></a><span class="d">!&gt; `c` in lowercase.</span>
+<a class="ln" id="ln-101" href="#ln-101"></a><span class="k">elemental</span> <span class="k">function</span> lower_char(c) <span class="k">result</span>(l)
+<a class="ln" id="ln-102" href="#ln-102"></a>    <span class="k">character</span>, <span class="k">intent</span>(in) :: c  <span class="d">!! the character</span>
+<a class="ln" id="ln-103" href="#ln-103"></a>    <span class="k">character</span> :: l
+<a class="ln" id="ln-104" href="#ln-104"></a>
+<a class="ln" id="ln-105" href="#ln-105"></a>    l = c
+<a class="ln" id="ln-106" href="#ln-106"></a>    <span class="k">if</span> (c &gt;= <span class="s">'A'</span> <span class="k">.and.</span> c &lt;= <span class="s">'Z'</span>) l = <span class="k">achar</span>(<span class="k">iachar</span>(c) + <span class="n">32</span>)
+<a class="ln" id="ln-107" href="#ln-107"></a><span class="k">end</span> <span class="k">function</span> lower_char
+<a class="ln" id="ln-108" href="#ln-108"></a>
+<a class="ln" id="ln-109" href="#ln-109"></a><span class="d">!&gt; Make `text` lowercase, without a temporary, for text too long for the stack of a thread.</span>
+<a class="ln" id="ln-110" href="#ln-110"></a><span class="k">pure</span> <span class="k">subroutine</span> lower_in_place(text)
+<a class="ln" id="ln-111" href="#ln-111"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(inout) :: text <span class="d">!! the text</span>
+<a class="ln" id="ln-112" href="#ln-112"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-113" href="#ln-113"></a>
+<a class="ln" id="ln-114" href="#ln-114"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(text)
+<a class="ln" id="ln-115" href="#ln-115"></a>        text(k:k) = lower_char(text(k:k))
+<a class="ln" id="ln-116" href="#ln-116"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-117" href="#ln-117"></a><span class="k">end</span> <span class="k">subroutine</span> lower_in_place
+<a class="ln" id="ln-118" href="#ln-118"></a>
+<a class="ln" id="ln-119" href="#ln-119"></a><span class="d">!&gt; A number, as text, that another run at the same time is very unlikely to get, for temporary names.</span>
+<a class="ln" id="ln-120" href="#ln-120"></a><span class="k">subroutine</span> unique_tag(tag)
+<a class="ln" id="ln-121" href="#ln-121"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(out) :: tag    <span class="d">!! the number</span>
+<a class="ln" id="ln-122" href="#ln-122"></a>    <span class="k">integer</span>(int64) :: clock
+<a class="ln" id="ln-123" href="#ln-123"></a>    <span class="k">real</span> :: random
+<a class="ln" id="ln-124" href="#ln-124"></a>
+<a class="ln" id="ln-125" href="#ln-125"></a>    <span class="k">call</span> random_init(repeatable=<span class="k">.false.</span>, image_distinct=<span class="k">.true.</span>)
+<a class="ln" id="ln-126" href="#ln-126"></a>    <span class="k">call</span> <span class="k">random_number</span>(random)
+<a class="ln" id="ln-127" href="#ln-127"></a>    <span class="k">call</span> <span class="k">system_clock</span>(clock)
+<a class="ln" id="ln-128" href="#ln-128"></a>    <span class="k">write</span> (tag, <span class="s">'(i0,a,i0)'</span>) <span class="k">mod</span>(clock, <span class="n">1000000000_int64</span>), <span class="s">'-'</span>, <span class="k">int</span>(random*<span class="n">1.0e9</span>)
+<a class="ln" id="ln-129" href="#ln-129"></a><span class="k">end</span> <span class="k">subroutine</span> unique_tag
+<a class="ln" id="ln-130" href="#ln-130"></a>
+<a class="ln" id="ln-131" href="#ln-131"></a><span class="d">!&gt; The hash of `name`, FNV-1a, as a position in `1:size`, where `size` is a power of 2.</span>
+<a class="ln" id="ln-132" href="#ln-132"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> name_hash(name, <span class="k">size</span>)
+<a class="ln" id="ln-133" href="#ln-133"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: name    <span class="d">!! the name</span>
+<a class="ln" id="ln-134" href="#ln-134"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: <span class="k">size</span>             <span class="d">!! the number of slots</span>
+<a class="ln" id="ln-135" href="#ln-135"></a>    <span class="k">integer</span>(int64) :: h
+<a class="ln" id="ln-136" href="#ln-136"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-137" href="#ln-137"></a>
+<a class="ln" id="ln-138" href="#ln-138"></a>    h = <span class="n">2166136261_int64</span>
+<a class="ln" id="ln-139" href="#ln-139"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(name)
+<a class="ln" id="ln-140" href="#ln-140"></a>        h = <span class="k">iand</span>(<span class="k">ieor</span>(h, <span class="k">int</span>(<span class="k">iachar</span>(name(k:k)), int64))*<span class="n">16777619_int64</span>, <span class="n">4294967295_int64</span>)
+<a class="ln" id="ln-141" href="#ln-141"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-142" href="#ln-142"></a>    name_hash = <span class="k">int</span>(<span class="k">iand</span>(h, <span class="k">int</span>(<span class="k">size</span> - <span class="n">1</span>, int64))) + <span class="n">1</span>
+<a class="ln" id="ln-143" href="#ln-143"></a><span class="k">end</span> <span class="k">function</span> name_hash
+<a class="ln" id="ln-144" href="#ln-144"></a>
+<a class="ln" id="ln-145" href="#ln-145"></a><span class="d">!&gt; The value of `name` in `table`, or 0.</span>
+<a class="ln" id="ln-146" href="#ln-146"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> index_find(table, name) <span class="k">result</span>(<span class="k">value</span>)
+<a class="ln" id="ln-147" href="#ln-147"></a>    <span class="k">type</span>(name_index_t), <span class="k">intent</span>(in) :: table <span class="d">!! the table</span>
+<a class="ln" id="ln-148" href="#ln-148"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: name    <span class="d">!! the name</span>
+<a class="ln" id="ln-149" href="#ln-149"></a>    <span class="k">integer</span> :: at, <span class="k">entry</span>
+<a class="ln" id="ln-150" href="#ln-150"></a>
+<a class="ln" id="ln-151" href="#ln-151"></a>    <span class="k">value</span> = <span class="n">0</span>
+<a class="ln" id="ln-152" href="#ln-152"></a>    <span class="k">if</span> (table%n == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-153" href="#ln-153"></a>    at = name_hash(name, <span class="k">size</span>(table%slots))
+<a class="ln" id="ln-154" href="#ln-154"></a>    <span class="k">do</span>
+<a class="ln" id="ln-155" href="#ln-155"></a>        <span class="k">entry</span> = table%slots(at)
+<a class="ln" id="ln-156" href="#ln-156"></a>        <span class="k">if</span> (<span class="k">entry</span> == <span class="n">0</span>) <span class="k">return</span>
+<a class="ln" id="ln-157" href="#ln-157"></a>        <span class="k">if</span> (<span class="k">len</span>(table%keys(<span class="k">entry</span>)%s) == <span class="k">len</span>(name)) <span class="k">then</span>
+<a class="ln" id="ln-158" href="#ln-158"></a>            <span class="k">if</span> (table%keys(<span class="k">entry</span>)%s == name) <span class="k">then</span>
+<a class="ln" id="ln-159" href="#ln-159"></a>                <span class="k">value</span> = table%values(<span class="k">entry</span>)
+<a class="ln" id="ln-160" href="#ln-160"></a>                <span class="k">return</span>
+<a class="ln" id="ln-161" href="#ln-161"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-162" href="#ln-162"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-163" href="#ln-163"></a>        at = <span class="k">merge</span>(at + <span class="n">1</span>, <span class="n">1</span>, at &lt; <span class="k">size</span>(table%slots))
+<a class="ln" id="ln-164" href="#ln-164"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-165" href="#ln-165"></a><span class="k">end</span> <span class="k">function</span> index_find
+<a class="ln" id="ln-166" href="#ln-166"></a>
+<a class="ln" id="ln-167" href="#ln-167"></a><span class="d">!&gt; Give `name` the value `value` in `table`.</span>
+<a class="ln" id="ln-168" href="#ln-168"></a><span class="k">pure</span> <span class="k">subroutine</span> index_set(table, name, <span class="k">value</span>)
+<a class="ln" id="ln-169" href="#ln-169"></a>    <span class="k">type</span>(name_index_t), <span class="k">intent</span>(inout) :: table  <span class="d">!! the table</span>
+<a class="ln" id="ln-170" href="#ln-170"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: name        <span class="d">!! the name</span>
+<a class="ln" id="ln-171" href="#ln-171"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: <span class="k">value</span>                <span class="d">!! its value</span>
+<a class="ln" id="ln-172" href="#ln-172"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: keys(:)
+<a class="ln" id="ln-173" href="#ln-173"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: values(:)
+<a class="ln" id="ln-174" href="#ln-174"></a>    <span class="k">integer</span> :: at, <span class="k">entry</span>, k
+<a class="ln" id="ln-175" href="#ln-175"></a>
+<a class="ln" id="ln-176" href="#ln-176"></a>    <span class="k">if</span> (<span class="k">.not.</span> <span class="k">allocated</span>(table%slots)) <span class="k">then</span>
+<a class="ln" id="ln-177" href="#ln-177"></a>        <span class="k">allocate</span> (table%slots(<span class="n">64</span>), table%keys(<span class="n">32</span>), table%values(<span class="n">32</span>))
+<a class="ln" id="ln-178" href="#ln-178"></a>        table%slots = <span class="n">0</span>
+<a class="ln" id="ln-179" href="#ln-179"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-180" href="#ln-180"></a>    at = name_hash(name, <span class="k">size</span>(table%slots))
+<a class="ln" id="ln-181" href="#ln-181"></a>    <span class="k">do</span>
+<a class="ln" id="ln-182" href="#ln-182"></a>        <span class="k">entry</span> = table%slots(at)
+<a class="ln" id="ln-183" href="#ln-183"></a>        <span class="k">if</span> (<span class="k">entry</span> == <span class="n">0</span>) <span class="k">exit</span>
+<a class="ln" id="ln-184" href="#ln-184"></a>        <span class="k">if</span> (<span class="k">len</span>(table%keys(<span class="k">entry</span>)%s) == <span class="k">len</span>(name)) <span class="k">then</span>
+<a class="ln" id="ln-185" href="#ln-185"></a>            <span class="k">if</span> (table%keys(<span class="k">entry</span>)%s == name) <span class="k">then</span>
+<a class="ln" id="ln-186" href="#ln-186"></a>                table%values(<span class="k">entry</span>) = <span class="k">value</span>
+<a class="ln" id="ln-187" href="#ln-187"></a>                <span class="k">return</span>
+<a class="ln" id="ln-188" href="#ln-188"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-189" href="#ln-189"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-190" href="#ln-190"></a>        at = <span class="k">merge</span>(at + <span class="n">1</span>, <span class="n">1</span>, at &lt; <span class="k">size</span>(table%slots))
+<a class="ln" id="ln-191" href="#ln-191"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-192" href="#ln-192"></a>    <span class="k">if</span> (table%n == <span class="k">size</span>(table%keys)) <span class="k">then</span>
+<a class="ln" id="ln-193" href="#ln-193"></a>        <span class="k">allocate</span> (keys(<span class="n">2</span>*table%n), values(<span class="n">2</span>*table%n))
+<a class="ln" id="ln-194" href="#ln-194"></a>        <span class="k">do</span> k = <span class="n">1</span>, table%n
+<a class="ln" id="ln-195" href="#ln-195"></a>            <span class="k">call</span> <span class="k">move_alloc</span>(table%keys(k)%s, keys(k)%s)
+<a class="ln" id="ln-196" href="#ln-196"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-197" href="#ln-197"></a>        values(<span class="n">1</span>:table%n) = table%values(<span class="n">1</span>:table%n)
+<a class="ln" id="ln-198" href="#ln-198"></a>        <span class="k">call</span> <span class="k">move_alloc</span>(keys, table%keys)
+<a class="ln" id="ln-199" href="#ln-199"></a>        <span class="k">call</span> <span class="k">move_alloc</span>(values, table%values)
+<a class="ln" id="ln-200" href="#ln-200"></a>        <span class="k">deallocate</span> (table%slots)
+<a class="ln" id="ln-201" href="#ln-201"></a>        <span class="k">allocate</span> (table%slots(<span class="n">4</span>*table%n))
+<a class="ln" id="ln-202" href="#ln-202"></a>        table%slots = <span class="n">0</span>
+<a class="ln" id="ln-203" href="#ln-203"></a>        <span class="k">do</span> k = <span class="n">1</span>, table%n
+<a class="ln" id="ln-204" href="#ln-204"></a>            at = name_hash(table%keys(k)%s, <span class="k">size</span>(table%slots))
+<a class="ln" id="ln-205" href="#ln-205"></a>            <span class="k">do</span> <span class="k">while</span> (table%slots(at) /= <span class="n">0</span>)
+<a class="ln" id="ln-206" href="#ln-206"></a>                at = <span class="k">merge</span>(at + <span class="n">1</span>, <span class="n">1</span>, at &lt; <span class="k">size</span>(table%slots))
+<a class="ln" id="ln-207" href="#ln-207"></a>            <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-208" href="#ln-208"></a>            table%slots(at) = k
+<a class="ln" id="ln-209" href="#ln-209"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-210" href="#ln-210"></a>        at = name_hash(name, <span class="k">size</span>(table%slots))
+<a class="ln" id="ln-211" href="#ln-211"></a>        <span class="k">do</span> <span class="k">while</span> (table%slots(at) /= <span class="n">0</span>)
+<a class="ln" id="ln-212" href="#ln-212"></a>            at = <span class="k">merge</span>(at + <span class="n">1</span>, <span class="n">1</span>, at &lt; <span class="k">size</span>(table%slots))
+<a class="ln" id="ln-213" href="#ln-213"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-214" href="#ln-214"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-215" href="#ln-215"></a>    table%n = table%n + <span class="n">1</span>
+<a class="ln" id="ln-216" href="#ln-216"></a>    table%keys(table%n)%s = name
+<a class="ln" id="ln-217" href="#ln-217"></a>    table%values(table%n) = <span class="k">value</span>
+<a class="ln" id="ln-218" href="#ln-218"></a>    table%slots(at) = table%n
+<a class="ln" id="ln-219" href="#ln-219"></a><span class="k">end</span> <span class="k">subroutine</span> index_set
+<a class="ln" id="ln-220" href="#ln-220"></a>
+<a class="ln" id="ln-221" href="#ln-221"></a><span class="d">!&gt; Length of `s` without leading and trailing whitespace.</span>
+<a class="ln" id="ln-222" href="#ln-222"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> stripped_length(s)
+<a class="ln" id="ln-223" href="#ln-223"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s   <span class="d">!! the string</span>
+<a class="ln" id="ln-224" href="#ln-224"></a>    <span class="k">integer</span> :: a
+<a class="ln" id="ln-225" href="#ln-225"></a>    a = <span class="k">verify</span>(s, WHITESPACE)
+<a class="ln" id="ln-226" href="#ln-226"></a>    stripped_length = <span class="n">0</span>
+<a class="ln" id="ln-227" href="#ln-227"></a>    <span class="k">if</span> (a &gt; <span class="n">0</span>) stripped_length = <span class="k">verify</span>(s, WHITESPACE, back=<span class="k">.true.</span>) - a + <span class="n">1</span>
+<a class="ln" id="ln-228" href="#ln-228"></a><span class="k">end</span> <span class="k">function</span> stripped_length
+<a class="ln" id="ln-229" href="#ln-229"></a>
+<a class="ln" id="ln-230" href="#ln-230"></a><span class="d">!&gt; `s` without leading and trailing whitespace.</span>
+<a class="ln" id="ln-231" href="#ln-231"></a><span class="d">!&gt;</span>
+<a class="ln" id="ln-232" href="#ln-232"></a><span class="d">!&gt; This and the other functions here that are used while parsing give their results an explicit</span>
+<a class="ln" id="ln-233" href="#ln-233"></a><span class="d">!&gt; length: gfortran keeps the length of a deferred-length result in static storage, so it is not</span>
+<a class="ln" id="ln-234" href="#ln-234"></a><span class="d">!&gt; safe in parallel regions (see `example/slen_race.f90`).</span>
+<a class="ln" id="ln-235" href="#ln-235"></a><span class="k">pure</span> <span class="k">function</span> strip(s) <span class="k">result</span>(t)
+<a class="ln" id="ln-236" href="#ln-236"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s   <span class="d">!! the string</span>
+<a class="ln" id="ln-237" href="#ln-237"></a>    <span class="k">character</span>(<span class="k">len</span>=stripped_length(s)) :: t
+<a class="ln" id="ln-238" href="#ln-238"></a>    <span class="k">integer</span> :: a
+<a class="ln" id="ln-239" href="#ln-239"></a>    a = <span class="k">verify</span>(s, WHITESPACE)
+<a class="ln" id="ln-240" href="#ln-240"></a>    <span class="k">if</span> (a &gt; <span class="n">0</span>) t = s(a:)
+<a class="ln" id="ln-241" href="#ln-241"></a><span class="k">end</span> <span class="k">function</span> strip
+<a class="ln" id="ln-242" href="#ln-242"></a>
+<a class="ln" id="ln-243" href="#ln-243"></a><span class="d">!&gt; Number of blanks and tabs in `s`.</span>
+<a class="ln" id="ln-244" href="#ln-244"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> count_blanks(s)
+<a class="ln" id="ln-245" href="#ln-245"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s   <span class="d">!! the string</span>
+<a class="ln" id="ln-246" href="#ln-246"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-247" href="#ln-247"></a>    count_blanks = <span class="n">0</span>
+<a class="ln" id="ln-248" href="#ln-248"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(s)
+<a class="ln" id="ln-249" href="#ln-249"></a>        <span class="k">if</span> (s(k:k) == <span class="s">' '</span> <span class="k">.or.</span> s(k:k) == <span class="k">achar</span>(<span class="n">9</span>)) count_blanks = count_blanks + <span class="n">1</span>
+<a class="ln" id="ln-250" href="#ln-250"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-251" href="#ln-251"></a><span class="k">end</span> <span class="k">function</span> count_blanks
+<a class="ln" id="ln-252" href="#ln-252"></a>
+<a class="ln" id="ln-253" href="#ln-253"></a><span class="d">!&gt; `s` without blanks and tabs.</span>
+<a class="ln" id="ln-254" href="#ln-254"></a><span class="k">pure</span> <span class="k">function</span> remove_blanks(s) <span class="k">result</span>(t)
+<a class="ln" id="ln-255" href="#ln-255"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s   <span class="d">!! the string</span>
+<a class="ln" id="ln-256" href="#ln-256"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="k">len</span>(s) - count_blanks(s)) :: t
+<a class="ln" id="ln-257" href="#ln-257"></a>    <span class="k">integer</span> :: k, n
+<a class="ln" id="ln-258" href="#ln-258"></a>    n = <span class="n">0</span>
+<a class="ln" id="ln-259" href="#ln-259"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(s)
+<a class="ln" id="ln-260" href="#ln-260"></a>        <span class="k">if</span> (s(k:k) == <span class="s">' '</span> <span class="k">.or.</span> s(k:k) == <span class="k">achar</span>(<span class="n">9</span>)) <span class="k">cycle</span>
+<a class="ln" id="ln-261" href="#ln-261"></a>        n = n + <span class="n">1</span>
+<a class="ln" id="ln-262" href="#ln-262"></a>        t(n:n) = s(k:k)
+<a class="ln" id="ln-263" href="#ln-263"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-264" href="#ln-264"></a><span class="k">end</span> <span class="k">function</span> remove_blanks
+<a class="ln" id="ln-265" href="#ln-265"></a>
+<a class="ln" id="ln-266" href="#ln-266"></a><span class="d">!&gt; Append `value` to `list`, allocating it if needed.</span>
+<a class="ln" id="ln-267" href="#ln-267"></a><span class="k">pure</span> <span class="k">subroutine</span> push_int(list, <span class="k">value</span>)
+<a class="ln" id="ln-268" href="#ln-268"></a>    <span class="k">integer</span>, <span class="k">allocatable</span>, <span class="k">intent</span>(inout) :: list(:)  <span class="d">!! the list</span>
+<a class="ln" id="ln-269" href="#ln-269"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: <span class="k">value</span>                    <span class="d">!! the value to append</span>
+<a class="ln" id="ln-270" href="#ln-270"></a>    <span class="k">integer</span>, <span class="k">allocatable</span> :: grown(:)
+<a class="ln" id="ln-271" href="#ln-271"></a>    <span class="k">integer</span> :: n
+<a class="ln" id="ln-272" href="#ln-272"></a>
+<a class="ln" id="ln-273" href="#ln-273"></a>    n = <span class="n">0</span>
+<a class="ln" id="ln-274" href="#ln-274"></a>    <span class="k">if</span> (<span class="k">allocated</span>(list)) n = <span class="k">size</span>(list)
+<a class="ln" id="ln-275" href="#ln-275"></a>    <span class="k">allocate</span> (grown(n + <span class="n">1</span>))
+<a class="ln" id="ln-276" href="#ln-276"></a>    <span class="k">if</span> (n &gt; <span class="n">0</span>) grown(<span class="n">1</span>:n) = list
+<a class="ln" id="ln-277" href="#ln-277"></a>    grown(n + <span class="n">1</span>) = <span class="k">value</span>
+<a class="ln" id="ln-278" href="#ln-278"></a>    <span class="k">call</span> <span class="k">move_alloc</span>(grown, list)
+<a class="ln" id="ln-279" href="#ln-279"></a><span class="k">end</span> <span class="k">subroutine</span> push_int
+<a class="ln" id="ln-280" href="#ln-280"></a>
+<a class="ln" id="ln-281" href="#ln-281"></a><span class="d">!&gt; Position of the `)` matching the `(` at `open` in `s`, skipping strings, or 0.</span>
+<a class="ln" id="ln-282" href="#ln-282"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> closing_paren(s, <span class="k">open</span>)
+<a class="ln" id="ln-283" href="#ln-283"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s   <span class="d">!! the text</span>
+<a class="ln" id="ln-284" href="#ln-284"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: <span class="k">open</span>         <span class="d">!! position of the `(`</span>
+<a class="ln" id="ln-285" href="#ln-285"></a>    <span class="k">integer</span> :: k, depth
+<a class="ln" id="ln-286" href="#ln-286"></a>    <span class="k">character</span> :: quote
+<a class="ln" id="ln-287" href="#ln-287"></a>
+<a class="ln" id="ln-288" href="#ln-288"></a>    closing_paren = <span class="n">0</span>
+<a class="ln" id="ln-289" href="#ln-289"></a>    depth = <span class="n">0</span>
+<a class="ln" id="ln-290" href="#ln-290"></a>    quote = <span class="s">' '</span>
+<a class="ln" id="ln-291" href="#ln-291"></a>    <span class="k">do</span> k = <span class="k">open</span>, <span class="k">len</span>(s)
+<a class="ln" id="ln-292" href="#ln-292"></a>        <span class="k">if</span> (quote /= <span class="s">' '</span>) <span class="k">then</span>
+<a class="ln" id="ln-293" href="#ln-293"></a>            <span class="k">if</span> (s(k:k) == quote) quote = <span class="s">' '</span>
+<a class="ln" id="ln-294" href="#ln-294"></a>            <span class="k">cycle</span>
+<a class="ln" id="ln-295" href="#ln-295"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-296" href="#ln-296"></a>        <span class="k">select</span> <span class="k">case</span> (s(k:k))
+<a class="ln" id="ln-297" href="#ln-297"></a>        <span class="k">case</span> (<span class="s">'"'</span>, <span class="s">"'"</span>)
+<a class="ln" id="ln-298" href="#ln-298"></a>            quote = s(k:k)
+<a class="ln" id="ln-299" href="#ln-299"></a>        <span class="k">case</span> (<span class="s">'('</span>, <span class="s">'['</span>)
+<a class="ln" id="ln-300" href="#ln-300"></a>            depth = depth + <span class="n">1</span>
+<a class="ln" id="ln-301" href="#ln-301"></a>        <span class="k">case</span> (<span class="s">')'</span>, <span class="s">']'</span>)
+<a class="ln" id="ln-302" href="#ln-302"></a>            depth = depth - <span class="n">1</span>
+<a class="ln" id="ln-303" href="#ln-303"></a>            <span class="k">if</span> (depth == <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-304" href="#ln-304"></a>                closing_paren = k
+<a class="ln" id="ln-305" href="#ln-305"></a>                <span class="k">return</span>
+<a class="ln" id="ln-306" href="#ln-306"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-307" href="#ln-307"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-308" href="#ln-308"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-309" href="#ln-309"></a><span class="k">end</span> <span class="k">function</span> closing_paren
+<a class="ln" id="ln-310" href="#ln-310"></a>
+<a class="ln" id="ln-311" href="#ln-311"></a><span class="d">!&gt; Position of the first `pattern` in `s` outside brackets and strings, or 0.</span>
+<a class="ln" id="ln-312" href="#ln-312"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> top_index(s, pattern)
+<a class="ln" id="ln-313" href="#ln-313"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s       <span class="d">!! the text</span>
+<a class="ln" id="ln-314" href="#ln-314"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: pattern <span class="d">!! the text to find</span>
+<a class="ln" id="ln-315" href="#ln-315"></a>    <span class="k">integer</span> :: k, depth
+<a class="ln" id="ln-316" href="#ln-316"></a>    <span class="k">character</span> :: quote
+<a class="ln" id="ln-317" href="#ln-317"></a>
+<a class="ln" id="ln-318" href="#ln-318"></a>    top_index = <span class="n">0</span>
+<a class="ln" id="ln-319" href="#ln-319"></a>    depth = <span class="n">0</span>
+<a class="ln" id="ln-320" href="#ln-320"></a>    quote = <span class="s">' '</span>
+<a class="ln" id="ln-321" href="#ln-321"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(s) - <span class="k">len</span>(pattern) + <span class="n">1</span>
+<a class="ln" id="ln-322" href="#ln-322"></a>        <span class="k">if</span> (quote /= <span class="s">' '</span>) <span class="k">then</span>
+<a class="ln" id="ln-323" href="#ln-323"></a>            <span class="k">if</span> (s(k:k) == quote) quote = <span class="s">' '</span>
+<a class="ln" id="ln-324" href="#ln-324"></a>            <span class="k">cycle</span>
+<a class="ln" id="ln-325" href="#ln-325"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-326" href="#ln-326"></a>        <span class="k">if</span> (depth == <span class="n">0</span> <span class="k">.and.</span> s(k:k + <span class="k">len</span>(pattern) - <span class="n">1</span>) == pattern) <span class="k">then</span>
+<a class="ln" id="ln-327" href="#ln-327"></a>            top_index = k
+<a class="ln" id="ln-328" href="#ln-328"></a>            <span class="k">return</span>
+<a class="ln" id="ln-329" href="#ln-329"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-330" href="#ln-330"></a>        <span class="k">select</span> <span class="k">case</span> (s(k:k))
+<a class="ln" id="ln-331" href="#ln-331"></a>        <span class="k">case</span> (<span class="s">'"'</span>, <span class="s">"'"</span>)
+<a class="ln" id="ln-332" href="#ln-332"></a>            quote = s(k:k)
+<a class="ln" id="ln-333" href="#ln-333"></a>        <span class="k">case</span> (<span class="s">'('</span>, <span class="s">'['</span>)
+<a class="ln" id="ln-334" href="#ln-334"></a>            depth = depth + <span class="n">1</span>
+<a class="ln" id="ln-335" href="#ln-335"></a>        <span class="k">case</span> (<span class="s">')'</span>, <span class="s">']'</span>)
+<a class="ln" id="ln-336" href="#ln-336"></a>            depth = depth - <span class="n">1</span>
+<a class="ln" id="ln-337" href="#ln-337"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-338" href="#ln-338"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-339" href="#ln-339"></a><span class="k">end</span> <span class="k">function</span> top_index
+<a class="ln" id="ln-340" href="#ln-340"></a>
+<a class="ln" id="ln-341" href="#ln-341"></a><span class="d">!&gt; The parts of `s` between the characters `sep` outside brackets and strings, each stripped.</span>
+<a class="ln" id="ln-342" href="#ln-342"></a><span class="k">function</span> top_split(s, sep) <span class="k">result</span>(parts)
+<a class="ln" id="ln-343" href="#ln-343"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s   <span class="d">!! the text</span>
+<a class="ln" id="ln-344" href="#ln-344"></a>    <span class="k">character</span>, <span class="k">intent</span>(in) :: sep        <span class="d">!! the separator</span>
+<a class="ln" id="ln-345" href="#ln-345"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: parts(:)
+<a class="ln" id="ln-346" href="#ln-346"></a>    <span class="k">integer</span> :: start, at
+<a class="ln" id="ln-347" href="#ln-347"></a>
+<a class="ln" id="ln-348" href="#ln-348"></a>    <span class="k">allocate</span> (parts(<span class="n">0</span>))
+<a class="ln" id="ln-349" href="#ln-349"></a>    start = <span class="n">1</span>
+<a class="ln" id="ln-350" href="#ln-350"></a>    <span class="k">do</span>
+<a class="ln" id="ln-351" href="#ln-351"></a>        at = top_index(s(start:), sep)
+<a class="ln" id="ln-352" href="#ln-352"></a>        <span class="k">if</span> (at == <span class="n">0</span>) <span class="k">exit</span>
+<a class="ln" id="ln-353" href="#ln-353"></a>        <span class="k">call</span> push(parts, strip(s(start:start + at - <span class="n">2</span>)))
+<a class="ln" id="ln-354" href="#ln-354"></a>        start = start + at
+<a class="ln" id="ln-355" href="#ln-355"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-356" href="#ln-356"></a>    <span class="k">call</span> push(parts, strip(s(start:)))
+<a class="ln" id="ln-357" href="#ln-357"></a><span class="k">end</span> <span class="k">function</span> top_split
+<a class="ln" id="ln-358" href="#ln-358"></a>
+<a class="ln" id="ln-359" href="#ln-359"></a><span class="d">!&gt; True if `s` starts with word `word`: followed by anything but a letter, digit or `_`.</span>
+<a class="ln" id="ln-360" href="#ln-360"></a><span class="k">pure</span> <span class="k">logical</span> <span class="k">function</span> starts_word(s, word)
+<a class="ln" id="ln-361" href="#ln-361"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s       <span class="d">!! the text</span>
+<a class="ln" id="ln-362" href="#ln-362"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: word    <span class="d">!! the word</span>
+<a class="ln" id="ln-363" href="#ln-363"></a>    starts_word = word_at(s, <span class="n">1</span>, word)
+<a class="ln" id="ln-364" href="#ln-364"></a><span class="k">end</span> <span class="k">function</span> starts_word
+<a class="ln" id="ln-365" href="#ln-365"></a>
+<a class="ln" id="ln-366" href="#ln-366"></a><span class="d">!&gt; True if whole word `word` is at position `at` of `s`.</span>
+<a class="ln" id="ln-367" href="#ln-367"></a><span class="k">pure</span> <span class="k">logical</span> <span class="k">function</span> word_at(s, at, word)
+<a class="ln" id="ln-368" href="#ln-368"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s       <span class="d">!! the text</span>
+<a class="ln" id="ln-369" href="#ln-369"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: at               <span class="d">!! the position</span>
+<a class="ln" id="ln-370" href="#ln-370"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: word    <span class="d">!! the word</span>
+<a class="ln" id="ln-371" href="#ln-371"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: NAME_CHARS = <span class="s">'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'</span>
+<a class="ln" id="ln-372" href="#ln-372"></a>
+<a class="ln" id="ln-373" href="#ln-373"></a>    word_at = <span class="k">.false.</span>
+<a class="ln" id="ln-374" href="#ln-374"></a>    <span class="k">if</span> (at + <span class="k">len</span>(word) - <span class="n">1</span> &gt; <span class="k">len</span>(s)) <span class="k">return</span>
+<a class="ln" id="ln-375" href="#ln-375"></a>    <span class="k">if</span> (s(at:at + <span class="k">len</span>(word) - <span class="n">1</span>) /= word) <span class="k">return</span>
+<a class="ln" id="ln-376" href="#ln-376"></a>    word_at = <span class="k">.true.</span>
+<a class="ln" id="ln-377" href="#ln-377"></a>    <span class="k">if</span> (at + <span class="k">len</span>(word) &lt;= <span class="k">len</span>(s)) word_at = <span class="k">index</span>(NAME_CHARS, s(at + <span class="k">len</span>(word):at + <span class="k">len</span>(word))) == <span class="n">0</span>
+<a class="ln" id="ln-378" href="#ln-378"></a>    <span class="k">if</span> (word_at <span class="k">.and.</span> at &gt; <span class="n">1</span>) word_at = <span class="k">index</span>(NAME_CHARS, s(at - <span class="n">1</span>:at - <span class="n">1</span>)) == <span class="n">0</span>
+<a class="ln" id="ln-379" href="#ln-379"></a><span class="k">end</span> <span class="k">function</span> word_at
+<a class="ln" id="ln-380" href="#ln-380"></a>
+<a class="ln" id="ln-381" href="#ln-381"></a><span class="d">!&gt; True if `s` begins with `prefix`.</span>
+<a class="ln" id="ln-382" href="#ln-382"></a><span class="k">pure</span> <span class="k">logical</span> <span class="k">function</span> starts_with(s, prefix)
+<a class="ln" id="ln-383" href="#ln-383"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s        <span class="d">!! the string</span>
+<a class="ln" id="ln-384" href="#ln-384"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: prefix   <span class="d">!! the start wanted</span>
+<a class="ln" id="ln-385" href="#ln-385"></a>    starts_with = <span class="k">len</span>(s) &gt;= <span class="k">len</span>(prefix)
+<a class="ln" id="ln-386" href="#ln-386"></a>    <span class="k">if</span> (starts_with) starts_with = s(<span class="n">1</span>:<span class="k">len</span>(prefix)) == prefix
+<a class="ln" id="ln-387" href="#ln-387"></a><span class="k">end</span> <span class="k">function</span> starts_with
+<a class="ln" id="ln-388" href="#ln-388"></a>
+<a class="ln" id="ln-389" href="#ln-389"></a><span class="d">!&gt; True if `s` finishes with `suffix`.</span>
+<a class="ln" id="ln-390" href="#ln-390"></a><span class="k">pure</span> <span class="k">logical</span> <span class="k">function</span> ends_with(s, suffix)
+<a class="ln" id="ln-391" href="#ln-391"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s        <span class="d">!! the string</span>
+<a class="ln" id="ln-392" href="#ln-392"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: suffix   <span class="d">!! the end wanted</span>
+<a class="ln" id="ln-393" href="#ln-393"></a>    ends_with = <span class="k">len</span>(s) &gt;= <span class="k">len</span>(suffix)
+<a class="ln" id="ln-394" href="#ln-394"></a>    <span class="k">if</span> (ends_with) ends_with = s(<span class="k">len</span>(s) - <span class="k">len</span>(suffix) + <span class="n">1</span>:) == suffix
+<a class="ln" id="ln-395" href="#ln-395"></a><span class="k">end</span> <span class="k">function</span> ends_with
+<a class="ln" id="ln-396" href="#ln-396"></a>
+<a class="ln" id="ln-397" href="#ln-397"></a><span class="d">!&gt; Append `s` to `list`, allocating it if needed.</span>
+<a class="ln" id="ln-398" href="#ln-398"></a><span class="k">subroutine</span> push(list, s)
+<a class="ln" id="ln-399" href="#ln-399"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span>, <span class="k">intent</span>(inout) :: list(:)   <span class="d">!! the list</span>
+<a class="ln" id="ln-400" href="#ln-400"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s                       <span class="d">!! the string to append</span>
+<a class="ln" id="ln-401" href="#ln-401"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: tmp(:)
+<a class="ln" id="ln-402" href="#ln-402"></a>    <span class="k">integer</span> :: n, k
+<a class="ln" id="ln-403" href="#ln-403"></a>
+<a class="ln" id="ln-404" href="#ln-404"></a>    n = <span class="n">0</span>
+<a class="ln" id="ln-405" href="#ln-405"></a>    <span class="k">if</span> (<span class="k">allocated</span>(list)) n = <span class="k">size</span>(list)
+<a class="ln" id="ln-406" href="#ln-406"></a>    <span class="k">allocate</span> (tmp(n + <span class="n">1</span>))
+<a class="ln" id="ln-407" href="#ln-407"></a>    <span class="k">do</span> k = <span class="n">1</span>, n
+<a class="ln" id="ln-408" href="#ln-408"></a>        <span class="k">call</span> <span class="k">move_alloc</span>(list(k)%s, tmp(k)%s)
+<a class="ln" id="ln-409" href="#ln-409"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-410" href="#ln-410"></a>    tmp(n + <span class="n">1</span>)%s = s
+<a class="ln" id="ln-411" href="#ln-411"></a>    <span class="k">call</span> <span class="k">move_alloc</span>(tmp, list)
+<a class="ln" id="ln-412" href="#ln-412"></a><span class="k">end</span> <span class="k">subroutine</span> push
+<a class="ln" id="ln-413" href="#ln-413"></a>
+<a class="ln" id="ln-414" href="#ln-414"></a><span class="d">!&gt; True if `s` is in `list`.</span>
+<a class="ln" id="ln-415" href="#ln-415"></a><span class="k">logical</span> <span class="k">function</span> contains_string(list, s)
+<a class="ln" id="ln-416" href="#ln-416"></a>    <span class="k">type</span>(string_t), <span class="k">intent</span>(in) :: list(:)   <span class="d">!! the list</span>
+<a class="ln" id="ln-417" href="#ln-417"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: s       <span class="d">!! the string to find</span>
+<a class="ln" id="ln-418" href="#ln-418"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-419" href="#ln-419"></a>    contains_string = <span class="k">.false.</span>
+<a class="ln" id="ln-420" href="#ln-420"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(list)
+<a class="ln" id="ln-421" href="#ln-421"></a>        <span class="k">if</span> (list(k)%s == s <span class="k">.and.</span> <span class="k">len</span>(list(k)%s) == <span class="k">len</span>(s)) <span class="k">then</span>
+<a class="ln" id="ln-422" href="#ln-422"></a>            contains_string = <span class="k">.true.</span>
+<a class="ln" id="ln-423" href="#ln-423"></a>            <span class="k">return</span>
+<a class="ln" id="ln-424" href="#ln-424"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-425" href="#ln-425"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-426" href="#ln-426"></a><span class="k">end</span> <span class="k">function</span> contains_string
+<a class="ln" id="ln-427" href="#ln-427"></a>
+<a class="ln" id="ln-428" href="#ln-428"></a><span class="d">!&gt; The lines of `text`, ended by LF, CRLF or CR. As in Python's `splitlines`, a final line ending</span>
+<a class="ln" id="ln-429" href="#ln-429"></a><span class="d">!&gt; does not start another line.</span>
+<a class="ln" id="ln-430" href="#ln-430"></a><span class="k">function</span> split_lines(text) <span class="k">result</span>(lines)
+<a class="ln" id="ln-431" href="#ln-431"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-432" href="#ln-432"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: lines(:)
+<a class="ln" id="ln-433" href="#ln-433"></a>    <span class="k">integer</span> :: i, start, n
+<a class="ln" id="ln-434" href="#ln-434"></a>
+<a class="ln" id="ln-435" href="#ln-435"></a>    n = <span class="n">0</span>
+<a class="ln" id="ln-436" href="#ln-436"></a>    <span class="k">do</span> i = <span class="n">1</span>, <span class="k">len</span>(text)
+<a class="ln" id="ln-437" href="#ln-437"></a>        <span class="k">if</span> (text(i:i) == <span class="k">achar</span>(<span class="n">10</span>)) n = n + <span class="n">1</span>
+<a class="ln" id="ln-438" href="#ln-438"></a>        <span class="k">if</span> (text(i:i) == <span class="k">achar</span>(<span class="n">13</span>)) n = n + <span class="n">1</span>
+<a class="ln" id="ln-439" href="#ln-439"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-440" href="#ln-440"></a>    <span class="k">allocate</span> (lines(n + <span class="n">1</span>))
+<a class="ln" id="ln-441" href="#ln-441"></a>    n = <span class="n">0</span>
+<a class="ln" id="ln-442" href="#ln-442"></a>    start = <span class="n">1</span>
+<a class="ln" id="ln-443" href="#ln-443"></a>    i = <span class="n">1</span>
+<a class="ln" id="ln-444" href="#ln-444"></a>    <span class="k">do</span> <span class="k">while</span> (i &lt;= <span class="k">len</span>(text))
+<a class="ln" id="ln-445" href="#ln-445"></a>        <span class="k">if</span> (text(i:i) == <span class="k">achar</span>(<span class="n">10</span>) <span class="k">.or.</span> text(i:i) == <span class="k">achar</span>(<span class="n">13</span>)) <span class="k">then</span>
+<a class="ln" id="ln-446" href="#ln-446"></a>            n = n + <span class="n">1</span>
+<a class="ln" id="ln-447" href="#ln-447"></a>            lines(n)%s = text(start:i - <span class="n">1</span>)
+<a class="ln" id="ln-448" href="#ln-448"></a>            <span class="k">if</span> (text(i:i) == <span class="k">achar</span>(<span class="n">13</span>) <span class="k">.and.</span> i &lt; <span class="k">len</span>(text)) <span class="k">then</span>
+<a class="ln" id="ln-449" href="#ln-449"></a>                <span class="k">if</span> (text(i + <span class="n">1</span>:i + <span class="n">1</span>) == <span class="k">achar</span>(<span class="n">10</span>)) i = i + <span class="n">1</span>
+<a class="ln" id="ln-450" href="#ln-450"></a>            <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-451" href="#ln-451"></a>            start = i + <span class="n">1</span>
+<a class="ln" id="ln-452" href="#ln-452"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-453" href="#ln-453"></a>        i = i + <span class="n">1</span>
+<a class="ln" id="ln-454" href="#ln-454"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-455" href="#ln-455"></a>    <span class="k">if</span> (start &lt;= <span class="k">len</span>(text)) <span class="k">then</span>
+<a class="ln" id="ln-456" href="#ln-456"></a>        n = n + <span class="n">1</span>
+<a class="ln" id="ln-457" href="#ln-457"></a>        lines(n)%s = text(start:)
+<a class="ln" id="ln-458" href="#ln-458"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-459" href="#ln-459"></a>    lines = lines(<span class="n">1</span>:n)
+<a class="ln" id="ln-460" href="#ln-460"></a><span class="k">end</span> <span class="k">function</span> split_lines
+<a class="ln" id="ln-461" href="#ln-461"></a>
+<a class="ln" id="ln-462" href="#ln-462"></a><span class="d">!&gt; The blank-separated words of `text`.</span>
+<a class="ln" id="ln-463" href="#ln-463"></a><span class="k">function</span> split_words(text) <span class="k">result</span>(words)
+<a class="ln" id="ln-464" href="#ln-464"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-465" href="#ln-465"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: words(:)
+<a class="ln" id="ln-466" href="#ln-466"></a>    <span class="k">integer</span> :: i, j
+<a class="ln" id="ln-467" href="#ln-467"></a>
+<a class="ln" id="ln-468" href="#ln-468"></a>    <span class="k">allocate</span> (words(<span class="n">0</span>))
+<a class="ln" id="ln-469" href="#ln-469"></a>    i = <span class="n">1</span>
+<a class="ln" id="ln-470" href="#ln-470"></a>    <span class="k">do</span>
+<a class="ln" id="ln-471" href="#ln-471"></a>        j = <span class="k">verify</span>(text(i:), WHITESPACE)
+<a class="ln" id="ln-472" href="#ln-472"></a>        <span class="k">if</span> (j == <span class="n">0</span>) <span class="k">exit</span>
+<a class="ln" id="ln-473" href="#ln-473"></a>        i = i + j - <span class="n">1</span>
+<a class="ln" id="ln-474" href="#ln-474"></a>        j = <span class="k">scan</span>(text(i:), WHITESPACE)
+<a class="ln" id="ln-475" href="#ln-475"></a>        <span class="k">if</span> (j == <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-476" href="#ln-476"></a>            <span class="k">call</span> push(words, text(i:))
+<a class="ln" id="ln-477" href="#ln-477"></a>            <span class="k">exit</span>
+<a class="ln" id="ln-478" href="#ln-478"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-479" href="#ln-479"></a>        <span class="k">call</span> push(words, text(i:i + j - <span class="n">2</span>))
+<a class="ln" id="ln-480" href="#ln-480"></a>        i = i + j
+<a class="ln" id="ln-481" href="#ln-481"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-482" href="#ln-482"></a><span class="k">end</span> <span class="k">function</span> split_words
+<a class="ln" id="ln-483" href="#ln-483"></a>
+<a class="ln" id="ln-484" href="#ln-484"></a><span class="d">!&gt; The parts of `text` between the characters `sep`, including empty ones.</span>
+<a class="ln" id="ln-485" href="#ln-485"></a><span class="k">function</span> split_on(text, sep) <span class="k">result</span>(parts)
+<a class="ln" id="ln-486" href="#ln-486"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-487" href="#ln-487"></a>    <span class="k">character</span>, <span class="k">intent</span>(in) :: sep            <span class="d">!! the separator</span>
+<a class="ln" id="ln-488" href="#ln-488"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: parts(:)
+<a class="ln" id="ln-489" href="#ln-489"></a>    <span class="k">integer</span> :: i, j
+<a class="ln" id="ln-490" href="#ln-490"></a>
+<a class="ln" id="ln-491" href="#ln-491"></a>    <span class="k">allocate</span> (parts(<span class="n">0</span>))
+<a class="ln" id="ln-492" href="#ln-492"></a>    i = <span class="n">1</span>
+<a class="ln" id="ln-493" href="#ln-493"></a>    <span class="k">do</span>
+<a class="ln" id="ln-494" href="#ln-494"></a>        j = <span class="k">index</span>(text(i:), sep)
+<a class="ln" id="ln-495" href="#ln-495"></a>        <span class="k">if</span> (j == <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-496" href="#ln-496"></a>            <span class="k">call</span> push(parts, text(i:))
+<a class="ln" id="ln-497" href="#ln-497"></a>            <span class="k">exit</span>
+<a class="ln" id="ln-498" href="#ln-498"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-499" href="#ln-499"></a>        <span class="k">call</span> push(parts, text(i:i + j - <span class="n">2</span>))
+<a class="ln" id="ln-500" href="#ln-500"></a>        i = i + j
+<a class="ln" id="ln-501" href="#ln-501"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-502" href="#ln-502"></a><span class="k">end</span> <span class="k">function</span> split_on
+<a class="ln" id="ln-503" href="#ln-503"></a>
+<a class="ln" id="ln-504" href="#ln-504"></a><span class="d">!&gt; Length of the result of [[join]].</span>
+<a class="ln" id="ln-505" href="#ln-505"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> joined_length(list, sep)
+<a class="ln" id="ln-506" href="#ln-506"></a>    <span class="k">type</span>(string_t), <span class="k">intent</span>(in) :: list(:)   <span class="d">!! the strings</span>
+<a class="ln" id="ln-507" href="#ln-507"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: sep     <span class="d">!! the separator</span>
+<a class="ln" id="ln-508" href="#ln-508"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-509" href="#ln-509"></a>
+<a class="ln" id="ln-510" href="#ln-510"></a>    joined_length = <span class="k">len</span>(sep)*<span class="k">max</span>(<span class="n">0</span>, <span class="k">size</span>(list) - <span class="n">1</span>)
+<a class="ln" id="ln-511" href="#ln-511"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(list)
+<a class="ln" id="ln-512" href="#ln-512"></a>        joined_length = joined_length + <span class="k">len</span>(list(k)%s)
+<a class="ln" id="ln-513" href="#ln-513"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-514" href="#ln-514"></a><span class="k">end</span> <span class="k">function</span> joined_length
+<a class="ln" id="ln-515" href="#ln-515"></a>
+<a class="ln" id="ln-516" href="#ln-516"></a><span class="d">!&gt; The strings of `list` with `sep` between them.</span>
+<a class="ln" id="ln-517" href="#ln-517"></a><span class="k">pure</span> <span class="k">function</span> join(list, sep) <span class="k">result</span>(text)
+<a class="ln" id="ln-518" href="#ln-518"></a>    <span class="k">type</span>(string_t), <span class="k">intent</span>(in) :: list(:)   <span class="d">!! the strings</span>
+<a class="ln" id="ln-519" href="#ln-519"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: sep     <span class="d">!! the separator</span>
+<a class="ln" id="ln-520" href="#ln-520"></a>    <span class="k">character</span>(<span class="k">len</span>=joined_length(list, sep)) :: text
+<a class="ln" id="ln-521" href="#ln-521"></a>    <span class="k">integer</span> :: k, n
+<a class="ln" id="ln-522" href="#ln-522"></a>
+<a class="ln" id="ln-523" href="#ln-523"></a>    n = <span class="n">0</span>
+<a class="ln" id="ln-524" href="#ln-524"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(list)
+<a class="ln" id="ln-525" href="#ln-525"></a>        <span class="k">if</span> (k &gt; <span class="n">1</span>) <span class="k">then</span>
+<a class="ln" id="ln-526" href="#ln-526"></a>            text(n + <span class="n">1</span>:n + <span class="k">len</span>(sep)) = sep
+<a class="ln" id="ln-527" href="#ln-527"></a>            n = n + <span class="k">len</span>(sep)
+<a class="ln" id="ln-528" href="#ln-528"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-529" href="#ln-529"></a>        text(n + <span class="n">1</span>:n + <span class="k">len</span>(list(k)%s)) = list(k)%s
+<a class="ln" id="ln-530" href="#ln-530"></a>        n = n + <span class="k">len</span>(list(k)%s)
+<a class="ln" id="ln-531" href="#ln-531"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-532" href="#ln-532"></a><span class="k">end</span> <span class="k">function</span> join
+<a class="ln" id="ln-533" href="#ln-533"></a>
+<a class="ln" id="ln-534" href="#ln-534"></a><span class="d">!&gt; Sort `list` by byte value, removing duplicates.</span>
+<a class="ln" id="ln-535" href="#ln-535"></a><span class="k">subroutine</span> sort_strings(list)
+<a class="ln" id="ln-536" href="#ln-536"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span>, <span class="k">intent</span>(inout) :: list(:)   <span class="d">!! the list</span>
+<a class="ln" id="ln-537" href="#ln-537"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: out(:)
+<a class="ln" id="ln-538" href="#ln-538"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: t
+<a class="ln" id="ln-539" href="#ln-539"></a>    <span class="k">integer</span> :: i, j
+<a class="ln" id="ln-540" href="#ln-540"></a>
+<a class="ln" id="ln-541" href="#ln-541"></a>    <span class="k">do</span> i = <span class="n">2</span>, <span class="k">size</span>(list)
+<a class="ln" id="ln-542" href="#ln-542"></a>        <span class="k">call</span> <span class="k">move_alloc</span>(list(i)%s, t)
+<a class="ln" id="ln-543" href="#ln-543"></a>        j = i - <span class="n">1</span>
+<a class="ln" id="ln-544" href="#ln-544"></a>        <span class="k">do</span> <span class="k">while</span> (j &gt;= <span class="n">1</span>)
+<a class="ln" id="ln-545" href="#ln-545"></a>            <span class="k">if</span> (<span class="k">.not.</span> <span class="k">llt</span>(t, list(j)%s)) <span class="k">exit</span>
+<a class="ln" id="ln-546" href="#ln-546"></a>            <span class="k">call</span> <span class="k">move_alloc</span>(list(j)%s, list(j + <span class="n">1</span>)%s)
+<a class="ln" id="ln-547" href="#ln-547"></a>            j = j - <span class="n">1</span>
+<a class="ln" id="ln-548" href="#ln-548"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-549" href="#ln-549"></a>        <span class="k">call</span> <span class="k">move_alloc</span>(t, list(j + <span class="n">1</span>)%s)
+<a class="ln" id="ln-550" href="#ln-550"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-551" href="#ln-551"></a>    <span class="k">allocate</span> (out(<span class="n">0</span>))
+<a class="ln" id="ln-552" href="#ln-552"></a>    <span class="k">do</span> i = <span class="n">1</span>, <span class="k">size</span>(list)
+<a class="ln" id="ln-553" href="#ln-553"></a>        <span class="k">if</span> (i &gt; <span class="n">1</span>) <span class="k">then</span>
+<a class="ln" id="ln-554" href="#ln-554"></a>            <span class="k">if</span> (list(i)%s == list(i - <span class="n">1</span>)%s) <span class="k">cycle</span>
+<a class="ln" id="ln-555" href="#ln-555"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-556" href="#ln-556"></a>        <span class="k">call</span> push(out, list(i)%s)
+<a class="ln" id="ln-557" href="#ln-557"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-558" href="#ln-558"></a>    <span class="k">call</span> <span class="k">move_alloc</span>(out, list)
+<a class="ln" id="ln-559" href="#ln-559"></a><span class="k">end</span> <span class="k">subroutine</span> sort_strings
+<a class="ln" id="ln-560" href="#ln-560"></a>
+<a class="ln" id="ln-561" href="#ln-561"></a><span class="d">!&gt; Read `true` or `false`, in any case.</span>
+<a class="ln" id="ln-562" href="#ln-562"></a><span class="k">subroutine</span> parse_bool(text, <span class="k">value</span>, ok)
+<a class="ln" id="ln-563" href="#ln-563"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-564" href="#ln-564"></a>    <span class="k">logical</span>, <span class="k">intent</span>(out) :: <span class="k">value</span>           <span class="d">!! the value</span>
+<a class="ln" id="ln-565" href="#ln-565"></a>    <span class="k">logical</span>, <span class="k">intent</span>(out) :: ok              <span class="d">!! false if `text` is neither</span>
+<a class="ln" id="ln-566" href="#ln-566"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: low
+<a class="ln" id="ln-567" href="#ln-567"></a>
+<a class="ln" id="ln-568" href="#ln-568"></a>    low = lowercase(text)
+<a class="ln" id="ln-569" href="#ln-569"></a>    ok = low == <span class="s">'true'</span> <span class="k">.or.</span> low == <span class="s">'false'</span>
+<a class="ln" id="ln-570" href="#ln-570"></a>    <span class="k">value</span> = low == <span class="s">'true'</span>
+<a class="ln" id="ln-571" href="#ln-571"></a><span class="k">end</span> <span class="k">subroutine</span> parse_bool
+<a class="ln" id="ln-572" href="#ln-572"></a>
+<a class="ln" id="ln-573" href="#ln-573"></a><span class="d">!&gt; Read a decimal integer.</span>
+<a class="ln" id="ln-574" href="#ln-574"></a><span class="k">subroutine</span> parse_int(text, <span class="k">value</span>, ok)
+<a class="ln" id="ln-575" href="#ln-575"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-576" href="#ln-576"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">value</span>           <span class="d">!! the value</span>
+<a class="ln" id="ln-577" href="#ln-577"></a>    <span class="k">logical</span>, <span class="k">intent</span>(out) :: ok              <span class="d">!! false if `text` is not an integer</span>
+<a class="ln" id="ln-578" href="#ln-578"></a>    <span class="k">integer</span> :: ios
+<a class="ln" id="ln-579" href="#ln-579"></a>
+<a class="ln" id="ln-580" href="#ln-580"></a>    ok = <span class="k">verify</span>(strip(text), <span class="s">'+-0123456789'</span>) == <span class="n">0</span> <span class="k">.and.</span> <span class="k">len</span>(strip(text)) &gt; <span class="n">0</span>
+<a class="ln" id="ln-581" href="#ln-581"></a>    <span class="k">value</span> = <span class="n">0</span>
+<a class="ln" id="ln-582" href="#ln-582"></a>    <span class="k">if</span> (<span class="k">.not.</span> ok) <span class="k">return</span>
+<a class="ln" id="ln-583" href="#ln-583"></a>    <span class="k">read</span> (text, *, iostat=ios) <span class="k">value</span>
+<a class="ln" id="ln-584" href="#ln-584"></a>    ok = ios == <span class="n">0</span>
+<a class="ln" id="ln-585" href="#ln-585"></a><span class="k">end</span> <span class="k">subroutine</span> parse_int
+<a class="ln" id="ln-586" href="#ln-586"></a>
+<a class="ln" id="ln-587" href="#ln-587"></a><span class="d">!&gt; `path` with `$NAME` and `${NAME}` replaced by environment variables. Unset variables are left</span>
+<a class="ln" id="ln-588" href="#ln-588"></a><span class="d">!&gt; as written.</span>
+<a class="ln" id="ln-589" href="#ln-589"></a><span class="k">function</span> expand_vars(path) <span class="k">result</span>(out)
+<a class="ln" id="ln-590" href="#ln-590"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the text</span>
+<a class="ln" id="ln-591" href="#ln-591"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: out, name, <span class="k">value</span>
+<a class="ln" id="ln-592" href="#ln-592"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: NAME_CHARS = <span class="s">'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'</span>
+<a class="ln" id="ln-593" href="#ln-593"></a>    <span class="k">integer</span> :: i, j, n, <span class="k">stat</span>
+<a class="ln" id="ln-594" href="#ln-594"></a>    <span class="k">logical</span> :: braced
+<a class="ln" id="ln-595" href="#ln-595"></a>
+<a class="ln" id="ln-596" href="#ln-596"></a>    out = <span class="s">''</span>
+<a class="ln" id="ln-597" href="#ln-597"></a>    i = <span class="n">1</span>
+<a class="ln" id="ln-598" href="#ln-598"></a>    <span class="k">do</span> <span class="k">while</span> (i &lt;= <span class="k">len</span>(path))
+<a class="ln" id="ln-599" href="#ln-599"></a>        <span class="k">if</span> (path(i:i) /= <span class="s">'$'</span>) <span class="k">then</span>
+<a class="ln" id="ln-600" href="#ln-600"></a>            out = out//path(i:i)
+<a class="ln" id="ln-601" href="#ln-601"></a>            i = i + <span class="n">1</span>
+<a class="ln" id="ln-602" href="#ln-602"></a>            <span class="k">cycle</span>
+<a class="ln" id="ln-603" href="#ln-603"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-604" href="#ln-604"></a>        braced = <span class="k">.false.</span>
+<a class="ln" id="ln-605" href="#ln-605"></a>        <span class="k">if</span> (i &lt; <span class="k">len</span>(path)) braced = path(i + <span class="n">1</span>:i + <span class="n">1</span>) == <span class="s">'{'</span>
+<a class="ln" id="ln-606" href="#ln-606"></a>        <span class="k">if</span> (braced) <span class="k">then</span>
+<a class="ln" id="ln-607" href="#ln-607"></a>            j = <span class="k">index</span>(path(i + <span class="n">2</span>:), <span class="s">'}'</span>)
+<a class="ln" id="ln-608" href="#ln-608"></a>            <span class="k">if</span> (j &gt; <span class="n">0</span>) j = i + <span class="n">1</span> + j
+<a class="ln" id="ln-609" href="#ln-609"></a>        <span class="k">else</span>
+<a class="ln" id="ln-610" href="#ln-610"></a>            j = <span class="k">verify</span>(path(i + <span class="n">1</span>:), NAME_CHARS)
+<a class="ln" id="ln-611" href="#ln-611"></a>            j = <span class="k">merge</span>(<span class="k">len</span>(path), i + j - <span class="n">1</span>, j == <span class="n">0</span>)
+<a class="ln" id="ln-612" href="#ln-612"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-613" href="#ln-613"></a>        <span class="k">if</span> (j == <span class="n">0</span> <span class="k">.or.</span> j == i) <span class="k">then</span>
+<a class="ln" id="ln-614" href="#ln-614"></a>            out = out//<span class="s">'$'</span>
+<a class="ln" id="ln-615" href="#ln-615"></a>            i = i + <span class="n">1</span>
+<a class="ln" id="ln-616" href="#ln-616"></a>            <span class="k">cycle</span>
+<a class="ln" id="ln-617" href="#ln-617"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-618" href="#ln-618"></a>        <span class="k">if</span> (braced) <span class="k">then</span>
+<a class="ln" id="ln-619" href="#ln-619"></a>            name = path(i + <span class="n">2</span>:j - <span class="n">1</span>)
+<a class="ln" id="ln-620" href="#ln-620"></a>        <span class="k">else</span>
+<a class="ln" id="ln-621" href="#ln-621"></a>            name = path(i + <span class="n">1</span>:j)
+<a class="ln" id="ln-622" href="#ln-622"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-623" href="#ln-623"></a>        <span class="k">call</span> <span class="k">get_environment_variable</span>(name, length=n, status=<span class="k">stat</span>)
+<a class="ln" id="ln-624" href="#ln-624"></a>        <span class="k">if</span> (<span class="k">stat</span> == <span class="n">0</span>) <span class="k">then</span>
+<a class="ln" id="ln-625" href="#ln-625"></a>            <span class="k">allocate</span> (<span class="k">character</span>(<span class="k">len</span>=n) :: <span class="k">value</span>)
+<a class="ln" id="ln-626" href="#ln-626"></a>            <span class="k">call</span> <span class="k">get_environment_variable</span>(name, <span class="k">value</span>)
+<a class="ln" id="ln-627" href="#ln-627"></a>            out = out//<span class="k">value</span>
+<a class="ln" id="ln-628" href="#ln-628"></a>            <span class="k">deallocate</span> (<span class="k">value</span>)
+<a class="ln" id="ln-629" href="#ln-629"></a>        <span class="k">else</span>
+<a class="ln" id="ln-630" href="#ln-630"></a>            out = out//path(i:j)
+<a class="ln" id="ln-631" href="#ln-631"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-632" href="#ln-632"></a>        i = j + <span class="n">1</span>
+<a class="ln" id="ln-633" href="#ln-633"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-634" href="#ln-634"></a><span class="k">end</span> <span class="k">function</span> expand_vars
+<a class="ln" id="ln-635" href="#ln-635"></a>
+<a class="ln" id="ln-636" href="#ln-636"></a><span class="d">!&gt; The absolute form of `path` relative to directory `base`, with variables expanded and `.` and `..`</span>
+<a class="ln" id="ln-637" href="#ln-637"></a><span class="d">!&gt; removed, and with `/` as the separator on paths with a drive letter. Links are left as they are, and</span>
+<a class="ln" id="ln-638" href="#ln-638"></a><span class="d">!&gt; the path does not have to exist.</span>
+<a class="ln" id="ln-639" href="#ln-639"></a><span class="k">function</span> resolve_path(base, path) <span class="k">result</span>(out)
+<a class="ln" id="ln-640" href="#ln-640"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: base    <span class="d">!! directory for relative paths</span>
+<a class="ln" id="ln-641" href="#ln-641"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the path</span>
+<a class="ln" id="ln-642" href="#ln-642"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: out, head
+<a class="ln" id="ln-643" href="#ln-643"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-644" href="#ln-644"></a>
+<a class="ln" id="ln-645" href="#ln-645"></a>    head = expand_vars(path)
+<a class="ln" id="ln-646" href="#ln-646"></a>    <span class="k">if</span> (<span class="k">.not.</span> has_root(head)) head = absolute_path(join_path(base, head))
+<a class="ln" id="ln-647" href="#ln-647"></a>    <span class="k">if</span> (has_drive(head)) <span class="k">then</span>
+<a class="ln" id="ln-648" href="#ln-648"></a>        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(head)
+<a class="ln" id="ln-649" href="#ln-649"></a>            <span class="k">if</span> (head(k:k) == <span class="s">'\'</span>) head(k:k) = <span class="s">'/'</span>
+<a class="ln" id="ln-650" href="#ln-650"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-651" href="#ln-651"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-652" href="#ln-652"></a>    out = lexical_clean(head)
+<a class="ln" id="ln-653" href="#ln-653"></a><span class="k">end</span> <span class="k">function</span> resolve_path
+<a class="ln" id="ln-654" href="#ln-654"></a>
+<a class="ln" id="ln-655" href="#ln-655"></a><span class="d">!&gt; True if `path` starts with a drive letter, as in `C:`.</span>
+<a class="ln" id="ln-656" href="#ln-656"></a><span class="k">pure</span> <span class="k">logical</span> <span class="k">function</span> has_drive(path)
+<a class="ln" id="ln-657" href="#ln-657"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the path</span>
+<a class="ln" id="ln-658" href="#ln-658"></a>
+<a class="ln" id="ln-659" href="#ln-659"></a>    has_drive = <span class="k">.false.</span>
+<a class="ln" id="ln-660" href="#ln-660"></a>    <span class="k">if</span> (<span class="k">len</span>(path) &lt; <span class="n">2</span>) <span class="k">return</span>
+<a class="ln" id="ln-661" href="#ln-661"></a>    has_drive = path(<span class="n">2</span>:<span class="n">2</span>) == <span class="s">':'</span> <span class="k">.and.</span> <span class="k">verify</span>(path(<span class="n">1</span>:<span class="n">1</span>), <span class="s">'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'</span>) == <span class="n">0</span>
+<a class="ln" id="ln-662" href="#ln-662"></a><span class="k">end</span> <span class="k">function</span> has_drive
+<a class="ln" id="ln-663" href="#ln-663"></a>
+<a class="ln" id="ln-664" href="#ln-664"></a><span class="d">!&gt; True if `path` is absolute.</span>
+<a class="ln" id="ln-665" href="#ln-665"></a><span class="k">pure</span> <span class="k">logical</span> <span class="k">function</span> has_root(path)
+<a class="ln" id="ln-666" href="#ln-666"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the path</span>
+<a class="ln" id="ln-667" href="#ln-667"></a>
+<a class="ln" id="ln-668" href="#ln-668"></a>    has_root = has_drive(path)
+<a class="ln" id="ln-669" href="#ln-669"></a>    <span class="k">if</span> (<span class="k">len</span>(path) &gt; <span class="n">0</span>) has_root = has_root <span class="k">.or.</span> path(<span class="n">1</span>:<span class="n">1</span>) == <span class="s">'/'</span>
+<a class="ln" id="ln-670" href="#ln-670"></a><span class="k">end</span> <span class="k">function</span> has_root
+<a class="ln" id="ln-671" href="#ln-671"></a>
+<a class="ln" id="ln-672" href="#ln-672"></a><span class="d">!&gt; Remove empty, `.` and `..` components from absolute `path`.</span>
+<a class="ln" id="ln-673" href="#ln-673"></a><span class="k">function</span> lexical_clean(path) <span class="k">result</span>(out)
+<a class="ln" id="ln-674" href="#ln-674"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the path</span>
+<a class="ln" id="ln-675" href="#ln-675"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: out
+<a class="ln" id="ln-676" href="#ln-676"></a>    <span class="k">type</span>(string_t), <span class="k">allocatable</span> :: parts(:), kept(:)
+<a class="ln" id="ln-677" href="#ln-677"></a>    <span class="k">integer</span> :: k, n, first
+<a class="ln" id="ln-678" href="#ln-678"></a>
+<a class="ln" id="ln-679" href="#ln-679"></a>    first = <span class="k">merge</span>(<span class="n">3</span>, <span class="n">1</span>, has_drive(path))
+<a class="ln" id="ln-680" href="#ln-680"></a>    parts = split_on(path(first:), <span class="s">'/'</span>)
+<a class="ln" id="ln-681" href="#ln-681"></a>    <span class="k">allocate</span> (kept(<span class="k">size</span>(parts)))
+<a class="ln" id="ln-682" href="#ln-682"></a>    n = <span class="n">0</span>
+<a class="ln" id="ln-683" href="#ln-683"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(parts)
+<a class="ln" id="ln-684" href="#ln-684"></a>        <span class="k">if</span> (parts(k)%s == <span class="s">''</span> <span class="k">.or.</span> parts(k)%s == <span class="s">'.'</span>) <span class="k">cycle</span>
+<a class="ln" id="ln-685" href="#ln-685"></a>        <span class="k">if</span> (parts(k)%s == <span class="s">'..'</span>) <span class="k">then</span>
+<a class="ln" id="ln-686" href="#ln-686"></a>            n = <span class="k">max</span>(<span class="n">0</span>, n - <span class="n">1</span>)
+<a class="ln" id="ln-687" href="#ln-687"></a>            <span class="k">cycle</span>
+<a class="ln" id="ln-688" href="#ln-688"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-689" href="#ln-689"></a>        n = n + <span class="n">1</span>
+<a class="ln" id="ln-690" href="#ln-690"></a>        kept(n)%s = parts(k)%s
+<a class="ln" id="ln-691" href="#ln-691"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-692" href="#ln-692"></a>    out = path(:first - <span class="n">1</span>)//<span class="s">'/'</span>//join(kept(<span class="n">1</span>:n), <span class="s">'/'</span>)
+<a class="ln" id="ln-693" href="#ln-693"></a><span class="k">end</span> <span class="k">function</span> lexical_clean
+<a class="ln" id="ln-694" href="#ln-694"></a>
+<a class="ln" id="ln-695" href="#ln-695"></a><span class="d">!&gt; The current local time in a `strftime` format.</span>
+<a class="ln" id="ln-696" href="#ln-696"></a><span class="k">function</span> strftime(<span class="k">format</span>) <span class="k">result</span>(out)
+<a class="ln" id="ln-697" href="#ln-697"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: <span class="k">format</span>  <span class="d">!! the format</span>
+<a class="ln" id="ln-698" href="#ln-698"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: out
+<a class="ln" id="ln-699" href="#ln-699"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: MONTHS(<span class="n">12</span>) = [<span class="k">character</span>(<span class="k">len</span>=<span class="n">9</span>) :: <span class="s">'January'</span>, <span class="s">'February'</span>, <span class="s">'March'</span>, <span class="s">'April'</span>, <span class="s">'May'</span>, <span class="s">'June'</span>, &amp;
+<a class="ln" id="ln-700" href="#ln-700"></a>                                                 <span class="s">'July'</span>, <span class="s">'August'</span>, <span class="s">'September'</span>, <span class="s">'October'</span>, <span class="s">'November'</span>, <span class="s">'December'</span>]
+<a class="ln" id="ln-701" href="#ln-701"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: DAYS(<span class="n">0</span>:<span class="n">6</span>) = [<span class="k">character</span>(<span class="k">len</span>=<span class="n">9</span>) :: <span class="s">'Sunday'</span>, <span class="s">'Monday'</span>, <span class="s">'Tuesday'</span>, <span class="s">'Wednesday'</span>, <span class="s">'Thursday'</span>, &amp;
+<a class="ln" id="ln-702" href="#ln-702"></a>                                                <span class="s">'Friday'</span>, <span class="s">'Saturday'</span>]
+<a class="ln" id="ln-703" href="#ln-703"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="n">32</span>) :: buf
+<a class="ln" id="ln-704" href="#ln-704"></a>    <span class="k">integer</span> :: t(<span class="n">8</span>), i, off, yday, wday
+<a class="ln" id="ln-705" href="#ln-705"></a>    <span class="k">character</span> :: c
+<a class="ln" id="ln-706" href="#ln-706"></a>
+<a class="ln" id="ln-707" href="#ln-707"></a>    <span class="k">call</span> <span class="k">date_and_time</span>(values=t)
+<a class="ln" id="ln-708" href="#ln-708"></a>    yday = day_of_year(t(<span class="n">1</span>), t(<span class="n">2</span>), t(<span class="n">3</span>))
+<a class="ln" id="ln-709" href="#ln-709"></a>    wday = weekday(t(<span class="n">1</span>), t(<span class="n">2</span>), t(<span class="n">3</span>))
+<a class="ln" id="ln-710" href="#ln-710"></a>    out = <span class="s">''</span>
+<a class="ln" id="ln-711" href="#ln-711"></a>    i = <span class="n">1</span>
+<a class="ln" id="ln-712" href="#ln-712"></a>    <span class="k">do</span> <span class="k">while</span> (i &lt;= <span class="k">len</span>(<span class="k">format</span>))
+<a class="ln" id="ln-713" href="#ln-713"></a>        c = <span class="k">format</span>(i:i)
+<a class="ln" id="ln-714" href="#ln-714"></a>        <span class="k">if</span> (c /= <span class="s">'%'</span> <span class="k">.or.</span> i == <span class="k">len</span>(<span class="k">format</span>)) <span class="k">then</span>
+<a class="ln" id="ln-715" href="#ln-715"></a>            out = out//c
+<a class="ln" id="ln-716" href="#ln-716"></a>            i = i + <span class="n">1</span>
+<a class="ln" id="ln-717" href="#ln-717"></a>            <span class="k">cycle</span>
+<a class="ln" id="ln-718" href="#ln-718"></a>        <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-719" href="#ln-719"></a>        i = i + <span class="n">1</span>
+<a class="ln" id="ln-720" href="#ln-720"></a>        c = <span class="k">format</span>(i:i)
+<a class="ln" id="ln-721" href="#ln-721"></a>        i = i + <span class="n">1</span>
+<a class="ln" id="ln-722" href="#ln-722"></a>        <span class="k">select</span> <span class="k">case</span> (c)
+<a class="ln" id="ln-723" href="#ln-723"></a>        <span class="k">case</span> (<span class="s">'Y'</span>); <span class="k">write</span> (buf, <span class="s">'(i4.4)'</span>) t(<span class="n">1</span>)
+<a class="ln" id="ln-724" href="#ln-724"></a>        <span class="k">case</span> (<span class="s">'y'</span>); <span class="k">write</span> (buf, <span class="s">'(i2.2)'</span>) <span class="k">mod</span>(t(<span class="n">1</span>), <span class="n">100</span>)
+<a class="ln" id="ln-725" href="#ln-725"></a>        <span class="k">case</span> (<span class="s">'m'</span>); <span class="k">write</span> (buf, <span class="s">'(i2.2)'</span>) t(<span class="n">2</span>)
+<a class="ln" id="ln-726" href="#ln-726"></a>        <span class="k">case</span> (<span class="s">'d'</span>); <span class="k">write</span> (buf, <span class="s">'(i2.2)'</span>) t(<span class="n">3</span>)
+<a class="ln" id="ln-727" href="#ln-727"></a>        <span class="k">case</span> (<span class="s">'H'</span>); <span class="k">write</span> (buf, <span class="s">'(i2.2)'</span>) t(<span class="n">5</span>)
+<a class="ln" id="ln-728" href="#ln-728"></a>        <span class="k">case</span> (<span class="s">'I'</span>); <span class="k">write</span> (buf, <span class="s">'(i2.2)'</span>) <span class="k">merge</span>(<span class="n">12</span>, <span class="k">mod</span>(t(<span class="n">5</span>), <span class="n">12</span>), <span class="k">mod</span>(t(<span class="n">5</span>), <span class="n">12</span>) == <span class="n">0</span>)
+<a class="ln" id="ln-729" href="#ln-729"></a>        <span class="k">case</span> (<span class="s">'M'</span>); <span class="k">write</span> (buf, <span class="s">'(i2.2)'</span>) t(<span class="n">6</span>)
+<a class="ln" id="ln-730" href="#ln-730"></a>        <span class="k">case</span> (<span class="s">'S'</span>); <span class="k">write</span> (buf, <span class="s">'(i2.2)'</span>) t(<span class="n">7</span>)
+<a class="ln" id="ln-731" href="#ln-731"></a>        <span class="k">case</span> (<span class="s">'f'</span>); <span class="k">write</span> (buf, <span class="s">'(i6.6)'</span>) t(<span class="n">8</span>)*<span class="n">1000</span>
+<a class="ln" id="ln-732" href="#ln-732"></a>        <span class="k">case</span> (<span class="s">'j'</span>); <span class="k">write</span> (buf, <span class="s">'(i3.3)'</span>) yday
+<a class="ln" id="ln-733" href="#ln-733"></a>        <span class="k">case</span> (<span class="s">'p'</span>); buf = <span class="k">merge</span>(<span class="s">'AM'</span>, <span class="s">'PM'</span>, t(<span class="n">5</span>) &lt; <span class="n">12</span>)
+<a class="ln" id="ln-734" href="#ln-734"></a>        <span class="k">case</span> (<span class="s">'B'</span>); buf = MONTHS(t(<span class="n">2</span>))
+<a class="ln" id="ln-735" href="#ln-735"></a>        <span class="k">case</span> (<span class="s">'b'</span>); buf = MONTHS(t(<span class="n">2</span>)) (<span class="n">1</span>:<span class="n">3</span>)
+<a class="ln" id="ln-736" href="#ln-736"></a>        <span class="k">case</span> (<span class="s">'A'</span>); buf = DAYS(wday)
+<a class="ln" id="ln-737" href="#ln-737"></a>        <span class="k">case</span> (<span class="s">'a'</span>); buf = DAYS(wday) (<span class="n">1</span>:<span class="n">3</span>)
+<a class="ln" id="ln-738" href="#ln-738"></a>        <span class="k">case</span> (<span class="s">'z'</span>)
+<a class="ln" id="ln-739" href="#ln-739"></a>            off = <span class="k">abs</span>(t(<span class="n">4</span>))
+<a class="ln" id="ln-740" href="#ln-740"></a>            <span class="k">write</span> (buf, <span class="s">'(a,i2.2,i2.2)'</span>) <span class="k">merge</span>(<span class="s">'+'</span>, <span class="s">'-'</span>, t(<span class="n">4</span>) &gt;= <span class="n">0</span>), off/<span class="n">60</span>, <span class="k">mod</span>(off, <span class="n">60</span>)
+<a class="ln" id="ln-741" href="#ln-741"></a>        <span class="k">case</span> (<span class="s">'%'</span>); buf = <span class="s">'%'</span>
+<a class="ln" id="ln-742" href="#ln-742"></a>        <span class="k">case</span> default; buf = <span class="s">'%'</span>//c
+<a class="ln" id="ln-743" href="#ln-743"></a>        <span class="k">end</span> <span class="k">select</span>
+<a class="ln" id="ln-744" href="#ln-744"></a>        out = out//<span class="k">trim</span>(buf)
+<a class="ln" id="ln-745" href="#ln-745"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-746" href="#ln-746"></a><span class="k">end</span> <span class="k">function</span> strftime
+<a class="ln" id="ln-747" href="#ln-747"></a>
+<a class="ln" id="ln-748" href="#ln-748"></a><span class="d">!&gt; Day of the year of a date, from 1.</span>
+<a class="ln" id="ln-749" href="#ln-749"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> day_of_year(y, m, d)
+<a class="ln" id="ln-750" href="#ln-750"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: y    <span class="d">!! the year</span>
+<a class="ln" id="ln-751" href="#ln-751"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: m    <span class="d">!! the month, from 1</span>
+<a class="ln" id="ln-752" href="#ln-752"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: d    <span class="d">!! the day of the month</span>
+<a class="ln" id="ln-753" href="#ln-753"></a>    <span class="k">integer</span>, <span class="k">parameter</span> :: BEFORE(<span class="n">12</span>) = [<span class="n">0</span>, <span class="n">31</span>, <span class="n">59</span>, <span class="n">90</span>, <span class="n">120</span>, <span class="n">151</span>, <span class="n">181</span>, <span class="n">212</span>, <span class="n">243</span>, <span class="n">273</span>, <span class="n">304</span>, <span class="n">334</span>]
+<a class="ln" id="ln-754" href="#ln-754"></a>    <span class="k">logical</span> :: leap
+<a class="ln" id="ln-755" href="#ln-755"></a>    leap = <span class="k">mod</span>(y, <span class="n">4</span>) == <span class="n">0</span> <span class="k">.and.</span> (<span class="k">mod</span>(y, <span class="n">100</span>) /= <span class="n">0</span> <span class="k">.or.</span> <span class="k">mod</span>(y, <span class="n">400</span>) == <span class="n">0</span>)
+<a class="ln" id="ln-756" href="#ln-756"></a>    day_of_year = BEFORE(m) + d + <span class="k">merge</span>(<span class="n">1</span>, <span class="n">0</span>, leap <span class="k">.and.</span> m &gt; <span class="n">2</span>)
+<a class="ln" id="ln-757" href="#ln-757"></a><span class="k">end</span> <span class="k">function</span> day_of_year
+<a class="ln" id="ln-758" href="#ln-758"></a>
+<a class="ln" id="ln-759" href="#ln-759"></a><span class="d">!&gt; Day of the week of a date: 0 for Sunday.</span>
+<a class="ln" id="ln-760" href="#ln-760"></a><span class="k">pure</span> <span class="k">integer</span> <span class="k">function</span> weekday(y, m, d)
+<a class="ln" id="ln-761" href="#ln-761"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: y    <span class="d">!! the year</span>
+<a class="ln" id="ln-762" href="#ln-762"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: m    <span class="d">!! the month, from 1</span>
+<a class="ln" id="ln-763" href="#ln-763"></a>    <span class="k">integer</span>, <span class="k">intent</span>(in) :: d    <span class="d">!! the day of the month</span>
+<a class="ln" id="ln-764" href="#ln-764"></a>    <span class="k">integer</span>, <span class="k">parameter</span> :: T(<span class="n">12</span>) = [<span class="n">0</span>, <span class="n">3</span>, <span class="n">2</span>, <span class="n">5</span>, <span class="n">0</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">6</span>, <span class="n">2</span>, <span class="n">4</span>]
+<a class="ln" id="ln-765" href="#ln-765"></a>    <span class="k">integer</span> :: yy
+<a class="ln" id="ln-766" href="#ln-766"></a>    yy = <span class="k">merge</span>(y - <span class="n">1</span>, y, m &lt; <span class="n">3</span>)
+<a class="ln" id="ln-767" href="#ln-767"></a>    weekday = <span class="k">mod</span>(yy + yy/<span class="n">4</span> - yy/<span class="n">100</span> + yy/<span class="n">400</span> + T(m) + d, <span class="n">7</span>)
+<a class="ln" id="ln-768" href="#ln-768"></a><span class="k">end</span> <span class="k">function</span> weekday
+<a class="ln" id="ln-769" href="#ln-769"></a>
+<a class="ln" id="ln-770" href="#ln-770"></a><span class="k">end</span> <span class="k">module</span> fdoc_util
+<a class="ln" id="ln-771" href="#ln-771"></a></code></pre>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

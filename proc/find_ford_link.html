@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>find_ford_link &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_markdown.f90.html">fdoc_markdown.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_markdown.html">fdoc_markdown</a></div>
+<h1><span class="kind">subroutine</span>find_ford_link<span class="attr attr-private">private</span></h1>
+<div class="sig"><span class="k">subroutine</span> find_ford_link(<span class="intent attr-in" title="intent(in)">text</span>, <span class="intent attr-in" title="intent(in)">i</span>, <span class="intent attr-in" title="intent(in)">options</span>, <span class="intent attr-out" title="intent(out)">name</span>, <span class="intent attr-out" title="intent(out)">url</span>, <span class="intent attr-out" title="intent(out)">label</span>, <span class="intent attr-out" title="intent(out)">found</span>, <span class="intent attr-out" title="intent(out)">used</span>)</div>
+<div class="doc">
+<p>Find what the <code>[[name(type):child(type)]]</code> at <code>i</code> refers to. <code>used</code> is 0 if it is not such a link, and
+<code>found</code> false, after a warning, if it refers to nothing.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-text"><td class="name">text</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the text</p></td></tr>
+<tr id="variable-i"><td class="name">i</td><td class="type">integer</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>where it is</p></td></tr>
+<tr id="variable-options"><td class="name">options</td><td class="type">type(<a href="../type/markdown_options_t.html">markdown_options_t</a>)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>what rendering depends on</p></td></tr>
+<tr id="variable-name"><td class="name">name</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>the name in the link</p></td></tr>
+<tr id="variable-url"><td class="name">url</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>where it goes</p></td></tr>
+<tr id="variable-label"><td class="name">label</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>the text to show</p></td></tr>
+<tr id="variable-found"><td class="name">found</td><td class="type">logical</td><td><span class="attr attr-out">out</span></td><td class="attributes"></td><td><p>false if nothing has that name</p></td></tr>
+<tr id="variable-used"><td class="name">used</td><td class="type">integer</td><td><span class="attr attr-out">out</span></td><td class="attributes"></td><td><p>how much was used</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/remove_blanks.html">remove_blanks</a></li><li><a href="../proc/name_and_entity.html">name_and_entity</a></li><li><a href="../proc/warn.html">warn</a></li></ul>
+<div class="graph"><svg width="437pt" height="110pt"
+ viewBox="0 0 437 110" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 105.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/find_ford_link.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-61.6" width="91.7" height="21.6"/><text x="45.9" y="-46.1">find_ford_link</text></a><a href="../proc/remove_blanks.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="133.5" y="-101.6" width="102.6" height="21.6"/><text x="184.8" y="-86.1">remove_blanks</text></a><path d="M87.2,-62.6C102.9,-67.2 121.1,-72.5 137.3,-77.2"/><polygon fill="#8a93a5" points="136.3,-79.5 143.7,-79.1 137.7,-74.8"/><a href="../proc/name_and_entity.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="127.7" y="-61.6" width="114.1" height="21.6"/><text x="184.8" y="-46.1">name_and_entity</text></a><path d="M92.5,-50.8C101,-50.8 110.2,-50.8 119.2,-50.8"/><polygon fill="#8a93a5" points="118.9,-53.3 125.9,-50.8 118.9,-48.4"/><a href="../proc/warn.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="157.8" y="-21.6" width="54" height="21.6"/><text x="184.8" y="-6.1">warn</text></a><path d="M87.2,-39C107,-33.2 130.6,-26.3 149.5,-20.8"/><polygon fill="#8a93a5" points="150.1,-23.2 156.1,-18.9 148.7,-18.5"/><a href="../proc/draw.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="277.9" y="-21.6" width="54" height="21.6"/><text x="304.9" y="-6.1">draw</text></a><path d="M212.3,-10.8C229.2,-10.8 251.2,-10.8 269.4,-10.8"/><polygon fill="#8a93a5" points="268.9,-13.3 275.9,-10.8 268.9,-8.4"/><a href="../proc/bar_text.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="367.9" y="-21.6" width="61.4" height="21.6"/><text x="398.6" y="-6.1">bar_text</text></a><path d="M331.9,-10.8C340.4,-10.8 350,-10.8 359.3,-10.8"/><polygon fill="#8a93a5" points="359.1,-13.3 366.1,-10.8 359.1,-8.4"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/ford_link.html">ford_link</a></li><li><a href="../proc/portable_line.html">portable_line</a></li></ul>
+<div class="graph"><svg width="777pt" height="89pt"
+ viewBox="0 0 777 89" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 84.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/find_ford_link.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-41.6" width="91.7" height="21.6"/><text x="45.9" y="-26.1">find_ford_link</text></a><a href="../proc/portable_line.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="127.7" y="-61.6" width="88.8" height="21.6"/><text x="172.1" y="-46.1">portable_line</text></a><path d="M127.3,-43.7C118.7,-42.4 109.5,-40.9 100.5,-39.4"/><polygon fill="#8a93a5" points="101.2,-37.1 93.9,-38.4 100.4,-41.9"/><a href="../proc/ford_link.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="140.4" y="-21.6" width="63.5" height="21.6"/><text x="172.1" y="-6.1">ford_link</text></a><path d="M140.1,-15.8C128.2,-17.7 114.2,-20 100.8,-22.1"/><polygon fill="#8a93a5" points="100.5,-19.7 94,-23.2 101.3,-24.5"/><a href="../proc/markdown_to_markdown.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="403.4" y="-80.6" width="159.6" height="21.6"/><text x="483.3" y="-65.1">markdown_to_markdown</text></a><path d="M403,-75.1C358.6,-76.8 302.3,-77 252.6,-70.8 241.2,-69.4 229.2,-66.9 217.9,-64.1"/><polygon fill="#8a93a5" points="218.8,-61.8 211.4,-62.5 217.6,-66.6"/><a href="../proc/portable_heading.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="252.6" y="-61.6" width="114.9" height="21.6"/><text x="310" y="-46.1">portable_heading</text></a><path d="M403.2,-61C394.1,-60 385,-59 376.2,-58"/><polygon fill="#8a93a5" points="376.6,-55.6 369.3,-57.3 376,-60.5"/><path d="M252.2,-50.8C243.3,-50.8 234.1,-50.8 225.3,-50.8"/><polygon fill="#8a93a5" points="225.5,-48.4 218.5,-50.8 225.5,-53.3"/><a href="../proc/inline_bracket.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="262.7" y="-21.6" width="94.6" height="21.6"/><text x="310" y="-6.1">inline_bracket</text></a><path d="M262.3,-10.8C246.1,-10.8 228.1,-10.8 212.6,-10.8"/><polygon fill="#8a93a5" points="212.7,-8.4 205.7,-10.8 212.7,-13.3"/><a href="../proc/render_text.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="599.1" y="-80.6" width="80.2" height="21.6"/><text x="639.2" y="-65.1">render_text</text></a><path d="M598.9,-69.8C590.5,-69.8 581.2,-69.8 571.7,-69.8"/><polygon fill="#8a93a5" points="571.8,-67.4 564.8,-69.8 571.8,-72.3"/><a href="../proc/inline.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="456.3" y="-21.6" width="54" height="21.6"/><text x="483.3" y="-6.1">inline</text></a><path d="M455.9,-10.8C432,-10.8 396.2,-10.8 366.1,-10.8"/><polygon fill="#8a93a5" points="366.3,-8.4 359.3,-10.8 366.3,-13.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="715.2" y="-80.6" width="54" height="21.6"/><text x="742.2" y="-65.1" fill="white">...</text><path stroke-dasharray="5,2" d="M715,-69.8C706.7,-69.8 697.3,-69.8 688.1,-69.8"/><polygon fill="#8a93a5" points="688.2,-67.4 681.2,-69.8 688.2,-72.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="612.2" y="-21.6" width="54" height="21.6"/><text x="639.2" y="-6.1" fill="white">...</text><path stroke-dasharray="5,2" d="M611.7,-10.8C586.1,-10.8 547.1,-10.8 519,-10.8"/><polygon fill="#8a93a5" points="519.1,-8.4 512.1,-10.8 519.1,-13.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> find_ford_link(text, i, options, name, url, label, found, used)
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text                <span class="d">!! the text</span>
+    <span class="k">integer</span>, <span class="k">intent</span>(in) :: i                            <span class="d">!! where it is</span>
+    <span class="k">type</span>(markdown_options_t), <span class="k">intent</span>(in) :: options     <span class="d">!! what rendering depends on</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: name  <span class="d">!! the name in the link</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: url   <span class="d">!! where it goes</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: label <span class="d">!! the text to show</span>
+    <span class="k">logical</span>, <span class="k">intent</span>(out) :: found                       <span class="d">!! false if nothing has that name</span>
+    <span class="k">integer</span>, <span class="k">intent</span>(out) :: used                        <span class="d">!! how much was used</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: inner, entity, child, child_entity
+    <span class="k">integer</span> :: <span class="k">close</span>, colon
+
+    used = <span class="n">0</span>
+    found = <span class="k">.false.</span>
+    <span class="k">if</span> (<span class="k">.not.</span> <span class="k">associated</span>(options%resolver)) <span class="k">return</span>
+    <span class="k">close</span> = <span class="k">index</span>(text(i:), <span class="s">']]'</span>)
+    <span class="k">if</span> (<span class="k">close</span> &lt; <span class="n">4</span>) <span class="k">return</span>
+    inner = remove_blanks(text(i + <span class="n">2</span>:i + <span class="k">close</span> - <span class="n">2</span>))
+    <span class="k">if</span> (<span class="k">verify</span>(inner, WORD_CHARS//<span class="s">'.():'</span>) /= <span class="n">0</span>) <span class="k">return</span>
+    colon = <span class="k">index</span>(inner, <span class="s">':'</span>)
+    child = <span class="s">''</span>
+    child_entity = <span class="s">''</span>
+    <span class="k">if</span> (colon &gt; <span class="n">0</span>) <span class="k">then</span>
+        <span class="k">call</span> name_and_entity(inner(colon + <span class="n">1</span>:), child, child_entity)
+        inner = inner(:colon - <span class="n">1</span>)
+    <span class="k">end</span> <span class="k">if</span>
+    <span class="k">call</span> name_and_entity(inner, name, entity)
+    <span class="k">call</span> options%resolver(options%resolver_data, name, entity, child, child_entity, url, label, found)
+    used = <span class="k">close</span> + <span class="n">1</span>
+    <span class="k">if</span> (<span class="k">.not.</span> found) <span class="k">call</span> warn(<span class="s">'Could not substitute link '</span>//text(i:i + <span class="k">close</span>)//<span class="s">", '"</span>//name//<span class="s">"' not found"</span>)
+<span class="k">end</span> <span class="k">subroutine</span> find_ford_link</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

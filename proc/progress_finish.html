@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>progress_finish &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_progress.f90.html">fdoc_progress.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_progress.html">fdoc_progress</a></div>
+<h1><span class="kind">subroutine</span>progress_finish</h1>
+<div class="sig"><span class="k">subroutine</span> progress_finish()</div>
+<div class="doc">
+<p>Finish the stage, leaving its line.</p>
+</div>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/seconds_text.html">seconds_text</a></li><li><a href="../proc/write_line.html">write_line</a></li><li><a href="../proc/draw.html">draw</a></li></ul>
+<div class="graph"><svg width="366pt" height="110pt"
+ viewBox="0 0 366 110" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 105.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/progress_finish.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-61.6" width="102.6" height="21.6"/><text x="51.3" y="-46.1">progress_finish</text></a><a href="../proc/seconds_text.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="138.6" y="-101.6" width="91" height="21.6"/><text x="184.1" y="-86.1">seconds_text</text></a><path d="M90.8,-62.6C105.7,-67.1 122.8,-72.4 138.3,-77.1"/><polygon fill="#8a93a5" points="137.3,-79.4 144.7,-79.1 138.7,-74.7"/><a href="../proc/write_line.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="149.4" y="-21.6" width="69.3" height="21.6"/><text x="184.1" y="-6.1">write_line</text></a><path d="M90.8,-39C106.7,-34.1 125.2,-28.5 141.5,-23.5"/><polygon fill="#8a93a5" points="141.8,-26 147.8,-21.6 140.4,-21.3"/><a href="../proc/draw.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="157.1" y="-61.6" width="54" height="21.6"/><text x="184.1" y="-46.1">draw</text></a><path d="M103.2,-50.8C118.4,-50.8 134.7,-50.8 148.6,-50.8"/><polygon fill="#8a93a5" points="148.4,-53.3 155.4,-50.8 148.4,-48.4"/><a href="../proc/bar_text.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="281.1" y="-61.6" width="61.4" height="21.6"/><text x="311.8" y="-46.1">bar_text</text></a><path d="M219.1,-21.6C235.9,-27 256.1,-33.4 273.3,-38.9"/><polygon fill="#8a93a5" points="272.2,-41.1 279.6,-40.9 273.6,-36.4"/><a href="../proc/progress_line.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="265.6" y="-21.6" width="92.4" height="21.6"/><text x="311.8" y="-6.1">progress_line</text></a><path d="M219.1,-10.8C230.8,-10.8 244.2,-10.8 257,-10.8"/><polygon fill="#8a93a5" points="256.9,-13.3 263.9,-10.8 256.9,-8.4"/><path d="M211.4,-50.8C229.1,-50.8 252.7,-50.8 272.4,-50.8"/><polygon fill="#8a93a5" points="272.4,-53.3 279.4,-50.8 272.4,-48.4"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/build_graphs.html">build_graphs</a></li><li><a href="../proc/draw_graphs.html">draw_graphs</a></li><li><a href="../proc/load_project_sources.html">load_project_sources</a></li><li><a href="../proc/render_documentation.html">render_documentation</a></li><li><a href="../proc/run.html">run</a></li><li><a href="../proc/write_entity_pages.html">write_entity_pages</a></li><li><a href="../proc/write_entity_pages~2.html">write_entity_pages</a></li><li><a href="../proc/write_site.html">write_site</a></li></ul>
+<div class="graph"><svg width="712pt" height="264pt"
+ viewBox="0 0 712 264" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 260.2)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/progress_finish.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-159.6" width="102.6" height="21.6"/><text x="51.3" y="-144.1">progress_finish</text></a><a href="../proc/run.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="650.3" y="-101.6" width="54" height="21.6"/><text x="677.3" y="-86.1">run</text></a><path d="M379.4,-247.8C272.2,-252.5 236.9,-271.9 138.6,-228.8 107.7,-215.3 80.8,-186 65.6,-166.9"/><polygon fill="#8a93a5" points="67.7,-165.6 61.4,-161.5 63.8,-168.6"/><a href="../proc/render_documentation.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="138.6" y="-219.6" width="144.5" height="21.6"/><text x="210.8" y="-204.1">render_documentation</text></a><path d="M379.4,-247.8C356.1,-248.8 298.6,-234 257.5,-222.3"/><polygon fill="#8a93a5" points="258.3,-220 250.9,-220.5 257,-224.8"/><a href="../proc/load_project_sources.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="141.8" y="-179.6" width="138" height="21.6"/><text x="210.8" y="-164.1">load_project_sources</text></a><path d="M666.4,-101.9C630.9,-139.9 506.2,-262.1 381.4,-247.8"/><path d="M379.4,-247.8C329.3,-250 329.1,-208.9 283,-188.8 277.8,-186.5 272.2,-184.4 266.5,-182.5"/><polygon fill="#8a93a5" points="267.7,-180.3 260.3,-180.5 266.2,-184.9"/><a href="../proc/write_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="511.4" y="-101.6" width="69.3" height="21.6"/><text x="546.1" y="-86.1">write_site</text></a><path d="M649.9,-90.8C632.4,-90.8 609.2,-90.8 589.2,-90.8"/><polygon fill="#8a93a5" points="589.4,-88.4 582.4,-90.8 589.4,-93.3"/><a href="../proc/write_markdown_site.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="477.8" y="-41.6" width="136.5" height="21.6"/><text x="546.1" y="-26.1">write_markdown_site</text></a><path d="M652,-79.5C631.4,-69.9 601.5,-56.1 579,-45.6"/><polygon fill="#8a93a5" points="580.1,-43.4 572.7,-42.7 578,-47.8"/><path d="M165.4,-197.5C156.4,-194.9 147.1,-192 138.6,-188.8 119.4,-181.7 98.5,-172.1 82.1,-164.1"/><polygon fill="#8a93a5" points="83.6,-162.1 76.3,-161.2 81.5,-166.5"/><a href="../proc/build_graphs.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="336" y="-101.6" width="88.8" height="21.6"/><text x="380.4" y="-86.1">build_graphs</text></a><path d="M341.9,-102.1C308.2,-111.6 257.2,-124.5 211.8,-129.8"/><path d="M209.8,-129.8C177.3,-133.6 141,-138 111.5,-141.6"/><polygon fill="#8a93a5" points="111.5,-139.1 104.8,-142.4 112.1,-144"/><a href="../proc/draw_graphs.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="166" y="-101.6" width="89.6" height="21.6"/><text x="210.8" y="-86.1">draw_graphs</text></a><path d="M335.8,-90.8C314,-90.8 287.3,-90.8 264.4,-90.8"/><polygon fill="#8a93a5" points="264.6,-88.4 257.6,-90.8 264.6,-93.3"/><path d="M177.1,-102.1C165,-106.3 151.1,-111.2 138.6,-115.8 122.5,-121.7 104.9,-128.4 89.8,-134.2"/><polygon fill="#8a93a5" points="89.2,-131.8 83.6,-136.6 91,-136.4"/><path d="M141.6,-160.1C131.7,-158.9 121.6,-157.6 111.9,-156.4"/><polygon fill="#8a93a5" points="112.2,-153.9 105,-155.5 111.6,-158.8"/><a href="../proc/write_entity_pages.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="319" y="-61.6" width="122.8" height="21.6"/><text x="380.4" y="-46.1">write_entity_pages</text></a><path d="M318.9,-41.4C286.3,-38.6 245.9,-39 211.8,-50.8"/><path d="M511.3,-98.3C491.2,-102.5 465.2,-107.6 441.8,-110.8 340.2,-124.8 313.7,-117.9 211.8,-129.8"/><path d="M511.2,-90.8C488.8,-90.8 459.1,-90.8 433.7,-90.8"/><polygon fill="#8a93a5" points="433.8,-88.4 426.8,-90.8 433.8,-93.3"/><path d="M511.2,-82.5C489.3,-77.2 460.4,-70.1 435.4,-64"/><polygon fill="#8a93a5" points="436.3,-61.7 428.9,-62.4 435.1,-66.4"/><a href="../proc/write_entity_pages~2.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="319" y="-21.6" width="122.8" height="21.6"/><text x="380.4" y="-6.1">write_entity_pages</text></a><path d="M319.7,-22C287.3,-28.9 246.9,-38.6 211.8,-50.8"/><path d="M209.8,-50.8C178.7,-61.6 167.3,-54.9 138.6,-70.8 110.1,-86.5 83.2,-113.4 67.3,-131.1"/><polygon fill="#8a93a5" points="65.7,-129.2 62.9,-136.1 69.4,-132.4"/><path d="M477.6,-22.5C468.6,-21.5 459.4,-20.3 450.4,-19.2"/><polygon fill="#8a93a5" points="451,-16.8 443.7,-18.4 450.4,-21.7"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> progress_finish()
+    <span class="k">character</span>(<span class="k">len</span>=<span class="n">24</span>) :: <span class="k">time</span>
+    <span class="k">character</span>(<span class="k">len</span>=<span class="n">16</span>) :: count_text
+    <span class="k">integer</span>(int64) :: now
+
+    <span class="k">if</span> (<span class="k">.not.</span> enabled) <span class="k">return</span>
+    <span class="k">call</span> <span class="k">system_clock</span>(now)
+    <span class="k">call</span> seconds_text(now - stage_start, <span class="k">time</span>)
+    <span class="k">write</span> (count_text, <span class="s">'(i0)'</span>) total
+    <span class="k">if</span> (lines) <span class="k">then</span>
+        <span class="k">call</span> write_line(total)
+        <span class="k">write</span> (output_unit, <span class="s">'(a)'</span>) <span class="s">'[done] '</span>//<span class="k">trim</span>(label)//<span class="s">' in '</span>//<span class="k">trim</span>(<span class="k">time</span>)
+    <span class="k">else</span> <span class="k">if</span> (live) <span class="k">then</span>
+        done = total
+        <span class="k">call</span> draw()
+        <span class="k">write</span> (output_unit, <span class="s">'(a)'</span>, advance=<span class="s">'no'</span>) <span class="s">' '</span>//<span class="k">trim</span>(<span class="k">time</span>)
+        <span class="k">write</span> (output_unit, <span class="s">'(a)'</span>) <span class="s">''</span>
+    <span class="k">else</span> <span class="k">if</span> (total &gt; <span class="n">0</span>) <span class="k">then</span>
+        <span class="k">write</span> (output_unit, <span class="s">'(a)'</span>) <span class="s">'  '</span>//label//<span class="s">' '</span>//<span class="k">trim</span>(count_text)//<span class="s">' in '</span>//<span class="k">trim</span>(<span class="k">time</span>)
+    <span class="k">else</span>
+        <span class="k">write</span> (output_unit, <span class="s">'(a)'</span>) <span class="s">'  '</span>//label//<span class="s">' '</span>//<span class="k">trim</span>(<span class="k">time</span>)
+    <span class="k">end</span> <span class="k">if</span>
+    drawn = <span class="k">.false.</span>
+    <span class="k">flush</span> (output_unit)
+<span class="k">end</span> <span class="k">subroutine</span> progress_finish</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

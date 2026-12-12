@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>resolve_link &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_urls.f90.html">fdoc_urls.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_urls.html">fdoc_urls</a></div>
+<h1><span class="kind">subroutine</span>resolve_link</h1>
+<div class="sig"><span class="k">subroutine</span> resolve_link(<span class="intent attr-in" title="intent(in)">data</span>, <span class="intent attr-in" title="intent(in)">name</span>, <span class="intent attr-in" title="intent(in)">entity</span>, <span class="intent attr-in" title="intent(in)">child</span>, <span class="intent attr-in" title="intent(in)">child_entity</span>, <span class="intent attr-out" title="intent(out)">url</span>, <span class="intent attr-out" title="intent(out)">text</span>, <span class="intent attr-out" title="intent(out)">found</span>)</div>
+<div class="doc">
+<p>Find what a <code>[[name]]</code> link means: see <a href="../interface/link_resolver.html">link_resolver</a> in <a href="../module/fdoc_markdown.html">fdoc_markdown</a>.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-data"><td class="name">data</td><td class="type">class(*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>a <a href="../type/link_context_t.html">link_context_t</a></p></td></tr>
+<tr id="variable-name"><td class="name">name</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the name</p></td></tr>
+<tr id="variable-entity"><td class="name">entity</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>its class, or <code>''</code></p></td></tr>
+<tr id="variable-child"><td class="name">child</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the child's name, or <code>''</code></p></td></tr>
+<tr id="variable-child_entity"><td class="name">child_entity</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the child's class, or <code>''</code></p></td></tr>
+<tr id="variable-url"><td class="name">url</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>the link</p></td></tr>
+<tr id="variable-text"><td class="name">text</td><td class="type">character(len=:)</td><td><span class="attr attr-out">out</span></td><td class="attributes"><span class="attr attr-allocatable">allocatable</span></td><td><p>the text to show</p></td></tr>
+<tr id="variable-found"><td class="name">found</td><td class="type">logical</td><td><span class="attr attr-out">out</span></td><td class="attributes"></td><td><p>false if there is no such entity</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="https://jacobwilliams.github.io/fformat/proc/lowercase.html">lowercase</a></li><li><a href="../proc/find_child.html">find_child</a></li><li><a href="../proc/find_anywhere.html">find_anywhere</a></li><li><a href="../proc/shown_entity.html">shown_entity</a></li><li><a href="../proc/entity_url.html">entity_url</a></li><li><a href="../proc/markdown_url.html">markdown_url</a></li></ul>
+<div class="graph"><svg width="500pt" height="370pt"
+ viewBox="0 0 500 370" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 365.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/resolve_link.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-221.6" width="83" height="21.6"/><text x="41.5" y="-206.1">resolve_link</text></a><a href="https://jacobwilliams.github.io/fformat/proc/lowercase.html" fill="white" stroke="none"><rect fill="#646d7e" rx="7.2" x="396.5" y="-361.6" width="72.9" height="21.6"/><text x="433" y="-346.1">lowercase</text></a><path d="M50.1,-222.5C62.3,-240.3 88.2,-274 119,-290.8 206.2,-338.3 325,-348.7 388.2,-350.6"/><polygon fill="#8a93a5" points="387.8,-353.1 394.8,-350.8 387.9,-348.2"/><a href="../proc/find_child.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="133.9" y="-281.6" width="69.3" height="21.6"/><text x="168.5" y="-266.1">find_child</text></a><path d="M63.7,-222.5C78.9,-230.8 100,-241.9 119,-250.8 123.1,-252.7 127.3,-254.6 131.6,-256.4"/><polygon fill="#8a93a5" points="130.3,-258.5 137.7,-259 132.2,-254"/><a href="../proc/find_anywhere.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="119" y="-241.6" width="99" height="21.6"/><text x="168.5" y="-226.1">find_anywhere</text></a><path d="M83.8,-217.4C92.4,-218.8 101.6,-220.3 110.7,-221.7"/><polygon fill="#8a93a5" points="110.1,-224.1 117.4,-222.8 110.9,-219.3"/><a href="../proc/shown_entity.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="123.4" y="-201.6" width="90.3" height="21.6"/><text x="168.5" y="-186.1">shown_entity</text></a><path d="M83.8,-204.2C93.8,-202.6 104.6,-200.9 115,-199.2"/><polygon fill="#8a93a5" points="115.3,-201.6 121.8,-198.1 114.5,-196.8"/><a href="../proc/entity_url.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="134.9" y="-121.6" width="67.1" height="21.6"/><text x="168.5" y="-106.1">entity_url</text></a><path d="M56.9,-199.3C79.1,-181.5 122,-147.2 147.4,-126.9"/><polygon fill="#8a93a5" points="148.6,-129.1 152.5,-122.8 145.6,-125.2"/><a href="../proc/markdown_url.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="120.5" y="-61.6" width="96" height="21.6"/><text x="168.5" y="-46.1">markdown_url</text></a><path d="M48.4,-199.1C60,-176.6 87.4,-126.5 119,-90.8 126.7,-82.2 136.3,-73.8 144.9,-67"/><polygon fill="#8a93a5" points="146.3,-69.1 150.4,-62.9 143.3,-65.2"/><a href="../proc/matches.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="264.5" y="-281.6" width="63.5" height="21.6"/><text x="296.2" y="-266.1">matches</text></a><path d="M203.5,-270.8C219.6,-270.8 239,-270.8 255.7,-270.8"/><polygon fill="#8a93a5" points="255.7,-273.3 262.7,-270.8 255.7,-268.4"/><path d="M204.9,-242C220.9,-247.1 239.8,-253.2 256.2,-258.4"/><polygon fill="#8a93a5" points="255.2,-260.6 262.6,-260.4 256.6,-255.9"/><a href="../proc/index_find.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="259.4" y="-241.6" width="73.7" height="21.6"/><text x="296.2" y="-226.1">index_find</text></a><path d="M218.5,-230.8C229.2,-230.8 240.4,-230.8 250.9,-230.8"/><polygon fill="#8a93a5" points="250.6,-233.3 257.6,-230.8 250.6,-228.4"/><a href="../proc/page_entity.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="255.4" y="-201.6" width="81.6" height="21.6"/><text x="296.2" y="-186.1">page_entity</text></a><path d="M213.8,-190.8C224.4,-190.8 235.8,-190.8 246.6,-190.8"/><polygon fill="#8a93a5" points="246.6,-193.3 253.6,-190.8 246.6,-188.4"/><a href="../proc/object_word.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="254" y="-141.6" width="84.5" height="21.6"/><text x="296.2" y="-126.1">object_word</text></a><path d="M202.6,-116.1C215.7,-118.1 231.1,-120.6 245.5,-122.9"/><polygon fill="#8a93a5" points="245.1,-125.3 252.4,-124 245.9,-120.5"/><a href="../proc/page_name.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="254.7" y="-101.6" width="83.1" height="21.6"/><text x="296.2" y="-86.1">page_name</text></a><path d="M202.6,-105.5C215.9,-103.4 231.7,-100.9 246.3,-98.6"/><polygon fill="#8a93a5" points="246.3,-101.1 252.9,-97.5 245.6,-96.2"/><a href="../proc/url_quote.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="261.9" y="-61.6" width="68.6" height="21.6"/><text x="296.2" y="-46.1">url_quote</text></a><path d="M193.2,-99.5C213.3,-89.9 242.3,-76.1 264.3,-65.6"/><polygon fill="#8a93a5" points="265.1,-67.9 270.3,-62.7 263,-63.5"/><path d="M216.7,-50.8C228.7,-50.8 241.5,-50.8 253.2,-50.8"/><polygon fill="#8a93a5" points="253,-53.3 260,-50.8 253,-48.4"/><a href="../proc/ends_with.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="259.8" y="-21.6" width="72.9" height="21.6"/><text x="296.2" y="-6.1">ends_with</text></a><path d="M204.9,-39.6C219.6,-34.9 236.8,-29.4 252.3,-24.5"/><polygon fill="#8a93a5" points="252.8,-26.9 258.7,-22.4 251.3,-22.2"/><path d="M309,-281.9C323.4,-295.1 349.1,-317 374.5,-330.8 378.9,-333.2 383.7,-335.4 388.6,-337.4"/><polygon fill="#8a93a5" points="387.4,-339.6 394.8,-339.9 389.2,-335"/><a href="../proc/of_class.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="402" y="-321.6" width="62.1" height="21.6"/><text x="433" y="-306.1">of_class</text></a><path d="M328.5,-280.1C348,-285.9 373.2,-293.4 393.9,-299.5"/><polygon fill="#8a93a5" points="393,-301.8 400.4,-301.4 394.4,-297.1"/><a href="../proc/last_separator.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="384.6" y="-281.6" width="96.8" height="21.6"/><text x="433" y="-266.1">last_separator</text></a><path d="M328.5,-270.8C342.6,-270.8 359.7,-270.8 375.9,-270.8"/><polygon fill="#8a93a5" points="375.8,-273.3 382.8,-270.8 375.8,-268.4"/><a href="../proc/name_hash.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="391.8" y="-241.6" width="82.3" height="21.6"/><text x="433" y="-226.1">name_hash</text></a><path d="M333.4,-230.8C348.6,-230.8 366.7,-230.8 383.1,-230.8"/><polygon fill="#8a93a5" points="383,-233.3 390,-230.8 383,-228.4"/><a href="../proc/is_separate_body.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="374.5" y="-201.6" width="117" height="21.6"/><text x="433" y="-186.1">is_separate_body</text></a><path d="M337.3,-190.8C346.4,-190.8 356.3,-190.8 366.1,-190.8"/><polygon fill="#8a93a5" points="365.9,-193.3 372.9,-190.8 365.9,-188.4"/><a href="../proc/is_shown.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="398.7" y="-161.6" width="68.6" height="21.6"/><text x="433" y="-146.1">is_shown</text></a><path d="M335.1,-179.6C352.4,-174.4 372.9,-168.3 390.6,-163.1"/><polygon fill="#8a93a5" points="391.1,-165.5 397.1,-161.2 389.7,-160.8"/><a href="../proc/is_procedure.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="388.2" y="-121.6" width="89.6" height="21.6"/><text x="433" y="-106.1">is_procedure</text></a><path d="M338.8,-124.6C351.7,-122.7 366.2,-120.6 379.7,-118.6"/><polygon fill="#8a93a5" points="380,-121 386.6,-117.5 379.3,-116.2"/><a href="../proc/lower_char.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="394" y="-81.6" width="78" height="21.6"/><text x="433" y="-66.1">lower_char</text></a><path d="M338,-84.7C353,-82.5 369.9,-80 385.3,-77.7"/><polygon fill="#8a93a5" points="385.6,-80.2 392.2,-76.7 384.9,-75.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> resolve_link(<span class="k">data</span>, name, entity, child, child_entity, url, text, found)
+    <span class="k">class</span>(*), <span class="k">intent</span>(in) :: <span class="k">data</span>                        <span class="d">!! a [[link_context_t]]</span>
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: name                <span class="d">!! the name</span>
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: entity              <span class="d">!! its class, or `''`</span>
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: child               <span class="d">!! the child's name, or `''`</span>
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: child_entity        <span class="d">!! the child's class, or `''`</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: url   <span class="d">!! the link</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: text  <span class="d">!! the text to show</span>
+    <span class="k">logical</span>, <span class="k">intent</span>(out) :: found                       <span class="d">!! false if there is no such entity</span>
+    <span class="k">character</span>(<span class="k">len</span>=<span class="k">len</span>(name)) :: low
+    <span class="k">character</span>(<span class="k">len</span>=<span class="k">len</span>(entity)) :: <span class="k">class</span>
+    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span> :: label, quoted
+    <span class="k">integer</span> :: item, inner, parent
+
+    found = <span class="k">.false.</span>
+    url = <span class="s">''</span>
+    text = name
+    low = lowercase(name)
+    <span class="k">class</span> = lowercase(entity)
+    <span class="k">select</span> <span class="k">type</span> (<span class="k">data</span>)
+    <span class="k">type</span> <span class="k">is</span> (link_context_t)
+        item = <span class="n">0</span>
+        <span class="k">if</span> (<span class="k">data</span>%entity &gt; <span class="n">0</span>) <span class="k">then</span>
+            item = find_child(<span class="k">data</span>%list, <span class="k">data</span>%entity, low, <span class="k">class</span>)
+            parent = <span class="k">data</span>%list%box(<span class="k">data</span>%entity)%e%parent
+            <span class="k">if</span> (item == <span class="n">0</span> <span class="k">.and.</span> parent &gt; <span class="n">0</span>) item = find_child(<span class="k">data</span>%list, parent, low, <span class="k">class</span>)
+        <span class="k">end</span> <span class="k">if</span>
+        <span class="k">if</span> (item == <span class="n">0</span>) item = find_anywhere(<span class="k">data</span>%list, low, <span class="k">class</span>)
+        <span class="k">if</span> (item == <span class="n">0</span>) <span class="k">return</span>
+        label = <span class="k">data</span>%list%box(item)%e%name
+        <span class="k">if</span> (<span class="k">len</span>(child) &gt; <span class="n">0</span>) <span class="k">then</span>
+            inner = find_child(<span class="k">data</span>%list, item, lowercase(child), lowercase(child_entity))
+            <span class="k">if</span> (inner &gt; <span class="n">0</span>) <span class="k">then</span>
+                item = inner
+                label = <span class="k">data</span>%list%box(item)%e%name
+            <span class="k">end</span> <span class="k">if</span>
+        <span class="k">end</span> <span class="k">if</span>
+        <span class="k">call</span> shown_entity(<span class="k">data</span>%list, item)
+        <span class="k">call</span> entity_url(<span class="k">data</span>%list, item, url)
+        <span class="c">! something not shown has no anchor to go to: link to the page around it</span>
+        <span class="k">do</span> <span class="k">while</span> (<span class="k">len</span>(url) == <span class="n">0</span> <span class="k">.and.</span> <span class="k">data</span>%list%box(item)%e%parent &gt; <span class="n">0</span>)
+            item = <span class="k">data</span>%list%box(item)%e%parent
+            <span class="k">call</span> entity_url(<span class="k">data</span>%list, item, url)
+        <span class="k">end</span> <span class="k">do</span>
+        <span class="k">if</span> (<span class="k">len</span>(url) == <span class="n">0</span>) <span class="k">return</span>
+        <span class="k">if</span> (<span class="k">.not.</span> <span class="k">data</span>%list%box(item)%e%visible <span class="k">.and.</span> <span class="k">index</span>(url, <span class="s">'#'</span>) &gt; <span class="n">0</span>) url = url(:<span class="k">index</span>(url, <span class="s">'#'</span>) - <span class="n">1</span>)
+        <span class="k">if</span> (<span class="k">.not.</span> <span class="k">allocated</span>(<span class="k">data</span>%list%box(item)%e%external_url)) <span class="k">then</span>
+            <span class="k">if</span> (<span class="k">data</span>%markdown) <span class="k">then</span>
+                <span class="k">call</span> markdown_url(url, quoted)
+                url = quoted
+            <span class="k">end</span> <span class="k">if</span>
+            url = <span class="k">data</span>%prefix//url
+        <span class="k">end</span> <span class="k">if</span>
+        text = label
+        found = <span class="k">.true.</span>
+    <span class="k">end</span> <span class="k">select</span>
+<span class="k">end</span> <span class="k">subroutine</span> resolve_link</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

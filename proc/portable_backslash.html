@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portable_backslash &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a class="here" href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><ul data-list="procedures"></ul>
+<h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<div class="crumbs"><a href="../sourcefile/fdoc_markdown.f90.html">fdoc_markdown.f90</a> <span class="sep">&rsaquo;</span> <a href="../module/fdoc_markdown.html">fdoc_markdown</a></div>
+<h1><span class="kind">subroutine</span>portable_backslash<span class="attr attr-private">private</span></h1>
+<div class="sig"><span class="k">subroutine</span> portable_backslash(<span class="intent attr-in" title="intent(in)">line</span>, <span class="intent attr-in" title="intent(in)">i</span>, <span class="intent attr-inout" title="intent(inout)">out</span>, <span class="intent attr-out" title="intent(out)">used</span>)</div>
+<div class="doc">
+<p>Write what a backslash starts: math with dollar signs, or the backslash and the character after it.</p>
+</div>
+<h2 id="arguments">Arguments</h2>
+<table class="arguments">
+<thead><tr><th>Name</th><th>Type</th><th>Intent</th><th>Attributes</th><th>Description</th></tr></thead>
+<tbody>
+<tr id="variable-line"><td class="name">line</td><td class="type">character(len=*)</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>the line</p></td></tr>
+<tr id="variable-i"><td class="name">i</td><td class="type">integer</td><td><span class="attr attr-in">in</span></td><td class="attributes"></td><td><p>where the backslash is</p></td></tr>
+<tr id="variable-out"><td class="name">out</td><td class="type">type(<a href="../type/buffer_t.html">buffer_t</a>)</td><td><span class="attr attr-inout">inout</span></td><td class="attributes"></td><td><p>the result</p></td></tr>
+<tr id="variable-used"><td class="name">used</td><td class="type">integer</td><td><span class="attr attr-out">out</span></td><td class="attributes"></td><td><p>how much was used</p></td></tr>
+</tbody>
+</table>
+<h2 id="calls">Calls</h2>
+<ul class="chips"><li><a href="../proc/add.html">add</a></li><li><a href="../proc/strip.html">strip</a></li></ul>
+<div class="graph"><svg width="224pt" height="70pt"
+ viewBox="0 0 224 70" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 65.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/portable_backslash.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-41.6" width="126.4" height="21.6"/><text x="63.2" y="-26.1">portable_backslash</text></a><a href="../proc/add.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="162.4" y="-61.6" width="54" height="21.6"/><text x="189.4" y="-46.1">add</text></a><path d="M127.4,-41C136.5,-42.4 145.5,-43.9 153.8,-45.2"/><polygon fill="#8a93a5" points="153.2,-47.6 160.5,-46.3 154,-42.8"/><a href="../proc/strip.html" fill="white" stroke="none"><rect fill="#0b7285" rx="7.2" x="162.4" y="-21.6" width="54" height="21.6"/><text x="189.4" y="-6.1">strip</text></a><path d="M127.4,-20.6C136.5,-19.2 145.5,-17.7 153.8,-16.4"/><polygon fill="#8a93a5" points="154,-18.8 160.5,-15.3 153.2,-14"/></g>
+</svg>
+</div>
+<h2 id="called-by">Called by</h2>
+<ul class="chips"><li><a href="../proc/portable_line.html">portable_line</a></li></ul>
+<div class="graph"><svg width="812pt" height="49pt"
+ viewBox="0 0 812 49" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 44.6)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../proc/portable_backslash.html" fill="white" stroke="none"><rect fill="#1d7a55" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-40.6" width="126.4" height="21.6"/><text x="63.2" y="-25.1">portable_backslash</text></a><a href="../proc/portable_line.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="162.4" y="-40.6" width="88.8" height="21.6"/><text x="206.8" y="-25.1">portable_line</text></a><path d="M162.2,-29.8C153.7,-29.8 144.7,-29.8 135.6,-29.8"/><polygon fill="#8a93a5" points="135.8,-27.4 128.8,-29.8 135.8,-32.3"/><a href="../proc/markdown_to_markdown.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="438.1" y="-40.6" width="159.6" height="21.6"/><text x="518" y="-25.1">markdown_to_markdown</text></a><path d="M437.9,-30.6C425.9,-30.7 413.7,-30.7 402.1,-30.8 351.1,-31 338.3,-31.1 287.3,-30.8 278.4,-30.7 269,-30.7 259.8,-30.5"/><polygon fill="#8a93a5" points="260.1,-28.1 253,-30.5 260,-33"/><a href="../proc/portable_heading.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="287.3" y="-21.6" width="114.9" height="21.6"/><text x="344.7" y="-6.1">portable_heading</text></a><path d="M437.8,-21C428.8,-20 419.7,-19 410.9,-18"/><polygon fill="#8a93a5" points="411.2,-15.6 404,-17.3 410.7,-20.5"/><path d="M286.9,-18.7C277.9,-20 268.8,-21.3 259.9,-22.5"/><polygon fill="#8a93a5" points="259.7,-20.1 253.1,-23.5 260.4,-24.9"/><a href="../proc/render_text.html" fill="white" stroke="none"><rect fill="#1d7a55" rx="7.2" x="633.8" y="-40.6" width="80.2" height="21.6"/><text x="673.9" y="-25.1">render_text</text></a><path d="M633.6,-29.8C625.1,-29.8 615.9,-29.8 606.4,-29.8"/><polygon fill="#8a93a5" points="606.5,-27.4 599.5,-29.8 606.5,-32.3"/><rect fill="#8a93a5" stroke="none" rx="7.2" x="749.9" y="-40.6" width="54" height="21.6"/><text x="776.9" y="-25.1" fill="white">...</text><path stroke-dasharray="5,2" d="M749.6,-29.8C741.4,-29.8 732,-29.8 722.8,-29.8"/><polygon fill="#8a93a5" points="722.9,-27.4 715.9,-29.8 722.9,-32.3"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<details class="source"><summary>Show the code</summary><pre><code><span class="k">subroutine</span> portable_backslash(line, i, out, used)
+    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: line    <span class="d">!! the line</span>
+    <span class="k">integer</span>, <span class="k">intent</span>(in) :: i                <span class="d">!! where the backslash is</span>
+    <span class="k">type</span>(buffer_t), <span class="k">intent</span>(inout) :: out    <span class="d">!! the result</span>
+    <span class="k">integer</span>, <span class="k">intent</span>(out) :: used            <span class="d">!! how much was used</span>
+    <span class="k">integer</span> :: <span class="k">close</span>
+
+    used = <span class="n">1</span>
+    <span class="k">if</span> (i &lt; <span class="k">len</span>(line)) <span class="k">then</span>
+        used = <span class="n">2</span>
+        <span class="k">associate</span> (c =&gt; line(i + <span class="n">1</span>:i + <span class="n">1</span>))
+            <span class="k">if</span> (c == <span class="s">'('</span> <span class="k">.or.</span> c == <span class="s">'['</span>) <span class="k">then</span>
+                <span class="k">close</span> = <span class="k">index</span>(line(i + <span class="n">2</span>:), <span class="s">'\'</span>//<span class="k">merge</span>(<span class="s">')'</span>, <span class="s">']'</span>, c == <span class="s">'('</span>))
+                <span class="k">if</span> (<span class="k">close</span> &gt; <span class="n">0</span>) <span class="k">then</span>
+                    <span class="k">call</span> add(out, <span class="k">trim</span>(<span class="k">merge</span>(<span class="s">'$ '</span>, <span class="s">'$$'</span>, c == <span class="s">'('</span>))//line(i + <span class="n">2</span>:i + <span class="k">close</span>)//<span class="k">trim</span>(<span class="k">merge</span>(<span class="s">'$ '</span>, <span class="s">'$$'</span>, c == <span class="s">'('</span>)))
+                    used = <span class="k">close</span> + <span class="n">3</span>
+                    <span class="k">return</span>
+                <span class="k">end</span> <span class="k">if</span>
+            <span class="k">end</span> <span class="k">if</span>
+            <span class="c">! display math over several lines, with its delimiters alone on their lines</span>
+            <span class="k">if</span> ((c == <span class="s">'['</span> <span class="k">.or.</span> c == <span class="s">']'</span>) <span class="k">.and.</span> <span class="k">len</span>(strip(line)) == <span class="n">2</span>) <span class="k">then</span>
+                <span class="k">call</span> add(out, <span class="s">'$$'</span>)
+                <span class="k">return</span>
+            <span class="k">end</span> <span class="k">if</span>
+        <span class="k">end</span> <span class="k">associate</span>
+    <span class="k">end</span> <span class="k">if</span>
+    <span class="k">call</span> add(out, line(i:i + used - <span class="n">1</span>))
+<span class="k">end</span> <span class="k">subroutine</span> portable_backslash</code></pre></details>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

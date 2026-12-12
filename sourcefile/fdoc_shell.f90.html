@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fdoc_shell.f90 &ndash; fdoc</title>
+<meta name="author" content="Jacob Williams">
+<link rel="stylesheet" href="../css/fdoc.css">
+<script src="../js/fdoc.js"></script>
+<script defer src="../js/sidebar.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="side-toggle" title="Show or hide the sidebar" aria-label="Show or hide the sidebar">&#9776;</button>
+<a class="brand" href="../index.html">fdoc</a>
+<nav><a class="here" href="../lists/files.html">Source Files</a><a href="../lists/modules.html">Modules</a><a href="../lists/procedures.html">Procedures</a><a href="../lists/absint.html">Abstract Interfaces</a><a href="../lists/types.html">Derived Types</a><a href="../lists/names.html">Index</a></nav>
+<div class="search"><input type="search" placeholder="Search (/)" aria-label="Search"><div class="results"></div></div>
+<select class="theme" title="Color scheme" aria-label="Color scheme"><optgroup label="Color scheme"><option value="">Auto</option><option value="gruvbox-light">Gruvbox light</option><option value="gruvbox-dark">Gruvbox dark</option><option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="catppuccin-latte">Catppuccin Latte</option><option value="rose-pine">Ros&eacute; Pine</option><option value="rose-pine-dawn">Ros&eacute; Pine Dawn</option></optgroup></select>
+</header>
+<div class="layout">
+<aside class="side">
+<h4><a href="../lists/files.html">Source Files</a></h4><ul data-list="files"></ul>
+<h4><a href="../lists/modules.html">Modules</a></h4><h4><a href="../lists/procedures.html">Procedures</a></h4><h4><a href="../lists/absint.html">Abstract Interfaces</a></h4><h4><a href="../lists/types.html">Derived Types</a></h4></aside>
+<main><div class="inner">
+<h1><span class="kind">file</span>fdoc_shell.f90</h1>
+<h2 id="contents">Contents</h2>
+<div class="item" id="module-fdoc_shell"><h3><a href="../module/fdoc_shell.html">fdoc_shell</a><span class="attr attr-private">private</span></h3>
+<p>What standard Fortran cannot do with the file system, through the shell of the platform: <code>cmd.exe</code> on
+Windows, and <code>sh</code> elsewhere. All commands that differ between them are here. The tests call these
+from several threads, so they do not return deferred-length strings (see <code>example/slen_race.f90</code>).</p>
+</div>
+<h2 id="files-that-depend-on-this-one">Files that depend on this one</h2>
+<div class="graph"><svg width="1078pt" height="302pt"
+ viewBox="0 0 1078 302" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1 1) rotate(0) translate(4 298)" fill="none" stroke="#8a93a5" font-family="Helvetica,sans-Serif" font-size="13" text-anchor="middle"><a href="../sourcefile/fdoc_shell.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" stroke="#f0a868" stroke-width="2" rx="7.2" x="0" y="-115.3" width="94.6" height="21.6"/><text x="47.3" y="-99.8">fdoc_shell.f90</text></a><a href="../sourcefile/fdoc_graphs.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="405.6" y="-38.3" width="107.6" height="21.6"/><text x="459.4" y="-22.8">fdoc_graphs.f90</text></a><path d="M405.3,-37.5C378.9,-41.7 346.5,-45.8 317.1,-46.5"/><a href="../sourcefile/fdoc_project.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="262.7" y="-115.3" width="106.9" height="21.6"/><text x="316.1" y="-99.8">fdoc_project.f90</text></a><path d="M433.5,-38.7C424.6,-42.9 414.6,-47.7 405.6,-52.5 383.8,-64 359.8,-78.2 342.3,-88.9"/><polygon fill="#8a93a5" points="341.2,-86.7 336.5,-92.4 343.7,-90.9"/><a href="../sourcefile/fdoc_input.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="130.6" y="-115.3" width="96.1" height="21.6"/><text x="178.7" y="-99.8">fdoc_input.f90</text></a><path d="M130.2,-104.5C121.6,-104.5 112.5,-104.5 103.7,-104.5"/><polygon fill="#8a93a5" points="103.8,-102 96.8,-104.5 103.8,-106.9"/><a href="../sourcefile/fdoc_output.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="407.4" y="-270.3" width="104" height="21.6"/><text x="459.4" y="-254.8">fdoc_output.f90</text></a><path d="M434.2,-248.4C371.5,-219.7 206.6,-145.5 179.7,-143.5"/><path d="M424.4,-248.3C417.5,-244.8 410.7,-240.2 405.6,-234.5 372.7,-197.7 402.4,-166.3 369.6,-129.5 366.3,-125.8 362.4,-122.6 358.2,-119.9"/><polygon fill="#8a93a5" points="359.5,-117.8 352.2,-116.4 357.1,-122.1"/><path d="M293.6,-115.8C267.3,-128.3 221.2,-146.5 179.7,-143.5"/><path d="M177.7,-143.5C144.4,-141 108.1,-129.2 82.5,-119.3"/><polygon fill="#8a93a5" points="83.7,-117.1 76.3,-116.8 81.9,-121.7"/><path d="M262.4,-104.5C253.5,-104.5 244.2,-104.5 235.3,-104.5"/><polygon fill="#8a93a5" points="235.3,-102 228.3,-104.5 235.3,-106.9"/><a href="../sourcefile/fdoc_site.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="691.4" y="-76.3" width="88.1" height="21.6"/><text x="735.5" y="-60.8">fdoc_site.f90</text></a><path d="M691.2,-59.2C665.3,-55.4 631.7,-50.6 601.9,-46.5"/><path d="M599.9,-46.5C558.1,-40.7 554.5,-16.3 513.2,-7.5 466.5,2.6 452.4,2.4 405.6,-7.5 363.6,-16.3 360.1,-45.5 317.1,-46.5"/><path d="M315.1,-46.5C233.5,-46.8 140.9,-73 89.1,-90"/><polygon fill="#8a93a5" points="88.4,-87.7 82.5,-92.2 89.9,-92.3"/><path d="M599.9,-46.5C574.3,-43 546.1,-39.1 521.8,-35.8"/><polygon fill="#8a93a5" points="522.2,-33.4 514.9,-34.9 521.5,-38.2"/><path d="M599.9,-46.5C554.9,-40.3 431.7,-72 363.7,-91"/><polygon fill="#8a93a5" points="363.3,-88.6 357.2,-92.8 364.6,-93.3"/><a href="../sourcefile/fdoc_pages.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="549.2" y="-154.3" width="103.3" height="21.6"/><text x="600.9" y="-138.8">fdoc_pages.f90</text></a><path d="M713.3,-76.7C705.5,-80.9 696.6,-85.8 688.5,-90.5 667.4,-102.7 643.8,-117.1 626.6,-127.9"/><polygon fill="#8a93a5" points="625.6,-125.7 620.9,-131.4 628.2,-129.8"/><a href="../sourcefile/fdoc_site_markdown.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="818.4" y="-115.3" width="155.3" height="21.6"/><text x="896.1" y="-99.8">fdoc_site_markdown.f90</text></a><path d="M818,-102.3C792,-102.1 763,-102.6 736.5,-104.5"/><path d="M734.5,-104.5C613,-113.2 581.6,-116.6 460.4,-104.5"/><path d="M458.4,-104.5C391.1,-96.1 384.8,-41.5 317.1,-46.5"/><path d="M458.4,-104.5C432.2,-101.8 403.1,-101.4 378.2,-101.8"/><polygon fill="#8a93a5" points="378.4,-99.4 371.4,-102 378.5,-104.3"/><path d="M849.2,-93.2C830.1,-88.5 807.8,-83 788.1,-78.2"/><polygon fill="#8a93a5" points="788.7,-75.8 781.3,-76.5 787.5,-80.5"/><path d="M734.5,-104.5C699.8,-107 661.9,-119.2 635.5,-129.2"/><polygon fill="#8a93a5" points="634.7,-126.9 629.1,-131.7 636.5,-131.5"/><a href="../sourcefile/fdoc.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="1009.7" y="-115.3" width="60.7" height="21.6"/><text x="1040.1" y="-99.8">fdoc.f90</text></a><path d="M895.1,-259.5C767.6,-315.1 598.3,-290.6 513.5,-272.5"/><polygon fill="#8a93a5" points="514.2,-270.2 506.8,-271.1 513.1,-275"/><path d="M599.9,-220.5C538,-216.2 517.6,-244.5 460.4,-220.5"/><path d="M458.4,-220.5C435.4,-210.8 426.4,-215.3 405.6,-201.5 373.2,-179.9 344.7,-144 329.3,-122.4"/><polygon fill="#8a93a5" points="331.5,-121.3 325.4,-116.9 327.5,-124.1"/><path d="M1009.5,-93.9C998.4,-90.4 985.6,-86.7 973.7,-84.5 910.6,-72.4 836.5,-68 788.1,-66.4"/><polygon fill="#8a93a5" points="788.3,-63.9 781.2,-66.2 788.2,-68.8"/><path d="M1009.3,-104.5C1001.3,-104.5 992.1,-104.5 982.6,-104.5"/><polygon fill="#8a93a5" points="982.7,-102 975.7,-104.5 982.7,-106.9"/><a href="../sourcefile/fdoc_docs.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="411.7" y="-192.3" width="95.3" height="21.6"/><text x="459.4" y="-176.8">fdoc_docs.f90</text></a><path d="M734.5,-220.5C677.5,-205.4 660.7,-224.5 601.9,-220.5"/><path d="M599.9,-220.5C563.5,-218 523.5,-205.8 495.7,-195.7"/><polygon fill="#8a93a5" points="496.7,-193.4 489.3,-193.3 495,-198"/><a href="../sourcefile/fdoc_links.f90.html" fill="white" stroke="none"><rect fill="#5c6f2d" rx="7.2" x="688.5" y="-270.3" width="93.9" height="21.6"/><text x="735.5" y="-254.8">fdoc_links.f90</text></a><path d="M895.1,-259.5C862.7,-273.6 822.8,-273.6 791.2,-270"/><polygon fill="#8a93a5" points="791.7,-267.6 784.4,-269.2 791,-272.4"/><path d="M1033.3,-115.6C1016.9,-145.8 966.7,-229.1 897.1,-259.5"/><path d="M895.1,-259.5C828.5,-288.5 806.7,-239 736.5,-220.5"/><path d="M734.5,-220.5C690.7,-208.9 646.6,-178.7 621.9,-159.8"/><polygon fill="#8a93a5" points="623.7,-158.1 616.7,-155.7 620.7,-161.9"/><path d="M432.1,-170.3C423.5,-166.3 413.9,-161.5 405.6,-156.5 388.5,-146.1 386.7,-139.8 369.6,-129.5 363.6,-125.9 357.1,-122.4 350.7,-119.2"/><polygon fill="#8a93a5" points="352,-117.2 344.7,-116.3 349.9,-121.6"/><path d="M688.4,-260.2C632.3,-259.4 535.7,-252.9 460.4,-220.5"/><path d="M549.1,-137.3C509.9,-132.5 454.2,-125.5 405.6,-118.5 396.8,-117.2 387.4,-115.8 378.3,-114.4"/><polygon fill="#8a93a5" points="378.8,-112 371.5,-113.3 378,-116.8"/><path d="M558.4,-154.8C543.1,-158.9 525.6,-163.7 509.7,-168.1"/><polygon fill="#8a93a5" points="509.1,-165.7 502.9,-169.9 510.3,-170.4"/></g>
+</svg>
+</div>
+<h2 id="source">Source</h2>
+<pre class="source"><code><a class="ln" id="ln-1" href="#ln-1"></a><span class="k">module</span> fdoc_shell
+<a class="ln" id="ln-2" href="#ln-2"></a><span class="d">!! What standard Fortran cannot do with the file system, through the shell of the platform: `cmd.exe` on</span>
+<a class="ln" id="ln-3" href="#ln-3"></a><span class="d">!! Windows, and `sh` elsewhere. All commands that differ between them are here. The tests call these</span>
+<a class="ln" id="ln-4" href="#ln-4"></a><span class="d">!! from several threads, so they do not return deferred-length strings (see `example/slen_race.f90`).</span>
+<a class="ln" id="ln-5" href="#ln-5"></a><span class="k">use</span> ffmt_fs, <span class="k">only</span>: is_directory
+<a class="ln" id="ln-6" href="#ln-6"></a><span class="k">implicit</span> <span class="k">none</span>
+<a class="ln" id="ln-7" href="#ln-7"></a><span class="k">private</span>
+<a class="ln" id="ln-8" href="#ln-8"></a>
+<a class="ln" id="ln-9" href="#ln-9"></a><span class="k">public</span> :: quoted, quoted_path, make_directory, remove_directory, copy_file, copy_path
+<a class="ln" id="ln-10" href="#ln-10"></a><span class="k">public</span> :: temporary_directory, run_command
+<a class="ln" id="ln-11" href="#ln-11"></a>
+<a class="ln" id="ln-12" href="#ln-12"></a><span class="k">contains</span>
+<a class="ln" id="ln-13" href="#ln-13"></a>
+<a class="ln" id="ln-14" href="#ln-14"></a><span class="d">!&gt; Run `command` and wait for it. Without `cmdstat`, a program can stop with an error if the command</span>
+<a class="ln" id="ln-15" href="#ln-15"></a><span class="d">!&gt; is not found, which some shells report with status 127.</span>
+<a class="ln" id="ln-16" href="#ln-16"></a><span class="k">subroutine</span> run_command(command, <span class="k">stat</span>)
+<a class="ln" id="ln-17" href="#ln-17"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: command <span class="d">!! the command</span>
+<a class="ln" id="ln-18" href="#ln-18"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>            <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-19" href="#ln-19"></a>    <span class="k">integer</span> :: exit_status, command_status
+<a class="ln" id="ln-20" href="#ln-20"></a>
+<a class="ln" id="ln-21" href="#ln-21"></a>    exit_status = <span class="n">0</span>
+<a class="ln" id="ln-22" href="#ln-22"></a>    <span class="k">call</span> <span class="k">execute_command_line</span>(command, exitstat=exit_status, cmdstat=command_status)
+<a class="ln" id="ln-23" href="#ln-23"></a>    <span class="k">stat</span> = <span class="k">merge</span>(exit_status, command_status, command_status == <span class="n">0</span>)
+<a class="ln" id="ln-24" href="#ln-24"></a><span class="k">end</span> <span class="k">subroutine</span> run_command
+<a class="ln" id="ln-25" href="#ln-25"></a>
+<a class="ln" id="ln-26" href="#ln-26"></a><span class="d">!&gt; True on Windows, where `execute_command_line` runs `cmd.exe`. This is found at run time, as gfortran</span>
+<a class="ln" id="ln-27" href="#ln-27"></a><span class="d">!&gt; does not define `_WIN32` for the preprocessor. Windows sets `OS` to `Windows_NT`, `ComSpec` to the path</span>
+<a class="ln" id="ln-28" href="#ln-28"></a><span class="d">!&gt; of `cmd.exe`, and `SystemRoot`; an environment may leave out some of them, as the build of a conda</span>
+<a class="ln" id="ln-29" href="#ln-29"></a><span class="d">!&gt; package does with `OS`, but `cmd.exe` needs the last two.</span>
+<a class="ln" id="ln-30" href="#ln-30"></a><span class="k">logical</span> <span class="k">function</span> is_windows()
+<a class="ln" id="ln-31" href="#ln-31"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: NAMES(*) = [<span class="k">character</span>(<span class="k">len</span>=<span class="n">10</span>) :: <span class="s">'ComSpec'</span>, <span class="s">'SystemRoot'</span>]
+<a class="ln" id="ln-32" href="#ln-32"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="n">16</span>) :: <span class="k">value</span>
+<a class="ln" id="ln-33" href="#ln-33"></a>    <span class="k">integer</span> :: k, n, status
+<a class="ln" id="ln-34" href="#ln-34"></a>
+<a class="ln" id="ln-35" href="#ln-35"></a>    <span class="k">call</span> <span class="k">get_environment_variable</span>(<span class="s">'OS'</span>, <span class="k">value</span>, status=status)
+<a class="ln" id="ln-36" href="#ln-36"></a>    is_windows = status == <span class="n">0</span> <span class="k">.and.</span> <span class="k">value</span> == <span class="s">'Windows_NT'</span>
+<a class="ln" id="ln-37" href="#ln-37"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(NAMES)
+<a class="ln" id="ln-38" href="#ln-38"></a>        <span class="k">if</span> (is_windows) <span class="k">exit</span>
+<a class="ln" id="ln-39" href="#ln-39"></a>        <span class="k">call</span> <span class="k">get_environment_variable</span>(<span class="k">trim</span>(NAMES(k)), length=n, status=status)
+<a class="ln" id="ln-40" href="#ln-40"></a>        is_windows = status == <span class="n">0</span> <span class="k">.and.</span> n &gt; <span class="n">0</span>
+<a class="ln" id="ln-41" href="#ln-41"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-42" href="#ln-42"></a><span class="k">end</span> <span class="k">function</span> is_windows
+<a class="ln" id="ln-43" href="#ln-43"></a>
+<a class="ln" id="ln-44" href="#ln-44"></a><span class="d">!&gt; `text` in quotes, as one argument of a command.</span>
+<a class="ln" id="ln-45" href="#ln-45"></a><span class="k">function</span> quoted(text) <span class="k">result</span>(out)
+<a class="ln" id="ln-46" href="#ln-46"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: text    <span class="d">!! the text</span>
+<a class="ln" id="ln-47" href="#ln-47"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="k">len</span>(text) + <span class="n">2</span>) :: out
+<a class="ln" id="ln-48" href="#ln-48"></a>
+<a class="ln" id="ln-49" href="#ln-49"></a>    <span class="k">if</span> (is_windows()) <span class="k">then</span>
+<a class="ln" id="ln-50" href="#ln-50"></a>        out = <span class="s">'"'</span>//text//<span class="s">'"'</span>
+<a class="ln" id="ln-51" href="#ln-51"></a>    <span class="k">else</span>
+<a class="ln" id="ln-52" href="#ln-52"></a>        out = <span class="s">"'"</span>//text//<span class="s">"'"</span>
+<a class="ln" id="ln-53" href="#ln-53"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-54" href="#ln-54"></a><span class="k">end</span> <span class="k">function</span> quoted
+<a class="ln" id="ln-55" href="#ln-55"></a>
+<a class="ln" id="ln-56" href="#ln-56"></a><span class="d">!&gt; `path` in quotes, with the separator of the platform, as one argument of a command.</span>
+<a class="ln" id="ln-57" href="#ln-57"></a><span class="k">function</span> quoted_path(path) <span class="k">result</span>(out)
+<a class="ln" id="ln-58" href="#ln-58"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the path</span>
+<a class="ln" id="ln-59" href="#ln-59"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="k">len</span>(path) + <span class="n">2</span>) :: out
+<a class="ln" id="ln-60" href="#ln-60"></a>    <span class="k">character</span>(<span class="k">len</span>=<span class="k">len</span>(path)) :: native
+<a class="ln" id="ln-61" href="#ln-61"></a>    <span class="k">integer</span> :: k
+<a class="ln" id="ln-62" href="#ln-62"></a>
+<a class="ln" id="ln-63" href="#ln-63"></a>    native = path
+<a class="ln" id="ln-64" href="#ln-64"></a>    <span class="k">if</span> (is_windows()) <span class="k">then</span>
+<a class="ln" id="ln-65" href="#ln-65"></a>        <span class="k">do</span> k = <span class="n">1</span>, <span class="k">len</span>(native)
+<a class="ln" id="ln-66" href="#ln-66"></a>            <span class="k">if</span> (native(k:k) == <span class="s">'/'</span>) native(k:k) = <span class="s">'\'</span>
+<a class="ln" id="ln-67" href="#ln-67"></a>        <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-68" href="#ln-68"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-69" href="#ln-69"></a>    out = quoted(native)
+<a class="ln" id="ln-70" href="#ln-70"></a><span class="k">end</span> <span class="k">function</span> quoted_path
+<a class="ln" id="ln-71" href="#ln-71"></a>
+<a class="ln" id="ln-72" href="#ln-72"></a><span class="d">!&gt; Create directory `path` with those above it, if it does not exist. It is not a failure if something</span>
+<a class="ln" id="ln-73" href="#ln-73"></a><span class="d">!&gt; else creates it first.</span>
+<a class="ln" id="ln-74" href="#ln-74"></a><span class="k">subroutine</span> make_directory(path, <span class="k">stat</span>)
+<a class="ln" id="ln-75" href="#ln-75"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the directory</span>
+<a class="ln" id="ln-76" href="#ln-76"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>            <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-77" href="#ln-77"></a>
+<a class="ln" id="ln-78" href="#ln-78"></a>    <span class="k">if</span> (is_windows()) <span class="k">then</span>
+<a class="ln" id="ln-79" href="#ln-79"></a>        <span class="k">call</span> run_command(<span class="s">'if not exist '</span>//quoted_path(path)//<span class="s">' mkdir '</span>//quoted_path(path), <span class="k">stat</span>)
+<a class="ln" id="ln-80" href="#ln-80"></a>    <span class="k">else</span>
+<a class="ln" id="ln-81" href="#ln-81"></a>        <span class="k">call</span> run_command(<span class="s">'mkdir -p '</span>//quoted_path(path), <span class="k">stat</span>)
+<a class="ln" id="ln-82" href="#ln-82"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-83" href="#ln-83"></a>    <span class="k">if</span> (is_directory(path)) <span class="k">stat</span> = <span class="n">0</span>
+<a class="ln" id="ln-84" href="#ln-84"></a><span class="k">end</span> <span class="k">subroutine</span> make_directory
+<a class="ln" id="ln-85" href="#ln-85"></a>
+<a class="ln" id="ln-86" href="#ln-86"></a><span class="d">!&gt; Delete directory `path` with what it holds, if it exists.</span>
+<a class="ln" id="ln-87" href="#ln-87"></a><span class="k">subroutine</span> remove_directory(path)
+<a class="ln" id="ln-88" href="#ln-88"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: path    <span class="d">!! the directory</span>
+<a class="ln" id="ln-89" href="#ln-89"></a>    <span class="k">integer</span> :: <span class="k">stat</span>
+<a class="ln" id="ln-90" href="#ln-90"></a>
+<a class="ln" id="ln-91" href="#ln-91"></a>    <span class="k">if</span> (is_windows()) <span class="k">then</span>
+<a class="ln" id="ln-92" href="#ln-92"></a>        <span class="k">call</span> run_command(<span class="s">'if exist '</span>//quoted_path(path)//<span class="s">' rmdir /s /q '</span>//quoted_path(path), <span class="k">stat</span>)
+<a class="ln" id="ln-93" href="#ln-93"></a>    <span class="k">else</span>
+<a class="ln" id="ln-94" href="#ln-94"></a>        <span class="k">call</span> run_command(<span class="s">'rm -rf '</span>//quoted_path(path), <span class="k">stat</span>)
+<a class="ln" id="ln-95" href="#ln-95"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-96" href="#ln-96"></a><span class="k">end</span> <span class="k">subroutine</span> remove_directory
+<a class="ln" id="ln-97" href="#ln-97"></a>
+<a class="ln" id="ln-98" href="#ln-98"></a><span class="d">!&gt; Copy file `from` to `to`.</span>
+<a class="ln" id="ln-99" href="#ln-99"></a><span class="k">subroutine</span> copy_file(from, to, <span class="k">stat</span>)
+<a class="ln" id="ln-100" href="#ln-100"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: from    <span class="d">!! the file</span>
+<a class="ln" id="ln-101" href="#ln-101"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: to      <span class="d">!! the copy</span>
+<a class="ln" id="ln-102" href="#ln-102"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>            <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-103" href="#ln-103"></a>
+<a class="ln" id="ln-104" href="#ln-104"></a>    <span class="k">if</span> (is_windows()) <span class="k">then</span>
+<a class="ln" id="ln-105" href="#ln-105"></a>        <span class="k">call</span> run_command(<span class="s">'copy /y '</span>//quoted_path(from)//<span class="s">' '</span>//quoted_path(to)//<span class="s">' &gt;nul'</span>, <span class="k">stat</span>)
+<a class="ln" id="ln-106" href="#ln-106"></a>    <span class="k">else</span>
+<a class="ln" id="ln-107" href="#ln-107"></a>        <span class="k">call</span> run_command(<span class="s">'cp '</span>//quoted_path(from)//<span class="s">' '</span>//quoted_path(to), <span class="k">stat</span>)
+<a class="ln" id="ln-108" href="#ln-108"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-109" href="#ln-109"></a><span class="k">end</span> <span class="k">subroutine</span> copy_file
+<a class="ln" id="ln-110" href="#ln-110"></a>
+<a class="ln" id="ln-111" href="#ln-111"></a><span class="d">!&gt; Copy file or directory `from` to `to`, with what a directory holds.</span>
+<a class="ln" id="ln-112" href="#ln-112"></a><span class="k">subroutine</span> copy_path(from, to, <span class="k">stat</span>)
+<a class="ln" id="ln-113" href="#ln-113"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: from    <span class="d">!! the file or directory</span>
+<a class="ln" id="ln-114" href="#ln-114"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">intent</span>(in) :: to      <span class="d">!! the copy</span>
+<a class="ln" id="ln-115" href="#ln-115"></a>    <span class="k">integer</span>, <span class="k">intent</span>(out) :: <span class="k">stat</span>            <span class="d">!! nonzero on failure</span>
+<a class="ln" id="ln-116" href="#ln-116"></a>
+<a class="ln" id="ln-117" href="#ln-117"></a>    <span class="k">if</span> (<span class="k">.not.</span> is_directory(from)) <span class="k">then</span>
+<a class="ln" id="ln-118" href="#ln-118"></a>        <span class="k">call</span> copy_file(from, to, <span class="k">stat</span>)
+<a class="ln" id="ln-119" href="#ln-119"></a>    <span class="k">else</span> <span class="k">if</span> (is_windows()) <span class="k">then</span>
+<a class="ln" id="ln-120" href="#ln-120"></a>        <span class="k">call</span> run_command(<span class="s">'xcopy '</span>//quoted_path(from)//<span class="s">' '</span>//quoted_path(to)//<span class="s">' /e /i /y /q &gt;nul'</span>, <span class="k">stat</span>)
+<a class="ln" id="ln-121" href="#ln-121"></a>    <span class="k">else</span>
+<a class="ln" id="ln-122" href="#ln-122"></a>        <span class="k">call</span> run_command(<span class="s">'cp -R '</span>//quoted_path(from)//<span class="s">' '</span>//quoted_path(to), <span class="k">stat</span>)
+<a class="ln" id="ln-123" href="#ln-123"></a>    <span class="k">end</span> <span class="k">if</span>
+<a class="ln" id="ln-124" href="#ln-124"></a><span class="k">end</span> <span class="k">subroutine</span> copy_path
+<a class="ln" id="ln-125" href="#ln-125"></a>
+<a class="ln" id="ln-126" href="#ln-126"></a><span class="d">!&gt; The directory for temporary files.</span>
+<a class="ln" id="ln-127" href="#ln-127"></a><span class="k">subroutine</span> temporary_directory(path)
+<a class="ln" id="ln-128" href="#ln-128"></a>    <span class="k">character</span>(<span class="k">len</span>=:), <span class="k">allocatable</span>, <span class="k">intent</span>(out) :: path  <span class="d">!! the directory</span>
+<a class="ln" id="ln-129" href="#ln-129"></a>    <span class="k">character</span>(<span class="k">len</span>=*), <span class="k">parameter</span> :: NAMES(*) = [<span class="k">character</span>(<span class="k">len</span>=<span class="n">6</span>) :: <span class="s">'TMPDIR'</span>, <span class="s">'TEMP'</span>, <span class="s">'TMP'</span>]
+<a class="ln" id="ln-130" href="#ln-130"></a>    <span class="k">integer</span> :: k, n, status
+<a class="ln" id="ln-131" href="#ln-131"></a>
+<a class="ln" id="ln-132" href="#ln-132"></a>    <span class="k">do</span> k = <span class="n">1</span>, <span class="k">size</span>(NAMES)
+<a class="ln" id="ln-133" href="#ln-133"></a>        <span class="k">call</span> <span class="k">get_environment_variable</span>(<span class="k">trim</span>(NAMES(k)), length=n, status=status)
+<a class="ln" id="ln-134" href="#ln-134"></a>        <span class="k">if</span> (status /= <span class="n">0</span> <span class="k">.or.</span> n == <span class="n">0</span>) <span class="k">cycle</span>
+<a class="ln" id="ln-135" href="#ln-135"></a>        <span class="k">allocate</span> (<span class="k">character</span>(<span class="k">len</span>=n) :: path)
+<a class="ln" id="ln-136" href="#ln-136"></a>        <span class="k">call</span> <span class="k">get_environment_variable</span>(<span class="k">trim</span>(NAMES(k)), path)
+<a class="ln" id="ln-137" href="#ln-137"></a>        <span class="k">return</span>
+<a class="ln" id="ln-138" href="#ln-138"></a>    <span class="k">end</span> <span class="k">do</span>
+<a class="ln" id="ln-139" href="#ln-139"></a>    path = <span class="k">merge</span>(<span class="s">'.   '</span>, <span class="s">'/tmp'</span>, is_windows())
+<a class="ln" id="ln-140" href="#ln-140"></a>    path = <span class="k">trim</span>(path)
+<a class="ln" id="ln-141" href="#ln-141"></a><span class="k">end</span> <span class="k">subroutine</span> temporary_directory
+<a class="ln" id="ln-142" href="#ln-142"></a>
+<a class="ln" id="ln-143" href="#ln-143"></a><span class="k">end</span> <span class="k">module</span> fdoc_shell
+<a class="ln" id="ln-144" href="#ln-144"></a></code></pre>
+<footer>fdoc was developed by Jacob Williams. <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>. Documentation generated by <a href="https://github.com/jacobwilliams/fdoc">fdoc</a>.</footer>
+</div>
+</main>
+</div>
+</body>
+</html>
