@@ -137,7 +137,8 @@ subroutine test_dump_round_trip(error)
     integer :: stat
 
     call make_directory(DIRECTORY, stat)
-    call write_whole_file(DIRECTORY//'/ford.md', 'project: Mine'//NL//'summary: One line,'//NL//'    and the next.'//NL//'src_dir: ./a'//NL//'    ./b'//NL// &
+    call write_whole_file(DIRECTORY//'/ford.md', 'project: Mine'//NL//'summary: One line,'//NL//'    and the next.'//NL// &
+                          'src_dir: ./a'//NL//'    ./b'//NL// &
                           'graph: true'//NL//'graph_maxdepth: 5'//NL// &
                           'alias: one = https://one.org'//NL//'    two = https://two.org'//NL// &
                           'extra_mods: tomlf: https://toml-f.github.io'//NL// &

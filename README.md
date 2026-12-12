@@ -14,35 +14,25 @@ fdoc is in early development and has only been tested on macOS and Linux with gf
 
 ## Getting started
 
-This is the [easifem](https://github.com/easifem/fdoc) fork of [jacobwilliams/fdoc](https://github.com/jacobwilliams/fdoc). Its `vikas-dev` branch adds [Markdown output](#markdown-output), so the commands below use that branch.
+This is the [easifem](https://github.com/easifem/fdoc) version of fdoc, developed independently of [jacobwilliams/fdoc](https://github.com/jacobwilliams/fdoc). It writes Markdown only, for static site generators such as Hugo.
 
-You need [gfortran](https://gcc.gnu.org/fortran/) 16 and [fpm](https://fpm.fortran-lang.org).
-
-The easiest way to get all of these is [pixi](https://pixi.sh), which installs them for this repository:
+You need a Fortran compiler with OpenMP, such as [gfortran](https://gcc.gnu.org/fortran/) 16, and [CMake](https://cmake.org) 3.20 or later. Nothing else is fetched: the parts of fformat and fregex that fdoc uses are in `src/vendor`.
 
 ```
-git clone -b vikas-dev https://github.com/easifem/fdoc.git
+git clone -b markdown-only https://github.com/easifem/fdoc.git
 cd fdoc
-pixi run doc ~/my-project/ford.md
+cmake -S . -B build/cmake -DCMAKE_INSTALL_PREFIX=~/.local
+cmake --build build/cmake
+cmake --install build/cmake
 ```
 
-That builds fdoc and documents the project described by `ford.md`, writing to its `output_dir`, which is `./doc` next to the project file by default. FORD's output in that directory is replaced, so use `-o` to write somewhere else while comparing the two.
-
-To install the binary:
+This puts `fdoc` in `~/.local/bin`, which needs to be on your `PATH`. Check it with `fdoc --version`, then document a project:
 
 ```
-pixi run fpm install --profile release --prefix ~/.local
+fdoc ~/my-project/ford.md
 ```
 
-Without pixi, with gfortran 16 and fpm already installed:
-
-```
-git clone -b vikas-dev https://github.com/easifem/fdoc.git
-cd fdoc
-fpm install --profile release --prefix ~/.local
-```
-
-Either way this puts `fdoc` in `~/.local/bin`, which needs to be on your `PATH`. Check it with `fdoc --version`.
+fdoc writes to the project's `output_dir`, which is `./doc` next to the project file by default, or to the directory given with `-o`.
 
 For Markdown output, also install [rumdl](https://rumdl.dev), which formats the files. It is optional, and can be installed with either of these:
 
@@ -246,7 +236,7 @@ pixi run bench path/to/ford.md ...
 
 ## Development
 
-The project is built with fpm, and pixi provides everything else:
+CMake builds and installs fdoc. The tests still run with [fpm](https://fpm.fortran-lang.org), which builds from the same sources, and pixi provides everything else:
 
 ```
 pixi run build           # build fdoc
@@ -271,16 +261,16 @@ File statements in parallel code go inside `!$omp critical (file_io)`. In libgfo
 
 | Package | Used for |
 |---|---|
-| [fformat](https://github.com/jacobwilliams/fformat) | Tokens, statements and structure of Fortran source |
-| [fregex](https://github.com/jacobwilliams/fregex) | Exclude patterns, through fformat |
+| [fformat](https://github.com/jacobwilliams/fformat) | Tokens, statements and structure of Fortran source (in `src/vendor`) |
+| [fregex](https://github.com/jacobwilliams/fregex) | Exclude patterns, through fformat (in `src/vendor`) |
 | OpenMP | Parallel parsing and rendering |
 | [rumdl](https://rumdl.dev) | Formatting Markdown output (optional, run as a separate program) |
 | [test-drive](https://github.com/fortran-lang/test-drive) | Tests |
 
-fpm fetches the Fortran packages. FORD and Python are needed only for `bench`, not to run fdoc.
+The files of fformat and fregex that fdoc uses are copied into `src/vendor`, with their licenses; `src/vendor/README.md` says which versions. Only test-drive is fetched, by fpm, for the tests. FORD and Python are needed only for `bench`, not to run fdoc.
 
 Generated sites load [MathJax](https://www.mathjax.org) from a CDN, only on pages that contain math, and [Mermaid](https://mermaid.js.org) likewise, only on pages with a `mermaid` code block.
 
 ## License
 
-fdoc is released under the [MIT License](https://github.com/jacobwilliams/fdoc/blob/master/LICENSE). It is an independent program, not derived from FORD's code, and owes its project file format and doc comment conventions to FORD. [src/fdoc_fypp.f90](https://github.com/jacobwilliams/fdoc/blob/master/src/fdoc_fypp.f90) is a partial port of [Fypp](https://github.com/aradi/fypp) by Bálint Aradi, and keeps its BSD 2-clause license notice.
+fdoc is released under the [MIT License](https://github.com/jacobwilliams/fdoc/blob/master/LICENSE). It is an independent program, not derived from FORD's code, and owes its project file format and doc comment conventions to FORD. [src/fdoc_fypp.f90](src/fdoc_fypp.f90) is a partial port of [Fypp](https://github.com/aradi/fypp) by Bálint Aradi, and keeps its BSD 2-clause license notice. The files in [src/vendor](src/vendor) are from fformat and fregex by Jacob Williams, under the MIT License.

@@ -23,7 +23,6 @@ implicit-external = false
 source-form = "free"
 
 [dependencies]
-fformat = { git = "https://github.com/jacobwilliams/fformat.git", tag = "1.0.3" }
 openmp = "*"
 
 [dev-dependencies]
