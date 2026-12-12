@@ -68,6 +68,7 @@ subroutine test_markdown_output(error)
                           '!! ## `a_b` - c'//NL//'!!'//NL//'!! ### Given {#mine}'//NL//'!!'//NL// &
                           '!! A [link](other.html#'//NL//'!! part) here.'//NL// &
                           'use g, only: i'//NL//'use G, only: j'//NL//'use iso_c_binding'//NL//'contains'//NL// &
+                          '!> Say "hi" \ to `a`.'//NL// &
                           'function f(a)'//NL//'integer :: a, f !! the a|b'//NL//'end function f'//NL// &
                           'end module m'//NL, stat, errmsg)
     call check(error, stat, 0, 'the source')
@@ -101,8 +102,19 @@ subroutine test_markdown_output(error)
     if (allocated(error)) return
     call check(error, index(text, '[link](other.md#part)') > 0, 'a link over two lines')
     if (allocated(error)) return
+    call check(error, index(text, '---'//NL//'title: "module m"'//NL//'linkTitle: "m"'//NL// &
+                            'description: "Uses $x$ and f."'//NL//'params:'//NL//'  kind: "module"'//NL//'---'//NL) == 1, &
+               'front matter, with the summary as plain text')
+    if (allocated(error)) return
+    call check(error, index(text, '# module') == 0, 'no title heading')
+    if (allocated(error)) return
     call read_whole_file(ROOT//'/doc/proc/f.md', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the procedure')
+    if (allocated(error)) return
+    call check(error, index(text, 'description: "Say \"hi\" \\ to a."'//NL) > 0, 'quotes and backslashes escaped')
+    if (allocated(error)) return
+    call check(error, index(text, '  kind: "function"'//NL//'  unit: "m"'//NL//'  unit_page: "module/m"'//NL//'---') > 0, &
+               'the unit of a procedure')
     if (allocated(error)) return
     call check(error, index(text, 'the a\|b') > 0, 'a bar in a table')
     if (allocated(error)) return
@@ -188,7 +200,7 @@ subroutine test_logo(error)
     call read_whole_file(WITH_LOGO//'/doc/index.md', text, stat, errmsg)
     call check(error, stat, 0, 'the main page')
     if (allocated(error)) return
-    call check(error, index(text, '![](logo.svg)'//NL) == 1, 'it is on the page, first')
+    call check(error, index(text, '---'//NL//NL//'![](logo.svg)'//NL) > 0, 'it is on the page, first after the front matter')
     call remove_directory(WITH_LOGO)
 end subroutine test_logo
 
@@ -363,7 +375,7 @@ subroutine test_bound_private(error)
     call read_whole_file(ROOT//'/doc/proc/geo.md', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the procedure')
     if (allocated(error)) return
-    call check(error, index(text, '# subroutine `geo`') > 0, 'called a subroutine')
+    call check(error, index(text, 'title: "subroutine geo"') > 0, 'called a subroutine')
     if (allocated(error)) return
     call check(error, index(text, 'Summary of the interface.') > 0 .and. index(text, 'the context') > 0, &
                'the summary and the arguments of the interface')

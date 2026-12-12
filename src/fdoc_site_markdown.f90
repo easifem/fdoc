@@ -849,6 +849,159 @@ subroutine breadcrumbs(site, id, b)
     call add(b, NL//NL)
 end subroutine breadcrumbs
 
+!> Write the YAML front matter that starts each page, for Hugo: its `title`, the shorter `link_title`
+!> for menus, a `description` from the Markdown `summary`, and under `params` what the page is (`kind`)
+!> and the program unit it belongs to (`unit`, whose page is `unit_page`). Empty values are left out.
+subroutine front_matter(title, link_title, kind, summary, unit, unit_page, b)
+    character(len=*), intent(in) :: title       !! the title
+    character(len=*), intent(in) :: link_title  !! the title in menus
+    character(len=*), intent(in) :: kind        !! what the page is, such as `subroutine` or `list`
+    character(len=*), intent(in) :: summary     !! the summary, as Markdown
+    character(len=*), intent(in) :: unit        !! the name of the unit it belongs to
+    character(len=*), intent(in) :: unit_page   !! the page of that unit, without `.md`
+    type(buffer_t), intent(inout) :: b          !! the Markdown
+    character(len=:), allocatable :: description
+
+    call add(b, '---'//NL)
+    call yaml_pair('title', title, 0, b)
+    call yaml_pair('linkTitle', link_title, 0, b)
+    call plain_text(summary, description)
+    call yaml_pair('description', description, 0, b)
+    if (len(kind) > 0 .or. len(unit) > 0) then
+        call add(b, 'params:'//NL)
+        call yaml_pair('kind', kind, 2, b)
+        call yaml_pair('unit', unit, 2, b)
+        call yaml_pair('unit_page', unit_page, 2, b)
+    end if
+    call add(b, '---'//NL//NL)
+end subroutine front_matter
+
+!> Write `key: "value"` as YAML, indented by `indent` spaces, unless `value` is empty.
+subroutine yaml_pair(key, value, indent, b)
+    character(len=*), intent(in) :: key     !! the key
+    character(len=*), intent(in) :: value   !! the value
+    integer, intent(in) :: indent           !! the indentation
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    integer :: k
+
+    if (len(value) == 0) return
+    call add(b, repeat(' ', indent)//key//': "')
+    do k = 1, len(value)
+        select case (value(k:k))
+        case ('"', '\')
+            call add(b, '\'//value(k:k))
+        case default
+            if (iachar(value(k:k)) < 32) then
+                call add(b, ' ')
+            else
+                call add(b, value(k:k))
+            end if
+        end select
+    end do
+    call add(b, '"'//NL)
+end subroutine yaml_pair
+
+!> The text of Markdown `markdown` on one line, for a description: links become their text, and HTML
+!> tags, backticks and `**` are dropped.
+recursive subroutine plain_text(markdown, text)
+    character(len=*), intent(in) :: markdown            !! the Markdown
+    character(len=:), allocatable, intent(out) :: text  !! the text
+    type(buffer_t) :: b
+    character(len=:), allocatable :: whole, inner
+    integer :: k, close, finish
+    logical :: space
+
+    k = 1
+    space = .false.
+    do while (k <= len(markdown))
+        select case (markdown(k:k))
+        case (' ', achar(9), achar(10), achar(13))
+            space = .true.
+            k = k + 1
+            cycle
+        end select
+        if (space) call add(b, ' ')
+        space = .false.
+        select case (markdown(k:k))
+        case ('[')
+            ! a link: keep its text
+            close = index(markdown(k:), '](')
+            finish = 0
+            if (close > 0) finish = index(markdown(k + close:), ')')
+            if (close > 0 .and. finish > 0 .and. index(markdown(k:k + close), achar(10)) == 0) then
+                call plain_text(markdown(k + 1:k + close - 2), inner)
+                call add(b, inner)
+                k = k + close + finish
+                cycle
+            end if
+            call add(b, '[')
+        case ('!')
+            if (k == len(markdown)) then
+                call add(b, '!')
+            else if (markdown(k + 1:k + 1) /= '[') then
+                call add(b, '!')
+            end if
+        case ('<')
+            ! an HTML tag
+            if (k < len(markdown)) then
+                if (verify(markdown(k + 1:k + 1), 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ/') == 0) then
+                    finish = index(markdown(k:), '>')
+                    if (finish > 0) then
+                        k = k + finish
+                        cycle
+                    end if
+                end if
+            end if
+            call add(b, '<')
+        case ('`')
+        case ('*')
+            if (k < len(markdown)) then
+                if (markdown(k + 1:k + 1) == '*') then
+                    k = k + 2
+                    cycle
+                end if
+            end if
+            call add(b, '*')
+        case default
+            call add(b, markdown(k:k))
+        end select
+        k = k + 1
+    end do
+    call take(b, whole)
+    text = trim(adjustl(whole))
+end subroutine plain_text
+
+!> The program unit that holds entity `id`, or that submodule `id` extends, and its page without `.md`, or
+!> `''` if there is none.
+subroutine owning_unit(site, id, name, page)
+    type(site_t), intent(in) :: site                    !! the site
+    integer, intent(in) :: id                           !! the entity
+    character(len=:), allocatable, intent(out) :: name  !! the name of the unit
+    character(len=:), allocatable, intent(out) :: page  !! its page
+    integer :: unit
+
+    name = ''
+    page = ''
+    unit = site%p%list%box(id)%e%parent
+    ! a submodule belongs to the module or submodule it extends
+    if (site%p%list%box(id)%e%kind == E_SUBMODULE) then
+        unit = site%p%list%box(id)%e%parent_submodule_id
+        if (unit == 0) unit = site%p%list%box(id)%e%ancestor_id
+    end if
+    do while (unit > 0)
+        select case (site%p%list%box(unit)%e%kind)
+        case (E_MODULE, E_SUBMODULE, E_PROGRAM, E_BLOCKDATA)
+            exit
+        end select
+        unit = site%p%list%box(unit)%e%parent
+    end do
+    if (unit <= 0) return
+    if (.not. is_shown(site%p%list, unit)) return
+    name = site%p%list%box(unit)%e%name
+    call entity_url(site%p%list, unit, page)
+    if (ends_with(page, '.html')) page = page(:len(page) - 5)
+end subroutine owning_unit
+
 !> Write the title of the page of entity `id`, what is known about it, and its documentation.
 subroutine entity_title(site, id, word, b)
     type(site_t), intent(in) :: site        !! the site
@@ -856,14 +1009,15 @@ subroutine entity_title(site, id, word, b)
     character(len=*), intent(in) :: word    !! what it is
     type(buffer_t), intent(inout) :: b      !! the Markdown
     type(buffer_t) :: words
-    character(len=:), allocatable :: text
+    character(len=:), allocatable :: text, unit, unit_page, summary
     integer :: k
 
     associate (e => site%p%list%box(id)%e)
+        call owning_unit(site, id, unit, unit_page)
+        summary = ''
+        if (allocated(e%summary)) summary = e%summary
+        call front_matter(word//' '//display_name(e), display_name(e), word, summary, unit, unit_page, b)
         call breadcrumbs(site, id, b)
-        call add(b, '# '//word//' ')
-        call add_code(display_name(e), b)
-        call add(b, NL//NL)
         call procedure_attributes(e, words)
         if (allocated(e%permission)) then
             if (e%permission /= 'public' .and. e%kind /= E_MODULE .and. e%kind /= E_SUBMODULE .and. e%kind /= E_FILE .and. &
@@ -1052,7 +1206,7 @@ subroutine list_page(site, which, text)
     type(buffer_t) :: b, cell
     integer :: k
 
-    call add(b, '# '//trim(LIST_TITLE(which))//NL//NL)
+    call front_matter(trim(LIST_TITLE(which)), trim(LIST_TITLE(which)), 'list', '', '', '', b)
     select case (which)
     case (LIST_MODULES, LIST_PROGRAMS, LIST_BLOCKDATA)
         call table_head(trim(LIST_NOUN(which))//' | Source File | Description', b)
@@ -1101,9 +1255,11 @@ subroutine index_page(site, front, text)
     integer :: k, up, depth
 
     associate (s => site%s)
+        name = ''
+        if (allocated(s%summary)) name = s%summary
+        call front_matter(s%project, s%project, 'index', name, '', '', b)
         call logo_name(s, name)
         if (len(name) > 0) call add(b, '![]('//name//')'//NL//NL)
-        call add(b, '# '//s%project//NL//NL)
         if (allocated(s%summary)) call add(b, s%summary//NL//NL)
         if (allocated(s%author)) call add(b, 'By '//s%author//NL//NL)
         call link_line(s%project_github, 'Source on GitHub', links)
@@ -1147,7 +1303,7 @@ subroutine static_page(site, k, text)
     type(buffer_t) :: b
 
     associate (page => site%pages(k))
-        call add(b, '# '//page%title//NL//NL)
+        call front_matter(page%title, page%title, 'page', '', '', '', b)
         if (allocated(page%author)) call add(b, '- **author:** '//page%author//NL)
         if (allocated(page%date)) call add(b, '- **date:** '//page%date//NL)
         if (allocated(page%author) .or. allocated(page%date)) call add(b, NL)

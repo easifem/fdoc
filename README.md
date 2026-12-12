@@ -145,6 +145,33 @@ The pages have signatures, tables of arguments, components and variables, what e
 
 There are no graphs, no search and no `modules.json`.
 
+### Front matter
+
+Each page starts with YAML front matter for [Hugo](https://gohugo.io), in place of a `# ` title heading:
+
+```yaml
+---
+title: "interface obj_Run"
+linkTitle: "obj_Run"
+description: "Run the kernel"
+params:
+  kind: "interface"
+  unit: "TDGLinearDiffusion_Class"
+  unit_page: "module/tdglineardiffusion_class"
+---
+```
+
+| Key | Value |
+|---|---|
+| `title` | What the page is and its name, such as `subroutine obj_Run`, or the title of a list or static page, or the project's name on the front page |
+| `linkTitle` | The name alone, for menus |
+| `description` | The summary, as plain text on one line: links become their text, and backticks and HTML tags are dropped. Left out if there is none |
+| `params.kind` | `module`, `submodule`, `subroutine`, `function`, `module procedure`, `interface`, `abstract interface`, `type`, `program`, `block data`, `namelist`, `file`, `list`, `page` or `index` |
+| `params.unit` | The module, submodule or program that holds it. For a submodule, the module or submodule it extends. Left out if there is none |
+| `params.unit_page` | The page of `unit`, relative to the output directory, without `.md` |
+
+`kind` and `unit` go under `params`, as Hugo keeps `kind` for itself. A separate module procedure's `unit` is the module of its interface, as that is where its page is.
+
 ### Formatting
 
 Once the pages are written, fdoc runs `rumdl fmt` on the output directory, to tidy the blank lines, list markers, indentation and trailing spaces that come from doc comments. Only rules for layout are enabled, as rumdl's other rules change heading levels, emphasis and the spaces in math. Links, code blocks and wording stay as they were, and any rumdl configuration of your own is ignored. The rules are listed in `new_settings` in `src/fdoc_settings.f90`.
