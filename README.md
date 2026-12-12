@@ -266,8 +266,7 @@ pixi run bench path/to/ford.md ...
 3. **Parsing** runs in parallel. [fformat](https://github.com/jacobwilliams/fformat) splits each file into tokens and statements and works out its structure, and fdoc reads the declarations and doc comments from those.
 4. **Linking** connects names across the project: `use` statements, inheritance, interfaces, bindings and calls.
 5. **Markdown** is converted to HTML in parallel, by a converter that follows the dialect of Python-Markdown.
-6. **Graphs** are laid out in parallel by [fdot](https://github.com/jacobwilliams/fdot), a Fortran port of the layout of Graphviz `dot`, with no files and no other process.
-7. **Pages** are rendered in parallel and written out. For Markdown output, steps 5 and 6 are replaced: doc comments stay Markdown, with links and extensions resolved, and there are no graphs. The files are then formatted.
+6. **Pages** are rendered in parallel and written out. For Markdown output, step 5 is replaced: doc comments stay Markdown, with links and extensions resolved. The files are then formatted.
 
 ## Development
 
@@ -306,7 +305,6 @@ File statements in parallel code go inside `!$omp critical (file_io)`. In libgfo
 
 | Package | Used for |
 |---|---|
-| [fdot](https://github.com/jacobwilliams/fdot) | Laying out and drawing graphs |
 | [fformat](https://github.com/jacobwilliams/fformat) | Tokens, statements and structure of Fortran source |
 | [JSON-Fortran](https://github.com/jacobwilliams/json-fortran) | `modules.json` and the search index |
 | [TOML Fortran](https://github.com/toml-f/toml-f) | Settings in `fpm.toml` |
@@ -321,4 +319,4 @@ Generated sites load [MathJax](https://www.mathjax.org) from a CDN, only on page
 
 ## License
 
-fdoc is released under the [MIT License](https://github.com/jacobwilliams/fdoc/blob/master/LICENSE). It is an independent program, not derived from FORD's code, and owes its project file format and doc comment conventions to FORD. [src/fdoc_fypp.f90](https://github.com/jacobwilliams/fdoc/blob/master/src/fdoc_fypp.f90) is a partial port of [Fypp](https://github.com/aradi/fypp) by Bálint Aradi, and keeps its BSD 2-clause license notice. Binaries of fdoc include [fdot](https://github.com/jacobwilliams/fdot), a port of part of [Graphviz](https://graphviz.org), which is under the Eclipse Public License 2.0.
+fdoc is released under the [MIT License](https://github.com/jacobwilliams/fdoc/blob/master/LICENSE). It is an independent program, not derived from FORD's code, and owes its project file format and doc comment conventions to FORD. [src/fdoc_fypp.f90](https://github.com/jacobwilliams/fdoc/blob/master/src/fdoc_fypp.f90) is a partial port of [Fypp](https://github.com/aradi/fypp) by Bálint Aradi, and keeps its BSD 2-clause license notice.
