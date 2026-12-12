@@ -212,7 +212,7 @@ subroutine test_missing_logo(error)
     call remove_directory(NO_LOGO)
 end subroutine test_missing_logo
 
-!> Checks: a `use` of a module of an external project links to it, with several variables in the module.
+!> Checks: an external project is not read, and does not stop the run; its module is named without a link.
 subroutine test_external(error)
     type(error_type), allocatable, intent(out) :: error     !! the failure, if any
     character(len=*), parameter :: ROOT = 'build/test site external'
@@ -237,8 +237,7 @@ subroutine test_external(error)
     call read_whole_file(ROOT//'/doc/module/m.md', text, stat, errmsg)
     call check(error, stat, 0, 'the page of the module')
     if (allocated(error)) return
-    call check(error, index(text, '- [`lib`](') > 0 .and. index(text, '/other/module/lib.html)') > 0, &
-               'it links to the external module')
+    call check(error, index(text, '- `lib`'//NL) > 0, 'the module of the external project, without a link')
     call remove_directory(ROOT)
 end subroutine test_external
 

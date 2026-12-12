@@ -5,7 +5,6 @@ module fdoc_settings
 !! [[set_option]], which takes the option's values as a list of strings, the form the project file
 !! gives them.
 use omp_lib, only: omp_get_num_procs
-use json_module, only: json_core, json_value
 use ffmt_strings, only: to_s
 use fdoc_util
 implicit none
@@ -486,16 +485,16 @@ contains
 
 end subroutine finish_settings
 
-!> The settings as a JSON object, for comparison with FORD's. Unset options are `null`.
+!> The settings as the metadata of a project file: `key: value` lines, with more values of a key on lines
+!> indented by four blanks. Options that are not set, and empty lists, are left out.
 function dump_settings(s) result(text)
     type(settings_t), intent(in) :: s       !! the settings
     character(len=:), allocatable :: text
-    type(json_core) :: json
-    type(json_value), pointer :: root, group
+    character, parameter :: NL = achar(10)
+    character(len=*), parameter :: MORE = '    '
     integer :: k
 
-    call json%initialize()
-    call json%create_object(root, '')
+    text = ''
     call put_text('author', s%author)
     call put_text('author_description', s%author_description)
     call put_text('author_pic', s%author_pic)
@@ -562,9 +561,9 @@ function dump_settings(s) result(text)
     call put_logical('show_proc_parent', s%show_proc_parent)
     call put_logical('source', s%source)
     call put_logical('warn', s%warn)
-    call json%add(root, 'graph_maxdepth', s%graph_maxdepth)
-    call json%add(root, 'graph_maxnodes', s%graph_maxnodes)
-    call json%add(root, 'max_frontpage_items', s%max_frontpage_items)
+    call put_line('graph_maxdepth', to_s(s%graph_maxdepth))
+    call put_line('graph_maxnodes', to_s(s%graph_maxnodes))
+    call put_line('max_frontpage_items', to_s(s%max_frontpage_items))
     call put_list('copy_subdir', s%copy_subdir)
     call put_list('display', s%display)
     call put_list('exclude', s%exclude)
@@ -578,60 +577,73 @@ function dump_settings(s) result(text)
     call put_list('macro', s%macro)
     call put_list('md_extensions', s%md_extensions)
     call put_list('src_dir', s%src_dir)
-    call put_map('alias', s%alias)
-    call put_map('external', s%external)
-    call put_map('extra_mods', s%extra_mods)
-    call json%create_object(group, 'extra_filetypes')
-    call json%add(root, group)
+    call put_map('alias', s%alias, ' = ')
+    call put_map('external', s%external, ' = ')
+    call put_map('extra_mods', s%extra_mods, ': ')
     do k = 1, size(s%extra_filetypes)
-        call json%add(group, s%extra_filetypes(k)%extension, s%extra_filetypes(k)%comment)
+        associate (f => s%extra_filetypes(k))
+            if (k == 1) then
+                text = text//'extra_filetypes: '
+            else
+                text = text//MORE
+            end if
+            text = text//f%extension//' '//f%comment
+            if (allocated(f%lexer)) text = text//' '//f%lexer
+            text = text//NL
+        end associate
     end do
-    call json%serialize(root, text)
-    call json%destroy(root)
 
 contains
 
-    !> Add a text option, `null` if it is not set.
+    !> Add the line of an option, with each further line of `value` indented, so that it stays part of it.
+    subroutine put_line(key, value)
+        character(len=*), intent(in) :: key     !! the option
+        character(len=*), intent(in) :: value   !! its value
+        integer :: j
+        text = text//key//': '
+        do j = 1, len(value)
+            text = text//value(j:j)
+            if (value(j:j) == NL) text = text//MORE
+        end do
+        text = text//NL
+    end subroutine put_line
+
+    !> Add a text option, if it is set.
     subroutine put_text(key, value)
         character(len=*), intent(in) :: key                 !! the option
         character(len=:), allocatable, intent(in) :: value  !! its value
-        if (allocated(value)) then
-            call json%add(root, key, value)
-        else
-            call json%add(root, key)
-        end if
+        if (allocated(value)) call put_line(key, value)
     end subroutine put_text
 
     !> Add a logical option.
     subroutine put_logical(key, value)
         character(len=*), intent(in) :: key     !! the option
         logical, intent(in) :: value            !! its value
-        call json%add(root, key, value)
+        call put_line(key, trim(merge('true ', 'false', value)))
     end subroutine put_logical
 
-    !> Add a list option.
+    !> Add a list option, if it has values: the first on the line of the key, the others after it.
     subroutine put_list(key, list)
         character(len=*), intent(in) :: key     !! the option
         type(string_t), intent(in) :: list(:)   !! its values
-        type(json_value), pointer :: array
         integer :: j
-        call json%create_array(array, key)
-        call json%add(root, array)
-        do j = 1, size(list)
-            call json%add(array, '', list(j)%s)
+        if (size(list) == 0) return
+        call put_line(key, list(1)%s)
+        do j = 2, size(list)
+            text = text//MORE//list(j)%s//NL
         end do
     end subroutine put_list
 
-    !> Add a map option.
-    subroutine put_map(key, map)
+    !> Add a map option, if it has entries, each written `key`, `sep`, `value`.
+    subroutine put_map(key, map, sep)
         character(len=*), intent(in) :: key         !! the option
         type(map_entry_t), intent(in) :: map(:)     !! its entries
-        type(json_value), pointer :: object
+        character(len=*), intent(in) :: sep         !! between the key and the value of an entry
         integer :: j
-        call json%create_object(object, key)
-        call json%add(root, object)
-        do j = 1, size(map)
-            call json%add(object, map(j)%key, map(j)%value)
+        if (size(map) == 0) return
+        call put_line(key, map(1)%key//sep//map(1)%value)
+        do j = 2, size(map)
+            text = text//MORE//map(j)%key//sep//map(j)%value//NL
         end do
     end subroutine put_map
 

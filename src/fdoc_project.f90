@@ -11,7 +11,6 @@ module fdoc_project
 !! ```
 !!
 !! Hiding comes last, so that names can still be found in what will not be shown.
-use json_module, only: json_core, json_value
 use fdoc_util
 use fdoc_model
 use fdoc_settings, only: settings_t
@@ -19,12 +18,11 @@ use ffmt_fs, only: parent_directory
 use fdoc_input, only: find_sources, load_source, runs_command, expand_includes
 use fdoc_progress, only: progress_start, progress_tick, progress_finish, warn
 use fdoc_parser, only: parse_file
-use fdoc_shell, only: make_directory, quoted, quoted_path, run_command
 use fdoc_urls, only: is_shown
 implicit none
 private
 
-public :: load_project_sources, correlate, prune, public_symbols, find_symbol
+public :: load_project_sources, correlate, prune, find_symbol
 
 type, public :: symbol_t
     !! An entity under the name it is known by in some scope.
@@ -59,22 +57,6 @@ type, public :: project_t
 end type project_t
 
 contains
-
-!> The public names of module `which` in a category: 1 procedures, 2 abstract interfaces, 3 types,
-!> 4 variables.
-function public_symbols(p, which, category) result(symbols)
-    type(project_t), intent(in) :: p    !! the project
-    integer, intent(in) :: which        !! position in `p%modules`
-    integer, intent(in) :: category     !! the category
-    type(symbol_t), allocatable :: symbols(:)
-
-    select case (category)
-    case (1); symbols = p%pub(which)%procs%s(:p%pub(which)%procs%n)
-    case (2); symbols = p%pub(which)%absints%s(:p%pub(which)%absints%n)
-    case (3); symbols = p%pub(which)%types%s(:p%pub(which)%types%n)
-    case default; symbols = p%pub(which)%vars%s(:p%pub(which)%vars%n)
-    end select
-end function public_symbols
 
 !> Find, load and parse the source files, and merge the results into `p`.
 subroutine load_project_sources(s, p, stat, errmsg)
@@ -196,7 +178,8 @@ subroutine correlate(p, s)
     end do
 end subroutine correlate
 
-!> Add modules documented elsewhere: `extra_mods`, and the `modules.json` of external projects.
+!> Add modules documented elsewhere, from `extra_mods`. External projects (`external`) are not read: fdoc
+!> does not read the `modules.json` of other projects.
 subroutine add_external_modules(p, s)
     type(project_t), intent(inout) :: p     !! the project
     type(settings_t), intent(in) :: s       !! the settings
@@ -212,124 +195,7 @@ subroutine add_external_modules(p, s)
         end associate
         call push_int(p%modules, id)
     end do
-    do k = 1, size(s%external)
-        call load_external_project(p, s, s%external(k)%value)
-    end do
 end subroutine add_external_modules
-
-!> Add the modules in the `modules.json` of an external project at `url`, a path or a web address.
-subroutine load_external_project(p, s, url)
-    type(project_t), intent(inout) :: p     !! the project
-    type(settings_t), intent(in) :: s       !! the settings
-    character(len=*), intent(in) :: url     !! where the project's documentation is
-    type(json_core) :: json
-    type(json_value), pointer :: root, modules, item
-    character(len=:), allocatable :: path, base, fetched
-    character(len=32) :: tag
-    logical :: found, remote
-    integer :: k, n, id, status
-
-    remote = starts_with(url, 'http://') .or. starts_with(url, 'https://')
-    if (remote) then
-        base = url
-        if (.not. ends_with(base, '/')) base = base//'/'
-        call unique_tag(tag)
-        fetched = s%output_dir//'/.external-modules-'//trim(tag)//'.json'
-        call make_directory(s%output_dir, status)
-        call run_command('curl -fsSL -o '//quoted_path(fetched)//' '//quoted(base//'modules.json'), status)
-        path = fetched
-        if (status /= 0) then
-            call warn("Could not open external URL '"//url//"'")
-            return
-        end if
-    else
-        base = resolve_path(s%directory, url)//'/'
-        path = base//'modules.json'
-    end if
-
-    call json%initialize()
-    call json%load(path, root)
-    if (remote) then
-        call remove_file(fetched)
-    end if
-    if (json%failed()) then
-        call json%clear_exceptions()
-        call warn("Could not open external URL '"//url//"'")
-        return
-    end if
-    call json%get_child(root, 'modules', modules, found)
-    if (found) then
-        call json%info(modules, n_children=n)
-        do k = 1, n
-            call json%get_child(modules, k, item, found)
-            call read_external(p, json, item, base, 0, id)
-            if (id > 0) call push_int(p%modules, id)
-        end do
-    end if
-    call json%destroy(root)
-    if (remote) then
-        call remove_file(path)
-    end if
-end subroutine load_external_project
-
-!> Add the entity described by `node` of an external `modules.json`, with those inside it.
-recursive subroutine read_external(p, json, node, base, parent, id)
-    type(project_t), intent(inout) :: p             !! the project
-    type(json_core), intent(inout) :: json          !! the JSON handler
-    type(json_value), pointer, intent(in) :: node   !! the entity
-    character(len=*), intent(in) :: base            !! the external project's address, ending in `/`
-    integer, intent(in) :: parent                   !! the entity it goes in, or 0
-    integer, intent(out) :: id                      !! the new entity, or 0
-    character(len=*), parameter :: LISTS(*) = [character(len=13) :: 'pub_procs', 'pub_absints', 'pub_types', 'pub_vars', &
-                                               'boundprocs', 'variables']
-    character(len=:), allocatable :: name, url, obj, proctype, text
-    type(json_value), pointer :: list, item
-    logical :: found
-    integer :: k, n, j, child, kind
-
-    id = 0
-    call json%get(node, 'name', name, found)
-    if (.not. found) return
-    call json%get(node, 'obj', obj, found)
-    call json%get(node, 'proctype', proctype, found)
-    if (.not. found) proctype = ''
-    select case (obj)
-    case ('module'); kind = E_MODULE
-    case ('type'); kind = E_TYPE
-    case ('variable'); kind = E_VARIABLE
-    case ('boundprocedure'); kind = E_BOUNDPROC
-    case ('interface'); kind = E_INTERFACE
-    case default; kind = merge(E_FUNCTION, E_SUBROUTINE, proctype == 'Function')
-    end select
-    id = p%list%add(kind, parent)
-    call json%get(node, 'external_url', url, found)
-    associate (e => p%list%box(id)%e)
-        e%name = name
-        if (found) then
-            if (starts_with(url, './')) url = url(3:)
-            e%external_url = base//url
-        end if
-        call json%get(node, 'permission', text, found)
-        e%permission = 'public'
-        if (found) e%permission = text
-        call json%get(node, 'vartype', text, found)
-        e%vartype = ''
-        if (found) e%vartype = text
-        allocate (e%attribs(0), e%doc(0), e%meta(0))
-        ! variables share one read-only `no_more`
-        if (kind /= E_VARIABLE) allocate (e%more%uses(0), e%more%public_list(0))
-        e%var_role = VAR_PLAIN
-    end associate
-    do k = 1, size(LISTS)
-        call json%get_child(node, trim(LISTS(k)), list, found)
-        if (.not. found) cycle
-        call json%info(list, n_children=n)
-        do j = 1, n
-            call json%get_child(list, j, item, found)
-            call read_external(p, json, item, base, id, child)
-        end do
-    end do
-end subroutine read_external
 
 !> Find the modules that `use` statements and submodules refer to.
 subroutine link_uses(p)

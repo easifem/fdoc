@@ -14,8 +14,6 @@ integer, parameter, public :: ACTION_RUN = 0       !! generate the documentation
 integer, parameter, public :: ACTION_HELP = 1      !! print the usage
 integer, parameter, public :: ACTION_VERSION = 2   !! print the version
 integer, parameter, public :: ACTION_DUMP = 3      !! print the settings
-integer, parameter, public :: ACTION_DUMP_LINKS = 4 !! print how entities are connected
-integer, parameter, public :: ACTION_MARKDOWN = 5  !! convert a JSON list of Markdown texts
 
 type, public :: option_t
     !! An option given on the command line, in the form [[set_option]] takes.
@@ -56,20 +54,15 @@ function usage() result(text)
            '  -e, --extensions EXT     extension to scan (repeatable)'//NL// &
            '  -m, --macro MACRO        preprocessor macro (repeatable)'//NL// &
            '  -I, --include DIR        directory for include files (repeatable)'//NL// &
-           '  -L, --external_links X   external project: name=path-or-url (repeatable)'//NL// &
            '  -w, --warn               warn about undocumented items'//NL// &
            '  -f, --force              continue reading files after fatal errors'//NL// &
            '  -g, --graph              generate graphs'//NL// &
            '      --no-search          do not build the search index'//NL// &
-           '      --externalize        write modules.json for other projects (default)'//NL// &
-           '      --no-externalize     do not write modules.json'//NL// &
            '  -q, --quiet              suppress normal output'//NL// &
            '      --progress-lines     report progress as lines for another program to read'//NL// &
            '      --debug              show details of fatal errors'//NL// &
            '      --config TOML        other options, as TOML with ; between lines'//NL// &
-           '      --dump-settings      print the settings as JSON and stop'//NL// &
-           '      --dump-links         print how entities are connected as JSON and stop'//NL// &
-           '      --markdown-list FILE convert a JSON list of Markdown texts, to compare with FORD'//NL// &
+           '      --dump-settings      print the settings, as in a project file, and stop'//NL// &
            '  -V, --version            print the version'//NL// &
            '  -h, --help               print this help'//NL
 end function usage
@@ -122,19 +115,12 @@ subroutine parse_args(args, parsed, stat, errmsg)
         case ('-V', '--version'); parsed%action = ACTION_VERSION
         case ('--progress-lines'); parsed%progress_lines = .true.
         case ('--dump-settings'); parsed%action = ACTION_DUMP
-        case ('--dump-links'); parsed%action = ACTION_DUMP_LINKS
-        case ('--markdown-list')
-            parsed%action = ACTION_MARKDOWN
-            call take_value()
-            if (stat == 0) parsed%project_file = value
         case ('-w', '--warn'); call flag('warn', 'true')
         case ('-f', '--force'); call flag('force', 'true')
         case ('-g', '--graph'); call flag('graph', 'true')
         case ('-q', '--quiet'); call flag('quiet', 'true')
         case ('--debug'); call flag('dbg', 'true')
         case ('--no-search'); call flag('search', 'false')
-        case ('--externalize'); call flag('externalize', 'true')
-        case ('--no-externalize'); call flag('externalize', 'false')
         case ('-d', '--src_dir'); call valued('src_dir', .true.)
         case ('-p', '--page_dir'); call valued('page_dir', .false.)
         case ('-o', '--output_dir'); call valued('output_dir', .false.)
@@ -147,7 +133,6 @@ subroutine parse_args(args, parsed, stat, errmsg)
         case ('-e', '--extensions'); call valued('extensions', .true.)
         case ('-m', '--macro'); call valued('macro', .true.)
         case ('-I', '--include'); call valued('include', .true.)
-        case ('-L', '--external_links'); call valued('external', .true.)
         case ('--config')
             call take_value()
             if (stat == 0) parsed%config = value

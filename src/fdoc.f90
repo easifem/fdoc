@@ -16,20 +16,18 @@ module fdoc
 use iso_fortran_env, only: error_unit, output_unit
 use ffmt_fs, only: parent_directory
 use fdoc_util, only: string_t
-use fdoc_cli, only: args_t, parse_args, apply_args, usage, VERSION, ACTION_HELP, ACTION_VERSION, ACTION_DUMP, &
-                    ACTION_DUMP_LINKS, ACTION_MARKDOWN
-use fdoc_settings, only: settings_t, check_settings, finish_settings, dump_settings, map_entry_t
+use fdoc_cli, only: args_t, parse_args, apply_args, usage, VERSION, ACTION_HELP, ACTION_VERSION, ACTION_DUMP
+use fdoc_settings, only: settings_t, check_settings, finish_settings, dump_settings
 use fdoc_project_file, only: load_project, apply_toml_string
 use fdoc_project, only: project_t, load_project_sources, correlate, prune
-use fdoc_links, only: link_project, dump_links
-use fdoc_markdown, only: markdown_to_html, markdown_options_t
+use fdoc_links, only: link_project
+use fdoc_markdown, only: markdown_options_t
 use fdoc_docs, only: base_options, render_documentation, render_text, collect_abbreviations
 use fdoc_site, only: assign_pages
 use fdoc_site_markdown, only: write_markdown_site
 use fdoc_urls, only: index_entity_names
 use fdoc_pages, only: load_pages, page_t
 use fdoc_progress, only: progress_enable, progress_start, progress_finish, progress_summary, warn
-use json_module, only: json_core, json_value
 implicit none
 private
 
@@ -66,11 +64,6 @@ integer function run(args) result(status)
         return
     end if
 
-    if (parsed%action == ACTION_MARKDOWN) then
-        call markdown_list(parsed%project_file)
-        return
-    end if
-
     directory = '.'
     if (len(parsed%project_file) > 0) directory = parent_directory(parsed%project_file)
     call load_project(parsed%project_file, directory, s, body, stat, errmsg)
@@ -90,9 +83,7 @@ integer function run(args) result(status)
         return
     end if
 
-    if (parsed%action /= ACTION_DUMP_LINKS .and. (parsed%progress_lines .or. .not. s%quiet)) then
-        call progress_enable(parsed%progress_lines)
-    end if
+    if (parsed%progress_lines .or. .not. s%quiet) call progress_enable(parsed%progress_lines)
     call warn_unsupported(s)
     call load_project_sources(s, p, stat, errmsg)
     if (stat /= 0) then
@@ -105,10 +96,6 @@ integer function run(args) result(status)
     call link_project(p)
     call prune(p, s)
     call progress_finish()
-    if (parsed%action == ACTION_DUMP_LINKS) then
-        call write_text(dump_links(p))
-        return
-    end if
     call assign_pages(p)
     call base_options(s, '..', options)
     call collect_abbreviations(p, options)
@@ -135,6 +122,8 @@ subroutine warn_unsupported(s)
 
     if (size(s%html_template_dir) > 0) call warn('html_template_dir has no effect: fdoc does not use templates')
     if (s%graph) call warn('graph has no effect: Markdown output has no graphs')
+    if (size(s%external) > 0) call warn('external: the projects are not read, so their modules are not linked; '// &
+                                        'extra_mods can link them')
     do k = 1, size(s%md_extensions)
         select case (s%md_extensions(k)%s)
         case ('markdown.extensions.toc', 'toc', 'markdown.extensions.smarty', 'smarty')
@@ -144,39 +133,5 @@ subroutine warn_unsupported(s)
         end select
     end do
 end subroutine warn_unsupported
-
-!> Convert the Markdown texts in JSON array file `path`, and print the results as a JSON array.
-subroutine markdown_list(path)
-    character(len=*), intent(in) :: path    !! the file
-    type(json_core) :: json
-    type(json_value), pointer :: root, item, results
-    type(markdown_options_t) :: options
-    character(len=:), allocatable :: source, html, text
-    logical :: found
-    integer :: k, n
-
-    options%base_path = '.'
-    options%aliases = [map_entry_t('url', 'URL'), map_entry_t('media', 'MEDIA'), map_entry_t('page', 'PAGE')]
-    call json%initialize()
-    call json%load(path, root)
-    call json%info(root, n_children=n)
-    call json%create_array(results, '')
-    do k = 1, n
-        call json%get_child(root, k, item, found)
-        call json%get(item, source)
-        call markdown_to_html(source, options, html)
-        call json%add(results, '', html)
-    end do
-    call json%serialize(results, text)
-    call write_text(text)
-    call json%destroy(root)
-    call json%destroy(results)
-end subroutine markdown_list
-
-!> Write `text` to standard output.
-subroutine write_text(text)
-    character(len=*), intent(in) :: text    !! the text
-    write (output_unit, '(a)', advance='no') text
-end subroutine write_text
 
 end module fdoc

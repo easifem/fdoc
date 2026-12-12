@@ -15,7 +15,6 @@ check-docs = { cmd = "python tools/check_docs.py", description = "Check that eve
 check-standard = { cmd = "python tools/check_standard.py", description = "Check that the code is standard Fortran" }
 check-threads = { cmd = "python tools/check_threads.py", depends-on = ["build"], description = "Check that code running in parallel avoids deferred-length function results" }
 bench = { cmd = "python tools/benchmark.py", description = "Compare the speed of fdoc and FORD: pixi run bench PROJECT_FILE..." }
-compare = { cmd = "python tools/compare.py", description = "Compare fdoc with FORD: pixi run compare settings PROJECT_FILE..." }
 
 [dependencies]
 gfortran = "16.*"

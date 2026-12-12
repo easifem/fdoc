@@ -1,6 +1,5 @@
 module fdoc_links
 !! Connecting names to entities: bindings, interfaces, implementations and procedure calls.
-use json_module, only: json_core, json_value
 use fdoc_util
 use fdoc_model
 use fdoc_project, only: project_t, find_symbol
@@ -8,7 +7,7 @@ use fdoc_progress, only: progress_tick
 implicit none
 private
 
-public :: link_project, dump_links
+public :: link_project
 
 contains
 
@@ -297,124 +296,5 @@ integer function variable_type(p, id) result(found)
         found = find_symbol(p, v%parent, lowercase(v%proto(1)%s), 3)
     end associate
 end function variable_type
-
-!> How entities are connected, as JSON, for comparison with FORD.
-function dump_links(p) result(text)
-    type(project_t), intent(in) :: p    !! the project
-    character(len=:), allocatable :: text
-    type(json_core) :: json
-    type(json_value), pointer :: root, node
-    integer :: k
-
-    call json%initialize()
-    call json%create_object(root, '')
-    do k = 1, p%list%n
-        associate (e => p%list%box(k)%e)
-            select case (e%kind)
-            case (E_MODULE, E_SUBMODULE, E_PROGRAM, E_SUBROUTINE, E_FUNCTION, E_MODPROC, E_INTERFACE, E_BOUNDPROC, E_TYPE)
-                if (allocated(e%external_url) .or. .not. allocated(e%name)) cycle
-                if (e%kind == E_BOUNDPROC .and. .not. allocated(e%more%binding_ids)) cycle
-                if (e%kind == E_TYPE) then
-                    call json%create_object(node, qualified_name(p, k)//'#type')
-                else
-                    call json%create_object(node, qualified_name(p, k))
-                end if
-                call json%add(root, node)
-                call add_links(json, node, p, k)
-            end select
-        end associate
-    end do
-    call json%serialize(root, text)
-    call json%destroy(root)
-end function dump_links
-
-!> The name of entity `id` with those around it, up to its top-level unit.
-recursive function qualified_name(p, id) result(name)
-    type(project_t), intent(in) :: p    !! the project
-    integer, intent(in) :: id           !! the entity
-    character(len=:), allocatable :: name
-
-    name = lowercase(p%list%box(id)%e%name)
-    if (p%list%box(id)%e%parent == 0) return
-    if (p%list%box(p%list%box(id)%e%parent)%e%kind == E_FILE) return
-    name = qualified_name(p, p%list%box(id)%e%parent)//'/'//name
-end function qualified_name
-
-!> Add the links of entity `id` to `node`.
-subroutine add_links(json, node, p, id)
-    type(json_core), intent(inout) :: json          !! the JSON handler
-    type(json_value), pointer, intent(in) :: node   !! the object
-    type(project_t), intent(in) :: p                !! the project
-    integer, intent(in) :: id                       !! the entity
-    type(string_t), allocatable :: names(:)
-    integer :: k
-
-    associate (e => p%list%box(id)%e)
-        allocate (names(0))
-        if (allocated(e%more%uses) .and. e%kind /= E_BOUNDPROC) then
-            do k = 1, size(e%more%uses)
-                call push(names, e%more%uses(k)%module)
-            end do
-            call add_list('uses', names)
-        end if
-        if (allocated(e%call_ids)) then
-            names = [string_t ::]
-            do k = 1, size(e%call_ids)
-                call push(names, lowercase(p%list%box(e%call_ids(k))%e%name))
-            end do
-            if (allocated(e%more%unknown_calls)) then
-                do k = 1, size(e%more%unknown_calls)
-                    call push(names, e%more%unknown_calls(k)%s)
-                end do
-            end if
-            call add_list('calls', names)
-        end if
-        if (allocated(e%more%binding_ids)) call add_ids('bindings', e%more%binding_ids, e%more%bindings)
-        if (allocated(e%more%modproc_ids)) call add_ids('modprocs', e%more%modproc_ids, e%more%modprocs)
-        if (e%kind == E_SUBMODULE) then
-            if (e%ancestor_id > 0) call json%add(node, 'ancestor', lowercase(p%list%box(e%ancestor_id)%e%name))
-        end if
-        if (e%kind == E_TYPE .and. e%extends_id > 0) then
-            call json%add(node, 'extends', lowercase(p%list%box(e%extends_id)%e%name))
-        end if
-    end associate
-
-contains
-
-    !> Add sorted `list` under `key`.
-    subroutine add_list(key, list)
-        character(len=*), intent(in) :: key                 !! the key
-        type(string_t), allocatable, intent(inout) :: list(:)   !! the strings
-        type(json_value), pointer :: array
-        integer :: j
-
-        call sort_strings(list)
-        call json%create_array(array, key)
-        call json%add(node, array)
-        do j = 1, size(list)
-            call json%add(array, '', list(j)%s)
-        end do
-    end subroutine add_list
-
-    !> Add the names of `ids`, or of `fallback` where an id is 0, under `key`.
-    subroutine add_ids(key, ids, fallback)
-        character(len=*), intent(in) :: key         !! the key
-        integer, intent(in) :: ids(:)               !! the entities
-        type(string_t), intent(in) :: fallback(:)   !! the names as written
-        type(string_t), allocatable :: list(:)
-        integer :: j
-
-        allocate (list(0))
-        do j = 1, size(ids)
-            if (ids(j) > 0) then
-                call push(list, lowercase(p%list%box(ids(j))%e%name))
-            else
-                call push(list, lowercase(fallback(j)%s))
-            end if
-        end do
-        call add_list(key, list)
-    end subroutine add_ids
-
-end subroutine add_links
 
 end module fdoc_links

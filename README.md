@@ -281,16 +281,6 @@ pixi run check-threads   # check that code running in parallel is thread-safe
 pixi run check-standard  # check that the code is standard Fortran, with no extensions
 pixi run check-links doc # check the links of a generated site
 pixi run test-projects   # run fdoc on real projects, each pinned to a commit
-pixi run gen-assets      # regenerate src/fdoc_assets.f90 after changing assets/
-```
-
-FORD serves as the reference, and `compare` checks fdoc against it on real projects:
-
-```
-pixi run compare settings path/to/ford.md ...   # settings
-pixi run compare modules path/to/ford.md ...    # modules.json
-pixi run compare links path/to/ford.md ...      # uses, calls and inheritance
-pixi run compare markdown path/to/ford.md ...   # conversion of doc comments
 ```
 
 Every routine has an `!>` block and every argument an inline `!!`, which `check-docs` enforces.
@@ -306,14 +296,13 @@ File statements in parallel code go inside `!$omp critical (file_io)`. In libgfo
 | Package | Used for |
 |---|---|
 | [fformat](https://github.com/jacobwilliams/fformat) | Tokens, statements and structure of Fortran source |
-| [JSON-Fortran](https://github.com/jacobwilliams/json-fortran) | `modules.json` and the search index |
 | [TOML Fortran](https://github.com/toml-f/toml-f) | Settings in `fpm.toml` |
 | [fregex](https://github.com/jacobwilliams/fregex) | Exclude patterns, through fformat |
 | OpenMP | Parallel parsing and rendering |
 | [rumdl](https://rumdl.dev) | Formatting Markdown output (optional, run as a separate program) |
 | [test-drive](https://github.com/fortran-lang/test-drive) | Tests |
 
-fpm fetches the Fortran packages. FORD and Python are needed only for `compare` and `bench`, not to run fdoc.
+fpm fetches the Fortran packages. FORD and Python are needed only for `bench`, not to run fdoc.
 
 Generated sites load [MathJax](https://www.mathjax.org) from a CDN, only on pages that contain math, and [Mermaid](https://mermaid.js.org) likewise, only on pages with a `mermaid` code block.
 

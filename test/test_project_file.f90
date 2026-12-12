@@ -2,7 +2,7 @@ module test_project_file
 !! Project file metadata, which must split exactly as FORD splits it.
 use testdrive, only: new_unittest, unittest_type, error_type, check
 use fdoc_project_file, only: parse_metadata, metadata_t, load_project
-use fdoc_settings, only: settings_t
+use fdoc_settings, only: settings_t, dump_settings
 use fdoc_shell, only: make_directory
 use fdoc_util, only: join, write_whole_file
 implicit none
@@ -26,7 +26,8 @@ subroutine collect_project_file(testsuite)
                 new_unittest("no metadata", test_no_metadata), &
                 new_unittest("keys are lowercased", test_case), &
                 new_unittest("settings in fpm.toml", test_fpm_table), &
-                new_unittest("fpm.toml without a table", test_fpm_no_table) &
+                new_unittest("fpm.toml without a table", test_fpm_no_table), &
+                new_unittest("settings written as a project file", test_dump_round_trip) &
                 ]
 end subroutine collect_project_file
 
@@ -151,5 +152,48 @@ subroutine test_fpm_table(error)
     if (allocated(error)) return
     call check(error, body, 'From a file')
 end subroutine test_fpm_table
+
+!> Checks: the settings that `--dump-settings` prints are a project file that gives the same settings, with
+!> lists, maps and file types on continuation lines.
+subroutine test_dump_round_trip(error)
+    type(error_type), allocatable, intent(out) :: error  !! the failure, if any
+    character(len=*), parameter :: DIRECTORY = 'build/test_project_file_dump'
+    type(settings_t) :: s
+    character(len=:), allocatable :: body, msg, first, second
+    integer :: stat
+
+    call make_directory(DIRECTORY, stat)
+    call write_whole_file(DIRECTORY//'/ford.md', 'project: Mine'//NL//'summary: One line,'//NL//'    and the next.'//NL//'src_dir: ./a'//NL//'    ./b'//NL// &
+                          'graph: true'//NL//'graph_maxdepth: 5'//NL// &
+                          'alias: one = https://one.org'//NL//'    two = https://two.org'//NL// &
+                          'extra_mods: tomlf: https://toml-f.github.io'//NL// &
+                          'extra_filetypes: inc ! fortran'//NL//'    sh #'//NL//NL//'Body'//NL, stat, msg)
+    call check(error, stat, 0)
+    if (allocated(error)) return
+    call load_project(DIRECTORY//'/ford.md', DIRECTORY, s, body, stat, msg)
+    call check(error, stat, 0, 'the first project file')
+    if (allocated(error)) return
+    first = dump_settings(s)
+    call check(error, index(first, 'summary: One line,'//NL//'    and the next.'//NL) > 0, 'a text of two lines')
+    if (allocated(error)) return
+    call check(error, index(first, 'src_dir: ./a'//NL//'    ./b'//NL) > 0, 'a list')
+    if (allocated(error)) return
+    call check(error, index(first, 'alias: one = https://one.org'//NL//'    two = https://two.org'//NL) > 0, 'a map')
+    if (allocated(error)) return
+    call check(error, index(first, 'extra_mods: tomlf: https://toml-f.github.io'//NL) > 0, 'a module elsewhere')
+    if (allocated(error)) return
+    call check(error, index(first, 'extra_filetypes: inc ! fortran'//NL//'    sh #'//NL) > 0, 'file types')
+    if (allocated(error)) return
+    call check(error, index(first, 'graph: true'//NL) > 0 .and. index(first, 'graph_maxdepth: 5'//NL) > 0, &
+               'a logical and a number')
+    if (allocated(error)) return
+
+    call write_whole_file(DIRECTORY//'/again.md', first//NL//'Body'//NL, stat, msg)
+    call load_project(DIRECTORY//'/again.md', DIRECTORY, s, body, stat, msg)
+    call check(error, stat, 0, 'the printed settings as a project file')
+    if (allocated(error)) return
+    second = dump_settings(s)
+    call check(error, second == first, 'the same settings')
+end subroutine test_dump_round_trip
 
 end module test_project_file
