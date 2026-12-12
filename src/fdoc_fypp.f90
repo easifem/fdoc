@@ -740,7 +740,7 @@ recursive subroutine parse_arguments(c, s, id, closing)
     type(scan_t), intent(inout) :: s            !! the expression
     integer, intent(in) :: id                   !! the call
     character(len=*), intent(in) :: closing     !! the token that ends them
-    integer :: value, keyword, saved
+    integer :: value, item, keyword, saved
     character(len=:), allocatable :: word
 
     allocate (c%exprs(id)%args(0), c%exprs(id)%names(0))
@@ -758,8 +758,10 @@ recursive subroutine parse_arguments(c, s, id, closing)
                 call next_token(c, s)
             end if
         end if
-        call parse_test(c, s, value)
-        if (at_word(s, 'for')) call parse_comprehension(c, s, value, value)
+        call parse_test(c, s, item)
+        ! a generator, as in `join(x for x in y)`; the item and the result need separate variables
+        value = item
+        if (at_word(s, 'for')) call parse_comprehension(c, s, item, value)
         call push_id(c%exprs(id)%args, value)
         call push_id(c%exprs(id)%names, keyword)
         if (.not. at_word(s, ',')) exit
@@ -796,6 +798,7 @@ recursive subroutine parse_comprehension(c, s, element, id)
     integer :: clause, iterable, condition, name, comprehension
 
     comprehension = new_expr(c, E_COMP, element)
+    id = comprehension
     do while (at_word(s, 'for') .and. .not. allocated(c%error))
         call next_token(c, s)
         clause = new_expr(c, E_CLAUSE)
