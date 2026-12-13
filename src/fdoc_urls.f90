@@ -117,7 +117,13 @@ subroutine entity_anchor(list, id, b)
     character(len=:), allocatable :: word, name, quoted
 
     call object_word(list%box(id)%e, word)
-    call page_name(list%box(id)%e%name, name)
+    ! an entity with a page of its own takes the name of its page, so that two of the same name, such as
+    ! `get` and `get~2`, have anchors of their own
+    if (allocated(list%box(id)%e%page)) then
+        name = list%box(id)%e%page
+    else
+        call page_name(list%box(id)%e%name, name)
+    end if
     call url_quote(name, quoted)
     call add(b, word//'-')
     call html_escape(quoted, b, .true.)

@@ -29,7 +29,9 @@ subroutine collect_site(testsuite)
                  new_unittest("Markdown formatter", test_markdown_formatter), &
                  new_unittest("private procedures bound to a public type", test_bound_private), &
                  new_unittest("separate procedure in one module", test_separate_in_module), &
-                 new_unittest("a directory for each module", test_module_directories)]
+                 new_unittest("a directory for each module", test_module_directories), &
+                 new_unittest("how and where a type is used", test_type_roles), &
+                 new_unittest("cards for what a module holds", test_module_cards)]
 end subroutine collect_site
 
 !> Write a project with the setting `logo: small.svg` in `root`, and run fdoc on it.
@@ -288,13 +290,18 @@ subroutine test_type_uses(error)
     call check(error, index(text, '## Where it is used') > 0, 'the section')
     if (allocated(error)) return
     text = text(index(text, '## Where it is used'):)
-    call check(error, index(text, '### Argument of (2)') > 0, 'a procedure, and a generic in place of a specific')
+    call check(error, index(text, '**3** procedures in **1** module use `thing`: **2** take it and **1** returns it.') > 0, &
+               'the summary, with a generic in place of a specific')
     if (allocated(error)) return
-    call check(error, index(text, '[`takes`](../m/takes.md)') > 0, 'an argument')
+    call check(error, index(text, '<a id="use-m"></a>**[`m`](../m/_index.md)** (3)') > 0, 'the table of the module')
     if (allocated(error)) return
-    call check(error, index(text, '[`generic`](../m/generic.md)') > 0, 'the generic of a private procedure')
+    call check(error, index(text, '| [`takes`](../m/takes.md) | no intent |') > 0, 'an argument')
     if (allocated(error)) return
-    call check(error, index(text, '### Returned by (1)') > 0 .and. index(text, '[`gives`]') > 0, 'a result')
+    call check(error, index(text, '| [`generic`](../m/generic.md) | no intent |') > 0, 'the generic of a private procedure')
+    if (allocated(error)) return
+    call check(error, index(text, '| [`gives`](../m/gives.md) | result |') > 0, 'a result')
+    if (allocated(error)) return
+    call check(error, index(text, 'fx-card') == 0 .and. index(text, '<details') == 0, 'no cards and nothing folded')
     if (allocated(error)) return
     call check(error, index(text, '### Component of (1)') > 0 .and. index(text, '[`holder`]') > 0, 'a component')
     if (allocated(error)) return
@@ -304,7 +311,7 @@ subroutine test_type_uses(error)
     if (allocated(error)) return
     call check(error, index(text, '`plain`') == 0, 'not a local variable')
     if (allocated(error)) return
-    call check(error, index(text, '`thing`') == 0, 'not a component of itself')
+    call check(error, index(text, '[`thing`]') == 0, 'not a component of itself')
     call remove_directory(ROOT)
 end subroutine test_type_uses
 
@@ -508,5 +515,150 @@ subroutine test_module_directories(error)
                'no directory without pages')
     call remove_directory(ROOT)
 end subroutine test_module_directories
+
+!> Checks: the intents of the procedures that use a type, joined for a generic, the modules named after the
+!> type folded first, and cards once enough modules and procedures use it.
+subroutine test_type_roles(error)
+    type(error_type), allocatable, intent(out) :: error     !! the failure, if any
+    character(len=*), parameter :: ROOT = 'build/test site roles'
+    character(len=:), allocatable :: text, errmsg, own
+    integer :: stat
+
+    call remove_directory(ROOT)
+    call make_directory(ROOT//'/src', stat)
+    call write_whole_file(ROOT//'/ford.md', 'project: roles'//NL//'src_dir: ./src'//NL//'output_dir: ./doc'//NL// &
+                          NL//'The project.'//NL, stat, errmsg)
+    call write_whole_file(ROOT//'/src/a.f90', &
+                          'module shapes'//NL//'type :: Box_'//NL//'integer :: n'//NL//'end type Box_'//NL// &
+                          'end module shapes'//NL// &
+                          'module Box_GetMethods'//NL//'use shapes'//NL//'interface both'//NL// &
+                          'module procedure s1, s2'//NL//'end interface both'//NL//'contains'//NL// &
+                          procedure_text('reads', 'intent(in)')//procedure_text('writes', 'intent(inout)')// &
+                          procedure_text('fills', 'intent(out)')//procedure_text('s1', 'intent(in)')// &
+                          procedure_text('s2', 'intent(in out)')// &
+                          '!> Makes a box.'//NL//'function make() result(r)'//NL//'type(Box_) :: r'//NL// &
+                          'r%n = 0'//NL//'end function make'//NL//'end module Box_GetMethods'//NL// &
+                          'module user_a'//NL//'use shapes'//NL//'contains'//NL//procedure_text('a1', 'intent(in)')// &
+                          procedure_text('a2', 'intent(in)')//procedure_text('a3', 'intent(in)')//'end module user_a'//NL// &
+                          'module user_b'//NL//'use shapes'//NL//'contains'//NL//procedure_text('b1', 'intent(in)')// &
+                          procedure_text('b2', 'intent(in)')//'end module user_b'//NL, stat, errmsg)
+    call check(error, stat, 0, 'the source')
+    if (allocated(error)) return
+    call run_site(ROOT, error)
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/shapes/box_.md', text, stat, errmsg)
+    call check(error, stat, 0, 'the page of the type')
+    if (allocated(error)) return
+    text = text(index(text, '## Where it is used'):)
+    call check(error, index(text, '**10** procedures in **3** modules use `Box_`: **9** take it and **1** returns it.') > 0, &
+               'the summary')
+    if (allocated(error)) return
+    call check(error, index(text, '<i class="fx-out"></i>fill <code>out</code>') > 0 .and. index(text, 'fx-any') == 0, &
+               'the legend of the roles used')
+    if (allocated(error)) return
+    call check(error, index(text, '<a class="fx-card" href="#use-box_getmethods"><span class="fx-head"><span class="fx-name">'// &
+               '<span class="fx-stem">Box_</span>Get<wbr>Methods</span><span class="fx-total">5</span>') > 0, &
+               'the card of a module named after the type')
+    if (allocated(error)) return
+    call check(error, index(text, '<span class="fx-bar" style="width:100%">') > 0 .and. &
+               index(text, '<span class="fx-bar" style="width:60%">') > 0, 'bars beside the busiest module')
+    if (allocated(error)) return
+    call check(error, index(text, 'user_<wbr>a</span><span class="fx-total">3</span>') > 0 .and. &
+               index(text, '3 read</span>') > 0, 'the card of another module')
+    if (allocated(error)) return
+    call check(error, index(text, '<summary>Its methods: 1 module, 5 procedures</summary>') > 0, 'its methods, folded')
+    if (allocated(error)) return
+    own = text(index(text, '<details'):index(text, '</details>'))
+    call check(error, index(own, '| [`both`](../box_getmethods/both.md) | `in`, `inout` |') > 0, &
+               'the intents of a generic, joined')
+    if (allocated(error)) return
+    call check(error, index(own, '| [`fills`](../box_getmethods/fills.md) | `out` |') > 0 .and. &
+               index(own, '| [`make`](../box_getmethods/make.md) | result | Makes a box. |') > 0, 'filled and returned')
+    if (allocated(error)) return
+    call check(error, index(own, 'user_a') == 0, 'other modules not folded')
+    if (allocated(error)) return
+    text = text(index(text, '</details>'):)
+    call check(error, index(text, '### Used by other modules') > 0, 'the other modules')
+    if (allocated(error)) return
+    call check(error, index(text, '<a id="use-user_a"></a>') < index(text, '<a id="use-user_b"></a>') .and. &
+               index(text, '<a id="use-user_a"></a>') > 0, 'the busiest first')
+    call remove_directory(ROOT)
+contains
+    !> A subroutine `name` that takes a `Box_` with `attribute`.
+    function procedure_text(name, attribute) result(code)
+        character(len=*), intent(in) :: name        !! the name
+        character(len=*), intent(in) :: attribute   !! the intent
+        character(len=:), allocatable :: code
+        code = 'subroutine '//name//'(x)'//NL//'type(Box_), '//attribute//' :: x'//NL//'end subroutine '//name//NL
+    end function procedure_text
+end subroutine test_type_roles
+
+!> Checks: the cards on the page of a module, one for each name, and anchors of their own for two
+!> interfaces of the same name. A module that holds little has no cards.
+subroutine test_module_cards(error)
+    type(error_type), allocatable, intent(out) :: error     !! the failure, if any
+    character(len=*), parameter :: ROOT = 'build/test site cards'
+    character(len=:), allocatable :: text, errmsg
+    integer :: stat
+
+    call remove_directory(ROOT)
+    call make_directory(ROOT//'/src', stat)
+    call write_whole_file(ROOT//'/ford.md', 'project: cards'//NL//'src_dir: ./src'//NL//'output_dir: ./doc'//NL// &
+                          NL//'The project.'//NL, stat, errmsg)
+    call write_whole_file(ROOT//'/src/a.f90', &
+                          'module m'//NL//'type :: shape'//NL//'integer :: n = 3'//NL//'!! how many `sides`'//NL// &
+                          'real, allocatable :: side(:)'//NL//'contains'//NL// &
+                          'procedure :: area'//NL//'end type shape'//NL// &
+                          '!> Gets a whole number.'//NL//'interface get'//NL//'module procedure g1'//NL// &
+                          'end interface get'//NL// &
+                          '!> Gets a real number.'//NL//'interface get'//NL//'module procedure g2'//NL// &
+                          'end interface get'//NL//'contains'//NL// &
+                          'integer function g1(x)'//NL//'integer :: x'//NL//'g1 = x'//NL//'end function g1'//NL// &
+                          'real function g2(x)'//NL//'real :: x'//NL//'g2 = x'//NL//'end function g2'//NL// &
+                          '!> The area, which is `n` & more.'//NL//'pure real function area(s)'//NL// &
+                          'class(shape), intent(in) :: s'//NL//'area = s%n'//NL//'end function area'//NL// &
+                          'end module m'//NL// &
+                          'module small'//NL//'contains'//NL//'subroutine one()'//NL//'end subroutine one'//NL// &
+                          'end module small'//NL, stat, errmsg)
+    call check(error, stat, 0, 'the source')
+    if (allocated(error)) return
+    call run_site(ROOT, error)
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/m/_index.md', text, stat, errmsg)
+    call check(error, stat, 0, 'the page of the module')
+    if (allocated(error)) return
+    call check(error, index(text, '## Overview') > 0 .and. index(text, '## Overview') < index(text, '## Interfaces'), &
+               'the overview, before the sections')
+    if (allocated(error)) return
+    call check(error, index(text, '<div class="fx-group"><span>Interfaces</span><span class="fx-count">1 &middot; '// &
+               '2 entries</span></div>') > 0, 'one card for two interfaces of the same name')
+    if (allocated(error)) return
+    call check(error, index(text, '<a class="fx-card" href="#interface-get"><span class="fx-head"><span class="fx-name">'// &
+               'get</span></span><span class="fx-sum">Gets a whole number.</span><span class="fx-detail">2 versions'// &
+               '</span></a>') > 0, 'the card of a name, to its first section')
+    if (allocated(error)) return
+    call check(error, index(text, '<a id="interface-get"></a>') > 0 .and. index(text, '<a id="interface-get~2"></a>') > 0, &
+               'an anchor of its own for each interface')
+    if (allocated(error)) return
+    call check(error, index(text, '<a class="fx-card" href="../m/shape.md">') > 0 .and. &
+               index(text, '2 components &middot; 1 method</span>') > 0, 'the card of a type, to its page')
+    if (allocated(error)) return
+    call check(error, index(text, '<span class="fx-sum">The area, which is n &amp; more.</span>'// &
+               '<span class="fx-detail">pure</span>') > 0, 'a summary as plain text, and attributes')
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/small/_index.md', text, stat, errmsg)
+    call check(error, index(text, 'fx-card') == 0, 'no cards for a module that holds little')
+    if (allocated(error)) return
+    call read_whole_file(ROOT//'/doc/m/shape.md', text, stat, errmsg)
+    call check(error, index(text, '<div class="fx-comps">'//NL//NL//'<div class="fx-comp">'//NL//NL// &
+               '<a id="variable-n"></a>**`n`**'//NL//NL//'`integer` = `3`'//NL//NL//'how many `sides`'//NL//NL// &
+               '</div>') > 0, 'a component with a default and a description, as Markdown in a card')
+    if (allocated(error)) return
+    call check(error, index(text, '**`side`**'//NL//NL//'`real` `allocatable` `dimension(:)`'//NL//NL//'</div>') > 0, &
+               'a component with attributes and no description')
+    if (allocated(error)) return
+    call check(error, index(text, '| Name | Type |') == 0, 'no table of components')
+    call remove_directory(ROOT)
+end subroutine test_module_cards
 
 end module test_site

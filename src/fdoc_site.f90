@@ -18,6 +18,10 @@ public :: assign_pages
 public :: site_t, prepare_site, copy_project_files, page_directories, children_of, has_page, display_name, entity_word
 public :: wants_source, logo_name, repeats_module, sort_ids
 
+!> How a procedure uses a type, as bits of `type_uses_t%roles`: it takes it with `intent(in)`,
+!> `intent(inout)`, `intent(out)` or no intent, or returns it.
+integer, parameter, public :: ROLE_IN = 1, ROLE_INOUT = 2, ROLE_OUT = 4, ROLE_RESULT = 8, ROLE_OTHER = 16
+
 integer, parameter, public :: LIST_FILES = 1, LIST_MODULES = 2, LIST_PROCEDURES = 3, LIST_ABSINT = 4, LIST_TYPES = 5
 integer, parameter, public :: LIST_PROGRAMS = 6, LIST_BLOCKDATA = 7, LIST_NAMELISTS = 8
 integer, parameter, public :: NUM_LISTS = 8
@@ -49,8 +53,8 @@ end type site_t
 
 type :: type_uses_t
     !! Where a type is used.
-    integer, allocatable :: arguments(:)    !! the procedures that take it
-    integer, allocatable :: results(:)      !! the functions that return it
+    integer, allocatable :: procedures(:)   !! the procedures that take it or return it
+    integer, allocatable :: roles(:)        !! for each of them, how, as `ROLE_*` bits
     integer, allocatable :: components(:)   !! the types that hold it
     integer, allocatable :: variables(:)    !! the module variables of this type
 end type type_uses_t
@@ -595,9 +599,9 @@ subroutine find_type_uses(site)
                         if (generic_of(parent) > 0) owner = generic_of(parent)
                         if (.not. is_shown(list, owner)) cycle
                         if (up%result == k) then
-                            call add_use(uses%results, owner)
+                            call add_role(uses, owner, ROLE_RESULT)
                         else if (allocated(up%more%arg_ids)) then
-                            if (findloc(up%more%arg_ids, k, 1) > 0) call add_use(uses%arguments, owner)
+                            if (findloc(up%more%arg_ids, k, 1) > 0) call add_role(uses, owner, intent_role(v))
                         end if
                     end select
                 end associate
@@ -605,8 +609,7 @@ subroutine find_type_uses(site)
         end do
         do k = 1, slots
             associate (uses => site%type_uses(k))
-                call sort_by_name(list, uses%arguments)
-                call sort_by_name(list, uses%results)
+                call sort_roles(list, uses)
                 call sort_by_name(list, uses%components)
                 call sort_by_name(list, uses%variables)
             end associate
@@ -624,6 +627,61 @@ subroutine add_use(ids, id)
     end if
     call push_int(ids, id)
 end subroutine add_use
+
+!> The `ROLE_*` bit of argument `v`, from its intent.
+integer function intent_role(v) result(role)
+    type(entity_t), intent(in) :: v     !! the argument
+    character(len=:), allocatable :: word
+
+    role = ROLE_OTHER
+    if (.not. allocated(v%intent)) return
+    word = lowercase(v%intent)
+    select case (word)
+    case ('in'); role = ROLE_IN
+    case ('inout', 'in out'); role = ROLE_INOUT
+    case ('out'); role = ROLE_OUT
+    end select
+end function intent_role
+
+!> Add procedure `id` to the uses of a type with the bit `role`. A procedure already there, such as a
+!> generic seen through another of its specific procedures, gets the bit added.
+subroutine add_role(uses, id, role)
+    type(type_uses_t), intent(inout) :: uses    !! the uses of the type
+    integer, intent(in) :: id                   !! the procedure
+    integer, intent(in) :: role                 !! a `ROLE_*` bit
+    integer :: at
+
+    if (.not. allocated(uses%procedures)) allocate (uses%procedures(0), uses%roles(0))
+    at = findloc(uses%procedures, id, 1)
+    if (at > 0) then
+        uses%roles(at) = ior(uses%roles(at), role)
+    else
+        call push_int(uses%procedures, id)
+        call push_int(uses%roles, role)
+    end if
+end subroutine add_role
+
+!> Put the procedures of `uses`, if there are any, and their roles in the order of their names.
+subroutine sort_roles(list, uses)
+    type(entity_list_t), intent(in) :: list     !! the entities
+    type(type_uses_t), intent(inout) :: uses    !! the uses of a type
+    integer :: k, j, value, role
+
+    if (.not. allocated(uses%procedures)) return
+    do k = 2, size(uses%procedures)
+        value = uses%procedures(k)
+        role = uses%roles(k)
+        j = k - 1
+        do while (j >= 1)
+            if (lowercase(list%box(uses%procedures(j))%e%name) <= lowercase(list%box(value)%e%name)) exit
+            uses%procedures(j + 1) = uses%procedures(j)
+            uses%roles(j + 1) = uses%roles(j)
+            j = j - 1
+        end do
+        uses%procedures(j + 1) = value
+        uses%roles(j + 1) = role
+    end do
+end subroutine sort_roles
 
 !> Put `ids`, if there are any, in the order of their names.
 subroutine sort_by_name(list, ids)

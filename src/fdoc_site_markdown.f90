@@ -11,12 +11,13 @@ use fdoc_model
 use fdoc_settings, only: settings_t
 use fdoc_project, only: project_t
 use fdoc_pages, only: page_t
-use fdoc_urls, only: entity_url, entity_anchor, markdown_url, is_shown, page_entity
+use fdoc_urls, only: entity_url, entity_anchor, markdown_url, is_shown, page_entity, unit_directory_of
 use fdoc_progress, only: progress_start, progress_tick, progress_finish, warn
 use fdoc_shell, only: make_directory, quoted_path, run_command
 use fdoc_site, only: site_t, prepare_site, copy_project_files, page_directories, children_of, has_page, display_name, &
                      entity_word, wants_source, logo_name, repeats_module, sort_ids, LIST_MODULES, LIST_PROCEDURES, LIST_ABSINT, &
-                     LIST_TYPES, LIST_PROGRAMS, LIST_BLOCKDATA, LIST_NAMELISTS, NUM_LISTS, LIST_FILE, LIST_TITLE, LIST_NOUN
+                     LIST_TYPES, LIST_PROGRAMS, LIST_BLOCKDATA, LIST_NAMELISTS, NUM_LISTS, LIST_FILE, LIST_TITLE, LIST_NOUN, &
+                     ROLE_IN, ROLE_INOUT, ROLE_OUT, ROLE_RESULT, ROLE_OTHER
 implicit none
 private
 
@@ -24,6 +25,23 @@ public :: write_markdown_site
 
 character, parameter :: NL = achar(10)
 integer, parameter :: MAX_NESTING = 16  !! how many levels of containers a page shows
+
+!> How a procedure uses a type, strongest last but one: the `ROLE_*` bit, the class of its colour on the
+!> cards, its word on a card, the legend and the Intent column of the tables.
+integer, parameter :: NUM_ROLES = 5
+integer, parameter :: ROLE_BIT(NUM_ROLES) = [ROLE_IN, ROLE_INOUT, ROLE_OUT, ROLE_RESULT, ROLE_OTHER]
+character(len=*), parameter :: ROLE_CLASS(NUM_ROLES) = [character(len=5) :: 'in', 'inout', 'out', 'ret', 'any']
+character(len=*), parameter :: ROLE_WORD(NUM_ROLES) = [character(len=6) :: 'read', 'modify', 'fill', 'return', 'other']
+character(len=*), parameter :: ROLE_KEY(NUM_ROLES) = [character(len=25) :: 'read <code>in</code>', &
+                                                      'modify <code>inout</code>', 'fill <code>out</code>', 'return', &
+                                                      'other']
+character(len=*), parameter :: ROLE_INTENT(NUM_ROLES) = [character(len=9) :: '`in`', '`inout`', '`out`', 'result', &
+                                                         'no intent']
+!> The uses of a type get cards when they are at least this many modules and procedures.
+integer, parameter :: MIN_CARD_MODULES = 3, MIN_CARD_PROCEDURES = 10
+!> The page of a module gets cards for what it holds when it holds at least this many entities.
+integer, parameter :: MIN_CARD_ENTRIES = 4
+character(len=*), parameter :: DOT = ' &middot; '
 
 
 contains
@@ -657,7 +675,7 @@ subroutine type_body(site, id, variables, bindings, finals, b)
         if (size(e%attribs) > 0) call word_list(e%attribs, b)
         if (size(variables) > 0) then
             call add_heading('Components', b)
-            call argument_table(site, variables, .true., b)
+            call component_cards(site, variables, b)
         end if
         if (e%constructor > 0) then
             call add_heading('Constructor', b)
@@ -677,10 +695,9 @@ subroutine type_body(site, id, variables, bindings, finals, b)
             call add(b, NL)
         end if
         associate (uses => site%type_uses(site%use_slot(id)))
-            if (allocated(uses%arguments) .or. allocated(uses%results) .or. allocated(uses%components) .or. &
-                allocated(uses%variables)) call add_heading('Where it is used', b)
-            call use_group(site, 'Argument of', uses%arguments, b)
-            call use_group(site, 'Returned by', uses%results, b)
+            if (allocated(uses%procedures) .or. allocated(uses%components) .or. allocated(uses%variables)) &
+                call add_heading('Where it is used', b)
+            if (allocated(uses%procedures)) call procedure_uses(site, id, uses%procedures, uses%roles, b)
             call use_group(site, 'Component of', uses%components, b)
             call use_group(site, 'Module variables', uses%variables, b)
         end associate
@@ -698,6 +715,519 @@ subroutine use_group(site, title, ids, b)
     call add(b, '### '//title//' ('//trim(int_text(size(ids)))//')'//NL//NL)
     call link_list(site, ids, b)
 end subroutine use_group
+
+!> Write the procedures that take type `id` or return it, by module: a summary, cards that show how much
+!> and how each module uses it, and a table for each module. The modules of its methods, named after it,
+!> come first and are folded.
+subroutine procedure_uses(site, id, procs, roles, b)
+    type(site_t), intent(in) :: site        !! the site
+    integer, intent(in) :: id               !! the type
+    integer, intent(in) :: procs(:)         !! the procedures, in the order of their names
+    integer, intent(in) :: roles(:)         !! how each of them uses the type, as `ROLE_*` bits
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    integer, allocatable :: unit_of(:), units(:), counts(:, :), totals(:)
+    logical, allocatable :: own(:)
+    integer :: k, j, u, n, modules, value, takes, returns
+    logical :: swap
+
+    n = size(procs)
+    allocate (unit_of(n), units(0))
+    do k = 1, n
+        unit_of(k) = unit_directory_of(site%p%list, procs(k))
+        if (findloc(units, unit_of(k), 1) == 0) units = [units, unit_of(k)]
+    end do
+    ! the busiest modules first, then by name, and procedures outside modules last
+    do k = 2, size(units)
+        value = units(k)
+        j = k - 1
+        do while (j >= 1)
+            swap = unit_before(site, value, units(j), count(unit_of == value), count(unit_of == units(j)))
+            if (.not. swap) exit
+            units(j + 1) = units(j)
+            j = j - 1
+        end do
+        units(j + 1) = value
+    end do
+    allocate (counts(NUM_ROLES, size(units)), source=0)
+    do k = 1, n
+        u = findloc(units, unit_of(k), 1)
+        counts(main_role(roles(k)), u) = counts(main_role(roles(k)), u) + 1
+    end do
+    totals = sum(counts, dim=1)
+    allocate (own(size(units)))
+    do u = 1, size(units)
+        own(u) = .false.
+        if (units(u) > 0) own(u) = own_module(site%p%list%box(id)%e%name, site%p%list%box(units(u))%e%name) > 0
+    end do
+    modules = count(units > 0)
+
+    call add(b, '**'//trim(int_text(n))//'** '//trim(merge('procedure ', 'procedures', n == 1)))
+    if (modules > 0) call add(b, ' in **'//trim(int_text(modules))//'** '//trim(merge('module ', 'modules', modules == 1)))
+    takes = count(iand(roles, not(ROLE_RESULT)) /= 0)
+    returns = count(iand(roles, ROLE_RESULT) /= 0)
+    if (returns == 0) then
+        call add(b, ' '//trim(merge('takes', 'take ', n == 1))//' `'//site%p%list%box(id)%e%name//'`.'//NL//NL)
+    else if (takes == 0) then
+        call add(b, ' '//trim(merge('returns', 'return ', n == 1))//' `'//site%p%list%box(id)%e%name//'`.'//NL//NL)
+    else
+        call add(b, ' use `'//site%p%list%box(id)%e%name//'`: **'//trim(int_text(takes))//'** '// &
+                 trim(merge('takes', 'take ', takes == 1))//' it and **'//trim(int_text(returns))//'** '// &
+                 trim(merge('returns', 'return ', returns == 1))//' it.'//NL//NL)
+    end if
+
+    if (size(units) >= MIN_CARD_MODULES .and. n >= MIN_CARD_PROCEDURES) &
+        call use_cards(site, id, units, counts, own, b)
+
+    if (any(own)) then
+        call add(b, '<details class="fx-own">'//NL//'<summary>Its methods: '// &
+                 trim(int_text(count(own)))//' '//trim(merge('module ', 'modules', count(own) == 1))//', '// &
+                 trim(int_text(sum(totals, mask=own)))//' '//trim(merge('procedure ', 'procedures', sum(totals, mask=own) == 1))// &
+                 '</summary>'//NL//NL)
+        do u = 1, size(units)
+            if (own(u)) call use_table(site, units(u), pack(procs, unit_of == units(u)), pack(roles, unit_of == units(u)), b)
+        end do
+        call add(b, '</details>'//NL//NL)
+    end if
+    if (.not. all(own)) then
+        call add(b, '### Used by other modules'//NL//NL)
+        do u = 1, size(units)
+            if (.not. own(u)) call use_table(site, units(u), pack(procs, unit_of == units(u)), &
+                                             pack(roles, unit_of == units(u)), b)
+        end do
+    end if
+end subroutine procedure_uses
+
+!> True if module `a`, with `na` procedures that use a type, goes before module `b`, with `nb`: busier
+!> first, then by name, and 0, the procedures outside modules, last.
+logical function unit_before(site, a, b, na, nb) result(before)
+    type(site_t), intent(in) :: site        !! the site
+    integer, intent(in) :: a                !! the first module, or 0
+    integer, intent(in) :: b                !! the second module, or 0
+    integer, intent(in) :: na               !! how many procedures of `a` use the type
+    integer, intent(in) :: nb               !! how many procedures of `b` use the type
+    integer :: k
+
+    if (a == 0 .or. b == 0) then
+        before = b == 0 .and. a /= 0
+        return
+    end if
+    if (na /= nb) then
+        before = na > nb
+        return
+    end if
+    associate (x => site%p%list%box(a)%e%name, y => site%p%list%box(b)%e%name)
+        do k = 1, min(len(x), len(y))
+            if (lower_char(x(k:k)) /= lower_char(y(k:k))) then
+                before = lower_char(x(k:k)) < lower_char(y(k:k))
+                return
+            end if
+        end do
+        before = len(x) < len(y)
+    end associate
+end function unit_before
+
+!> The strongest use among the `ROLE_*` bits `role`, as a position in `ROLE_BIT`: returning it, then
+!> filling, modifying and reading it.
+pure integer function main_role(role) result(r)
+    integer, intent(in) :: role     !! the bits
+
+    do r = 4, 1, -1
+        if (iand(role, ROLE_BIT(r)) /= 0) return
+    end do
+    r = NUM_ROLES
+end function main_role
+
+!> The length of the name of type `type_name` that starts the name of module `module_name`, as in
+!> `FEVariable_` and `FEVariable_GetMethod`, or 0 if the module is not named after the type.
+pure integer function own_module(type_name, module_name) result(stem)
+    character(len=*), intent(in) :: type_name       !! the type
+    character(len=*), intent(in) :: module_name     !! the module
+    integer :: k
+
+    stem = len_trim(type_name)
+    do while (stem > 0)
+        if (type_name(stem:stem) /= '_') exit
+        stem = stem - 1
+    end do
+    if (stem < 2 .or. len(module_name) <= stem) then
+        stem = 0
+        return
+    end if
+    do k = 1, stem
+        if (lower_char(type_name(k:k)) /= lower_char(module_name(k:k))) then
+            stem = 0
+            return
+        end if
+    end do
+end function own_module
+
+!> Write the cards of the modules `units` that use type `id`, with `counts` procedures of each role:
+!> first those named after the type, `own`, then the others.
+subroutine use_cards(site, id, units, counts, own, b)
+    type(site_t), intent(in) :: site            !! the site
+    integer, intent(in) :: id                   !! the type
+    integer, intent(in) :: units(:)             !! the modules, or 0 for procedures outside modules
+    integer, intent(in) :: counts(:, :)         !! for each module, the procedures of each role
+    logical, intent(in) :: own(:)               !! for each module, true if it is named after the type
+    type(buffer_t), intent(inout) :: b          !! the Markdown
+    integer :: r, u, group, top
+    logical :: mine
+
+    top = maxval(sum(counts, dim=1))
+    call add(b, '<div class="fx-uses">'//NL//'<div class="fx-legend">')
+    do r = 1, NUM_ROLES
+        if (any(counts(r, :) > 0)) call add(b, '<span><i class="fx-'//trim(ROLE_CLASS(r))//'"></i>'// &
+                                            trim(ROLE_KEY(r))//'</span>')
+    end do
+    call add(b, '</div>'//NL)
+    do group = 1, 2
+        mine = group == 1
+        if (.not. any(own .eqv. mine)) cycle
+        call add(b, '<div class="fx-group"><span>'//trim(merge('Its methods          ', 'Used by other modules', mine))// &
+                 '</span><span class="fx-count">'//trim(int_text(count(own .eqv. mine)))//' '// &
+                 trim(merge('module ', 'modules', count(own .eqv. mine) == 1))//DOT// &
+                 trim(int_text(sum(counts, mask=spread(own .eqv. mine, 1, NUM_ROLES))))//' procedures</span></div>'//NL)
+        call add(b, '<div class="fx-grid">')
+        do u = 1, size(units)
+            if (own(u) .eqv. mine) call use_card(site, id, units(u), counts(:, u), top, b)
+        end do
+        call add(b, '</div>'//NL)
+    end do
+    call add(b, '</div>'//NL//NL)
+end subroutine use_cards
+
+!> Write the card of module `unit`, with `counts` procedures of each role, beside a module with `top`.
+subroutine use_card(site, id, unit, counts, top, b)
+    type(site_t), intent(in) :: site            !! the site
+    integer, intent(in) :: id                   !! the type
+    integer, intent(in) :: unit                 !! the module, or 0 for procedures outside modules
+    integer, intent(in) :: counts(:)            !! the procedures of each role
+    integer, intent(in) :: top                  !! the most procedures of any module
+    type(buffer_t), intent(inout) :: b          !! the Markdown
+    integer :: r, stem
+    logical :: first
+
+    call add(b, '<a class="fx-card" href="#')
+    call use_anchor(site, unit, b)
+    call add(b, '"><span class="fx-head"><span class="fx-name">')
+    if (unit == 0) then
+        call add(b, 'Outside modules')
+    else
+        associate (name => site%p%list%box(unit)%e%name)
+            stem = own_module(site%p%list%box(id)%e%name, name)
+            if (stem > 0) then
+                if (name(stem + 1:stem + 1) /= '_') stem = 0
+            end if
+            if (stem > 0) call add(b, '<span class="fx-stem">'//name(:stem + 1)//'</span>')
+            call broken_name(name(stem + merge(2, 1, stem > 0):), b)
+        end associate
+    end if
+    call add(b, '</span><span class="fx-total">'//trim(int_text(sum(counts)))//'</span></span>'// &
+             '<span class="fx-track"><span class="fx-bar" style="width:'// &
+             trim(int_text(max(1, nint(100.0*sum(counts)/max(1, top)))))//'%">')
+    do r = 1, NUM_ROLES
+        if (counts(r) > 0) call add(b, '<span class="fx-'//trim(ROLE_CLASS(r))//'" style="flex:'// &
+                                    trim(int_text(counts(r)))//'"></span>')
+    end do
+    call add(b, '</span></span><span class="fx-detail">')
+    first = .true.
+    do r = 1, NUM_ROLES
+        if (counts(r) == 0) cycle
+        if (.not. first) call add(b, DOT)
+        first = .false.
+        call add(b, trim(int_text(counts(r)))//' '//trim(ROLE_WORD(r)))
+    end do
+    call add(b, '</span></a>')
+end subroutine use_card
+
+!> Write `name` with places to break it, after `_` and between words of camel case, never inside a word.
+subroutine broken_name(name, b)
+    character(len=*), intent(in) :: name    !! the name
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    integer :: k
+
+    do k = 1, len(name)
+        if (k > 1) then
+            if (name(k - 1:k - 1) == '_' .or. (is_upper(name(k:k)) .and. .not. is_upper(name(k - 1:k - 1)) .and. &
+                                                name(k - 1:k - 1) /= '_')) call add(b, '<wbr>')
+        end if
+        call add(b, name(k:k))
+    end do
+contains
+    !> True if `c` is an uppercase letter.
+    pure logical function is_upper(c)
+        character, intent(in) :: c  !! the character
+        is_upper = c >= 'A' .and. c <= 'Z'
+    end function is_upper
+end subroutine broken_name
+
+!> Write the anchor of the table of module `unit` on the page of a type.
+subroutine use_anchor(site, unit, b)
+    type(site_t), intent(in) :: site        !! the site
+    integer, intent(in) :: unit             !! the module, or 0 for procedures outside modules
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    integer :: k
+
+    if (unit == 0) then
+        call add(b, 'use-outside')
+    else if (allocated(site%p%list%box(unit)%e%page)) then
+        call add(b, 'use-'//site%p%list%box(unit)%e%page)
+    else
+        call add(b, 'use-')
+        associate (name => site%p%list%box(unit)%e%name)
+            do k = 1, len(name)
+                call add(b, lower_char(name(k:k)))
+            end do
+        end associate
+    end if
+end subroutine use_anchor
+
+!> Write the table of the procedures `procs` of module `unit` that use a type, with how they use it.
+subroutine use_table(site, unit, procs, roles, b)
+    type(site_t), intent(in) :: site        !! the site
+    integer, intent(in) :: unit             !! the module, or 0 for procedures outside modules
+    integer, intent(in) :: procs(:)         !! the procedures
+    integer, intent(in) :: roles(:)         !! how each of them uses the type, as `ROLE_*` bits
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    type(buffer_t) :: cell
+    integer :: k, r
+    logical :: first
+
+    call add(b, '<a id="')
+    call use_anchor(site, unit, b)
+    call add(b, '"></a>**')
+    if (unit == 0) then
+        call add(b, 'Outside modules')
+    else
+        call link_to(site, unit, site%p%list%box(unit)%e%name, b)
+    end if
+    call add(b, '** ('//trim(int_text(size(procs)))//')'//NL//NL)
+    call table_head('Procedure | Intent | Description', b)
+    do k = 1, size(procs)
+        call add(b, '|')
+        call link_to(site, procs(k), site%p%list%box(procs(k))%e%name, cell)
+        call add_buffer_cell(cell, b)
+        first = .true.
+        do r = 1, NUM_ROLES
+            if (iand(roles(k), ROLE_BIT(r)) == 0) cycle
+            if (.not. first) call add(cell, ', ')
+            first = .false.
+            call add(cell, trim(ROLE_INTENT(r)))
+        end do
+        call add_buffer_cell(cell, b)
+        if (allocated(site%p%list%box(procs(k))%e%summary)) then
+            call add_cell(site%p%list%box(procs(k))%e%summary, b)
+        else
+            call add_cell('', b)
+        end if
+        call add(b, NL)
+    end do
+    call add(b, NL)
+end subroutine use_table
+
+!> Write cards for what a module holds, by kind, with one card for each name: several interfaces or
+!> procedures of the same name, such as the blocks of one generic, share a card.
+subroutine overview_cards(site, types, interfaces, abstracts, functions, subroutines, implementations, b)
+    type(site_t), intent(in) :: site                !! the site
+    integer, intent(in) :: types(:)                 !! the types
+    integer, intent(in) :: interfaces(:)            !! the interfaces
+    integer, intent(in) :: abstracts(:)             !! the abstract interfaces
+    integer, intent(in) :: functions(:)             !! the functions
+    integer, intent(in) :: subroutines(:)           !! the subroutines
+    integer, intent(in) :: implementations(:)       !! the module procedures
+    type(buffer_t), intent(inout) :: b              !! the Markdown
+
+    if (size(types) + size(interfaces) + size(abstracts) + size(functions) + size(subroutines) + &
+        size(implementations) < MIN_CARD_ENTRIES) return
+    call add_heading('Overview', b)
+    call add(b, '<div class="fx-uses fx-overview">'//NL)
+    call overview_group(site, 'Types', types, b)
+    call overview_group(site, 'Interfaces', interfaces, b)
+    call overview_group(site, 'Abstract interfaces', abstracts, b)
+    call overview_group(site, 'Functions', functions, b)
+    call overview_group(site, 'Subroutines', subroutines, b)
+    call overview_group(site, 'Module procedures', implementations, b)
+    call add(b, '</div>'//NL//NL)
+end subroutine overview_cards
+
+!> Write the cards of the entities `ids` of one kind under `title`, in their order, with the entities of
+!> the same name on the card of the first of them.
+subroutine overview_group(site, title, ids, b)
+    type(site_t), intent(in) :: site        !! the site
+    character(len=*), intent(in) :: title   !! the kind
+    integer, intent(in) :: ids(:)           !! the entities
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    logical :: seen(size(ids))
+    logical :: same(size(ids))
+    integer :: k, j
+
+    if (size(ids) == 0) return
+    seen = .false.
+    do k = 1, size(ids)
+        do j = 1, k - 1
+            if (same_name(site%p%list%box(ids(k))%e%name, site%p%list%box(ids(j))%e%name)) then
+                seen(k) = .true.
+                exit
+            end if
+        end do
+    end do
+    call add(b, '<div class="fx-group"><span>'//title//'</span><span class="fx-count">'// &
+             trim(int_text(count(.not. seen))))
+    if (any(seen)) call add(b, DOT//trim(int_text(size(ids)))//' entries')
+    call add(b, '</span></div>'//NL//'<div class="fx-grid">')
+    do k = 1, size(ids)
+        if (seen(k)) cycle
+        same = [(same_name(site%p%list%box(ids(j))%e%name, site%p%list%box(ids(k))%e%name), j=1, size(ids))]
+        call overview_card(site, pack(ids, same), b)
+    end do
+    call add(b, '</div>'//NL)
+end subroutine overview_group
+
+!> True if `a` and `b` are the same name, in any case.
+pure logical function same_name(a, b)
+    character(len=*), intent(in) :: a       !! the first name
+    character(len=*), intent(in) :: b       !! the second name
+    integer :: k
+
+    same_name = len(a) == len(b)
+    if (.not. same_name) return
+    do k = 1, len(a)
+        if (lower_char(a(k:k)) /= lower_char(b(k:k))) then
+            same_name = .false.
+            return
+        end if
+    end do
+end function same_name
+
+!> Write the card of the entities `ids`, which share a name. One links to its page, and several to the
+!> first of their sections on the page of the module.
+subroutine overview_card(site, ids, b)
+    type(site_t), intent(in) :: site        !! the site
+    integer, intent(in) :: ids(:)           !! the entities
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    type(buffer_t) :: words
+    character(len=:), allocatable :: url, link, text
+    integer, allocatable :: components(:), bindings(:)
+    integer :: k, summary
+    logical :: first
+
+    url = ''
+    if (size(ids) == 1) call entity_url(site%p%list, ids(1), url)
+    call add(b, '<a class="fx-card" href="')
+    if (len(url) > 0) then
+        call markdown_url(url, link)
+        call add(b, '../')
+        call html_escape(link, b, .true.)
+    else
+        call add(b, '#')
+        call entity_anchor(site%p%list, ids(1), b)
+    end if
+    call add(b, '"><span class="fx-head"><span class="fx-name">')
+    call broken_name(site%p%list%box(ids(1))%e%name, b)
+    call add(b, '</span></span>')
+    summary = 0
+    do k = 1, size(ids)
+        if (.not. allocated(site%p%list%box(ids(k))%e%summary)) cycle
+        if (len_trim(site%p%list%box(ids(k))%e%summary) == 0) cycle
+        summary = ids(k)
+        exit
+    end do
+    if (summary > 0) then
+        call plain_text(site%p%list%box(summary)%e%summary, text)
+        call add(b, '<span class="fx-sum">')
+        call html_escape(text, b, .false.)
+        call add(b, '</span>')
+    end if
+    ! what else there is to say, as `12 versions · pure`
+    first = .true.
+    if (size(ids) > 1) call detail(trim(int_text(size(ids)))//' versions')
+    associate (e => site%p%list%box(ids(1))%e)
+        if (e%kind == E_TYPE) then
+            call children_of(site, ids(1), 1, components)
+            call children_of(site, ids(1), 7, bindings)
+            if (size(components) > 0) call detail(trim(int_text(size(components)))//' '// &
+                                                  trim(merge('component ', 'components', size(components) == 1)))
+            if (size(bindings) > 0) call detail(trim(int_text(size(bindings)))//' '// &
+                                                trim(merge('method ', 'methods', size(bindings) == 1)))
+        else
+            call procedure_attributes(e, words)
+            call take(words, text)
+            do k = 1, len(text)
+                if (text(k:k) /= '`') call add(words, text(k:k))
+            end do
+            call take(words, text)
+            if (len_trim(text) > 0) call detail(trim(text))
+        end if
+    end associate
+    if (.not. first) call add(b, '</span>')
+    call add(b, '</a>')
+
+contains
+
+    !> Write one more thing about the entities, after a dot.
+    subroutine detail(piece)
+        character(len=*), intent(in) :: piece   !! what to write
+
+        if (first) then
+            call add(b, '<span class="fx-detail">')
+            first = .false.
+        else
+            call add(b, DOT)
+        end if
+        call add(b, piece)
+    end subroutine detail
+end subroutine overview_card
+
+!> Write the components `ids` of a type as cards: the name, the type, attributes and default value, and the
+!> description. The parts of a card are Markdown, between blank lines, so that links, code and math in
+!> them are read as Markdown inside the HTML of the card.
+subroutine component_cards(site, ids, b)
+    type(site_t), intent(in) :: site        !! the site
+    integer, intent(in) :: ids(:)           !! the components
+    type(buffer_t), intent(inout) :: b      !! the Markdown
+    type(buffer_t) :: line
+    character(len=:), allocatable :: text
+    integer :: k
+
+    call add(b, '<div class="fx-comps">'//NL//NL)
+    do k = 1, size(ids)
+        associate (e => site%p%list%box(ids(k))%e)
+            call add(b, '<div class="fx-comp">'//NL//NL)
+            call add_anchor(site, ids(k), b)
+            call add(b, '**')
+            call add_code(e%name, b)
+            call add(b, '**'//NL//NL)
+            if (e%kind == E_VARIABLE) then
+                call add_type(site, e, .true., line)
+                call add(line, ' ')
+                if (allocated(e%permission)) then
+                    if (e%permission /= 'public') call add(line, '`'//e%permission//'` ')
+                end if
+                call argument_attributes(e, line)
+                if (allocated(e%initial)) then
+                    call add(line, '= ')
+                    if (e%points) then
+                        call add_code('=> '//e%initial, line)
+                    else
+                        call add_code(e%initial, line)
+                    end if
+                end if
+            else
+                ! a procedure pointer with an interface
+                call add(line, '`procedure`')
+            end if
+            call take(line, text)
+            call add(b, trim(text)//NL//NL)
+            if (e%kind == E_VARIABLE .and. allocated(e%html)) then
+                if (len_trim(e%html) > 0) call add(b, trim(e%html)//NL//NL)
+            else if (e%kind /= E_VARIABLE .and. allocated(e%summary)) then
+                if (len_trim(e%summary) > 0) call add(b, trim(e%summary)//NL//NL)
+            end if
+            call add(b, '</div>'//NL//NL)
+        end associate
+    end do
+    call add(b, '</div>'//NL//NL)
+end subroutine component_cards
 
 !> Write what is specific to a source file.
 subroutine file_body(site, id, b)
@@ -1095,6 +1625,8 @@ subroutine entity_page(site, id, text)
             call unit_body(site, id, b)
         end select
 
+        if (e%kind == E_MODULE .or. e%kind == E_SUBMODULE) &
+            call overview_cards(site, types, interfaces, abstracts, functions, subroutines, implementations, b)
         if (e%kind /= E_FILE .and. e%kind /= E_INTERFACE .and. e%kind /= E_TYPE .and. e%kind /= E_NAMELIST) then
             if (size(variables) > 0) then
                 call add_heading('Variables', b)

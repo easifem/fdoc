@@ -181,6 +181,30 @@ params:
 
 `kind` and `unit` go under `params`, as Hugo keeps `kind` for itself. A separate module procedure's `unit` is the module of its interface, as that is where its page is.
 
+### Module overview
+
+The page of a module or submodule that holds at least 4 types, interfaces and procedures starts with an Overview: cards grouped by kind (Types, Interfaces, Abstract interfaces, Functions, Subroutines, Module procedures), one card for each name. A card shows the summary as plain text, and below it how many versions share the name, the attributes of a procedure such as `pure`, or the components and methods of a type. A card for one entity links to its page; a card for several, such as the interface blocks of one generic, links to the first of their sections further down, where the signatures and summaries are as before.
+
+Anchors on a module page follow the page names, so that entities of the same name have their own: `interface-get`, `interface-get~2`.
+
+The cards link to the Markdown files with `href="../module/name.md"`, as HTML, so a site that rewrites Markdown links has to rewrite these too.
+
+### Components
+
+The components of a derived type are cards, in `<div class="fx-comps">`, one `<div class="fx-comp">` each: the name, then the type with its attributes and default value, then the description. The parts are Markdown paragraphs between blank lines, so links, code and math in them still work. Each card keeps the component's anchor, such as `variable-coord`. Module variables and dummy arguments stay in tables.
+
+### Where a type is used
+
+The page of a derived type ends with the procedures that take it as an argument or return it, grouped by module, busiest module first. Its own type-bound procedures are left out, and a specific procedure counts as its generic.
+
+* A summary line counts the procedures and modules, and how many take the type and how many return it.
+* Once at least 3 modules and 10 procedures use it, cards give an overview: one per module, with its count and a bar split by how its procedures use the type (read `in`, modify `inout`, fill `out`, return, or other, for no intent). Each card links to its module's table on the same page.
+* Each module has a table of its procedures, with an Intent column (`in`, `inout`, `out`, `result` or `no intent`, joined for a generic whose specific procedures differ) and the summary of each.
+* Modules named after the type, such as `FEVariable_GetMethod` for `FEVariable_`, are its methods: their tables are folded in `<details class="fx-own">`, and the others follow under "Used by other modules".
+* Types that hold the type as a component, and module variables of the type, are listed after them.
+
+The cards are raw HTML with `fx-` classes, so the site needs the styles for them, and raw HTML turned on (`markup.goldmark.renderer.unsafe` in Hugo). The websites of base and diffusion have both in `assets/css/custom.css`.
+
 ### Formatting
 
 Once the pages are written, fdoc runs `rumdl fmt` on the output directory, to tidy the blank lines, list markers, indentation and trailing spaces that come from doc comments. Only rules for layout are enabled, as rumdl's other rules change heading levels, emphasis and the spaces in math. Links, code blocks and wording stay as they were, and any rumdl configuration of your own is ignored. The rules are listed in `new_settings` in `src/fdoc_settings.f90`.
