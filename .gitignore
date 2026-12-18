@@ -71,4 +71,4 @@ Testing/
 /doc
 *.pyc
 
-__cmake_systeminfomation
+__cmake_systeminfomation/
