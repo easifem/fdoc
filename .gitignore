@@ -70,3 +70,5 @@ Testing/
 .DS_Store
 /doc
 *.pyc
+
+__cmake_systeminfomation
