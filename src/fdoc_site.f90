@@ -399,7 +399,7 @@ end subroutine locate_sources
 
 !> Find the code of entities `ids`, all from one file. They are in source order, so each search starts
 !> where the last one found something. Only the lines that name a construct are searched, as a name
-!> that is not in the file, like those Fypp makes, would otherwise cost two readings of the file.
+!> that is not in the file, like those a preprocessor makes, would otherwise cost two readings of the file.
 subroutine locate_in_file(site, ids)
     type(site_t), intent(inout) :: site     !! the site
     integer, intent(in) :: ids(:)           !! the entities

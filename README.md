@@ -231,7 +231,7 @@ A few things to keep in mind:
 
 * **Fixed-form source is not supported yet.** Those files are skipped with a warning.
 * **fdoc doesn't run Python programs.** `pcpp` is replaced by `gfortran -E -cpp` when it's the preprocessor.
-* **Fypp is built in, in part.** A `preprocessor` of `fypp` uses a port in Fortran of what the Fortran standard library needs, so Python isn't involved. A file using anything else, such as `#:del`, `@:` or Python beyond what stdlib uses, is read without preprocessing, with a warning naming what's missing. Other `preprocessor` commands run as given.
+* **Other preprocessors run as given.** A `preprocessor` of `fypp`, for example, runs the `fypp` program, which must be installed.
 * **Pages are kept by module, not by kind.** What FORD puts in `module/`, `proc/`, `interface/`, `type/` and `namelist/` is in the directory of its module, and the module's page is `_index.md` there. Pages outside any module keep FORD's directories. A generic interface named after its only procedure gets its own page, where FORD has only the procedure's, so the two are `name.md` and `name~2.md`.
 * **Private procedures that a shown type binds to are shown.** Whoever can see the type can call them through it, so each gets a page, which the binding links to. FORD lists the interface under the binding but gives it no page.
 * **A separate module procedure has one page,** in the directory of the module of its interface, with the documentation and code of both its interface and its body, and links to the module and submodule of each. FORD gives the interface and the body, if it is shown, a page each. The page of a submodule lists the procedures whose bodies it has, and links to these pages. A specific procedure of a generic interface stays on the page of the generic.
@@ -283,4 +283,4 @@ The files of fformat and fregex that fdoc uses are copied into `src/vendor`, wit
 
 ## License
 
-fdoc is released under the [MIT License](https://github.com/easifem/fdoc/blob/main/LICENSE). It is an independent program, not derived from FORD's code, and owes its project file format and doc comment conventions to FORD. [src/fdoc_fypp.f90](src/fdoc_fypp.f90) is a partial port of [Fypp](https://github.com/aradi/fypp) by Bálint Aradi, and keeps its BSD 2-clause license notice. The files in [src/vendor](src/vendor) are from fformat and fregex by Jacob Williams, under the MIT License.
+fdoc is released under the [MIT License](https://github.com/easifem/fdoc/blob/main/LICENSE). It is an independent program, not derived from FORD's code, and owes its project file format and doc comment conventions to FORD. The files in [src/vendor](src/vendor) are from fformat and fregex by Jacob Williams, under the MIT License.

@@ -6,6 +6,11 @@
 > the system (Homebrew on macOS). The milestone records below keep the `pixi run ...` commands they
 > were run with; several of those tools (`compare`, `bench`, `check-links`, `gen-assets`,
 > `test-projects`) were removed with the HTML output.
+>
+> **Note (2026-12-18).** The Fypp port (`fdoc_fypp`) was removed, as EASIFEM does not use Fypp; a
+> `preprocessor: fypp` now runs the `fypp` program. fdoc is frozen, and is being ported into
+> easifemClasses (`classes/easifem-doc-gen-plan/README.md`). Sections 2 to 8 say what still holds;
+> the milestones in section 5 are a record of how fdoc was built.
 
 Scope: **free-form Fortran only for now.** Fixed-form input is deferred (see M8).
 
@@ -30,8 +35,9 @@ exception, as they write the same site.
 its own runtime (libgfortran), fpm 0.14 and Python 3, as installed on the system (Homebrew on macOS).
 There is no lock file, so note the compiler version when a result depends on it.
 
-Goal: `fdoc ford.md` takes the same project file, flags and doc comments as FORD and produces a
-clean, modern HTML site, fast. It runs from a single Fortran binary with no Python at runtime.
+Goal: `fdoc ford.md` takes the same project file, flags and doc comments as FORD and writes one
+Markdown file for each page, for Hugo, fast. It runs from a single Fortran binary with no Python at
+runtime. (The first goal was an HTML site; see the note above.)
 
 fdoc builds with CMake (`cmake -S . -B build/cmake`), and with fpm for the tests: `fpm build`,
 `fpm test`. fpm fetches test-drive into `build/dependencies/`.
@@ -72,7 +78,14 @@ fdoc builds with CMake (`cmake -S . -B build/cmake`), and with fpm for the tests
 1. **Use fformat as an fpm dependency, not a copy, and improve it upstream.** It links unchanged.
    Move it from `[dev-dependencies]` to `[dependencies]`, pinned to tag `1.0.2`, and bump the tag as
    changes land. Both projects have the same owner, so general Fortran parsing belongs in fformat
-   and documentation logic belongs in fdoc. Likely upstream changes:
+   and documentation logic belongs in fdoc.
+
+   > **Superseded.** fformat 1.0.3 and fregex 0.3.0 are now vendored, unchanged, in `src/vendor/`
+   > (see `src/vendor/README.md`), so fdoc builds with no dependencies to fetch. In the port of fdoc
+   > to easifemClasses (`classes/easifem-doc-gen-plan/README.md`), both are ported line by line
+   > with the rest of fdoc, and fpm is not used.
+
+   Likely upstream changes, as first planned:
    - Fixed-form lexing, when fixed-form support is taken up (deferred, see M8).
    - Declaration parsing (attributes, kinds, argument lists) if fformat's own rules can use it too.
    - Lower allocation in `statement_view_t` and the token paths if profiling at M2 shows contention.
@@ -85,10 +98,17 @@ fdoc builds with CMake (`cmake -S . -B build/cmake`), and with fpm for the tests
 3. **Same URLs, new look.** Keep FORD's URL layout and anchors (`module/x.html`,
    `proc/x.html`, `#variable-rk`, `sourcefile/`, `lists/`, `page/`, `modules.json`) so existing
    links and external projects keep working. Markup and styling are all new.
+
+   > **Superseded.** Pages are Markdown, kept by module: each module has a directory, with its
+   > page as `_index.md`, and the pages of its procedures, interfaces, types and namelists beside it.
+   > Anchors such as `#variable-coord` are kept. `modules.json` is no longer written. The README,
+   > "What it writes", is the contract that the Hugo sites rely on.
 4. **No template engine.** Pages are rendered by Fortran procedures into string buffers. That is
    faster and simpler, but it means `html_template_dir` is not supported (see section 7).
 5. **Graphs are laid out by fdot**, a Fortran library in its own repository, in threads. Graphviz is
    no longer used, except by FORD in `compare` and `bench`.
+
+   > **Superseded.** fdoc no longer draws graphs, and fdot is on hold (`plans/fdot-plan.md`).
 6. **Concurrency model:** OpenMP via fpm's `openmp` metapackage, defaulting to 4 threads;
    `parallel:` overrides.
    - Parsing is parallel, on fformat 1.0.2 or later.
@@ -105,38 +125,34 @@ fdoc builds with CMake (`cmake -S . -B build/cmake`), and with fpm for the tests
 ```
 ford.md / fpm.toml [extra.ford] + CLI
   → settings
-  → discover files → read (serial) → preprocess
+  → discover files → read → preprocess (external command, `pcpp` replaced by gfortran)
   → parse (parallel): tokens, statements, structure, doc comments, entities
-  → merge → correlate (use/rename, extends, generics, bound procs, submodules, calls)
-  → markdown (parallel): doc text → HTML, resolving [[links]] and |aliases|
-  → render pages (parallel, to buffers) + graphs + search index + modules.json
-  → write (serial), copy media/assets
+  → merge → link (use/rename, extends, generics, bound procs, submodules, calls)
+  → doc text (parallel): stays Markdown, with [[links]], |aliases|, includes and admonitions resolved
+  → pages (parallel, to buffers): YAML front matter, sections, tables, fx-* cards
+  → write, copy media, then format with rumdl (optional)
 ```
 
 ## 4. Source layout
 
-| Area | Modules (`src/`) | Rough size |
-|---|---|---|
-| Config | `fdoc_cli`, `fdoc_settings`, `fdoc_project_file` | 1,000 |
-| Input | `fdoc_input` (discovery, preprocessing, `include`) | 500 |
-| Fortran | `fdoc_model`, `fdoc_docs` (doc comments, meta, doxygen), `fdoc_parser`, `fdoc_decl` | 3,000 |
-| Semantics | `fdoc_correlate`, `fdoc_calls`, `fdoc_intrinsics`, `fdoc_external` | 1,500 |
-| Markdown | `fdoc_md_block`, `fdoc_md_inline`, `fdoc_md_ext` | 2,000 |
-| Output | `fdoc_html`, `fdoc_pages`, `fdoc_lists`, `fdoc_pagetree`, `fdoc_highlight`, `fdoc_search` | 3,000 |
-| Graphs | `fdoc_graphs` | 800 |
+As it is now (2026-12-18), in lines:
 
-Sizes are estimates, about 12k lines of Fortran in total.
+| Area | Modules (`src/`) | Lines |
+|---|---|---:|
+| Config | `fdoc_cli`, `fdoc_settings`, `fdoc_project_file` | 879 |
+| Input | `fdoc_input` (discovery, preprocessing, `include`) | 221 |
+| Fortran | `fdoc_model`, `fdoc_docs` (doc comments, meta), `fdoc_parser`, `fdoc_decl` | 2,336 |
+| Linking | `fdoc_project`, `fdoc_links`, `fdoc_intrinsics` | 1,145 |
+| Doc text | `fdoc_markdown`, `fdoc_pages` | 829 |
+| Output | `fdoc_urls`, `fdoc_site`, `fdoc_site_markdown`, `fdoc_buffer` | 3,313 |
+| Utilities | `fdoc_util`, `fdoc_shell`, `fdoc_progress` | 1,092 |
+| Program | `fdoc` | 132 |
 
-Reused from fformat: `ffmt_lexer`, `ffmt_tokens`, `ffmt_statements`, `ffmt_constructs`,
-`ffmt_structure`, `ffmt_source`, `ffmt_io` (serial only), `ffmt_fs`, `ffmt_walk`, `ffmt_strings`.
-
-Still missing: declarations (`fformat` classifies statements but doesn't parse attributes, types
-or argument lists) and doc comment attachment. Doc comments go in fdoc; declarations are a candidate
-for fformat (decision 1), which would shrink `fdoc_decl`. Fixed-form input is deferred.
-
-No hand-written JSON or TOML: json-fortran handles all JSON (`modules.json`, search index,
-settings dump) and toml-f handles TOML, both as direct fpm dependencies. fregex comes in through
-fformat, and toml-f stays at fformat's pinned tag (`v0.5.2`).
+That is 9,947 lines of fdoc. Vendored in `src/vendor/` (see `src/vendor/README.md`): from fformat
+1.0.3, `ffmt_lexer`, `ffmt_tokens`, `ffmt_statements`, `ffmt_constructs`, `ffmt_structure`,
+`ffmt_directives`, `ffmt_source`, `ffmt_io`, `ffmt_fs`, `ffmt_walk` and `ffmt_strings` (2,688 lines),
+and all of fregex 0.3.0 (3,303 lines), which `ffmt_walk` uses for `exclude` patterns. There is no
+JSON or TOML library: json-fortran and toml-f went with the HTML output.
 
 ## 5. Milestones
 
@@ -283,12 +299,9 @@ nesting, for example).
 add fixed-form lexing to fformat if practical, otherwise a fixed→free pass in `fdoc_fixed`; either
 way doc comments and line numbers must survive.
 
-**Fypp is ported, in part.** fdoc does not call external Python programs, and `fypp` is one, so
-`fdoc_fypp` is a port of what stdlib needs, in a single module; its output for stdlib is byte-identical
-to Fypp's. A `preprocessor:` of `fypp` uses it. Deferred until a project needs them: `#:del`,
-`#:global`, `#:stop`, `#:nextarg`, `#:contains`, direct calls (`@:`, `@{...}@`), line numbering, the
-predefined variables such as `_LINE_`, and any Python beyond the expressions and functions it lists.
-What is not supported stops with an error naming it, and the file is read as it is, with a warning.
+**Fypp was ported, in part, and then removed (2026-12-18).** `fdoc_fypp` ported what stdlib needs,
+with output byte-identical to Fypp's, but EASIFEM does not use Fypp. A `preprocessor:` of `fypp` now
+runs the `fypp` program, like any other preprocessor command.
 
 - Measured on macOS arm64 with `example/io_race.f90`: Fortran file I/O from several threads, on
   separate units, crashes in `check_for_recursive` with libgfortran 16.2, which is what the
@@ -325,16 +338,18 @@ M5. M6–M8 are independent.
 | json-fortran, full | 65.4 s | under 5 s |
 | Peak memory, json-fortran | 356 MB | under 100 MB |
 
-Targets, not results. `pixi run bench` tracks them from M2 on.
+Targets, not results. `pixi run bench` tracked them from M2 on. They were set for the HTML site
+with graphs, so only the parsing part still applies; the Markdown run on EASIFEM's base library is
+not in this table.
 
 ## 7. Known differences from FORD
 
+The README, "Differences from FORD", has the current list. In short:
+
 - Fixed-form sources are not documented yet: they are skipped with a warning.
-- `html_template_dir` is not supported, because there are no Jinja templates.
-- `md_extensions` beyond the built-ins can't load Python extensions; they warn and are skipped.
-- `preprocessor: pcpp` runs through gfortran.
-- `preprocessor: fypp` uses the port in `fdoc_fypp`, which covers what stdlib needs (see M8).
-- Generated HTML differs in markup, so user CSS that targets FORD's classes needs rewriting.
+- The output is Markdown for Hugo, not HTML, and pages are kept by module, not by kind.
+- `md_extensions` other than `toc` and `smarty` give a warning.
+- `preprocessor: pcpp` runs through gfortran. Other preprocessors, `fypp` included, run as given.
 
 ## 8. Risks
 
@@ -342,7 +357,7 @@ Targets, not results. `pixi run bench` tracks them from M2 on.
 |---|---|
 | Markdown dialect edge cases are the largest source of visible bugs | Differential tests against Python-Markdown on the real corpus from day one |
 | Corpus is mostly one author's style | Add third-party projects (stdlib, fpm, toml-f) at M2 |
-| Fypp sources aren't valid Fortran, and Fypp is Python | `fdoc_fypp` ports what stdlib needs; what it lacks is reported as an error (see M8) |
+
 | Scaling past 4 threads is unknown; earlier numbers were affected by the defect | Reuse buffers in parallel stages; measure at M4 |
 | gfortran-only behavior | Only gfortran (15 or later) is supported for v1 |
 | Windows is required but untested: `ffmt_fs` binds POSIX `opendir`/`readdir` | Test on Windows before v1. If it fails, fix it in the vendored fformat or upstream |

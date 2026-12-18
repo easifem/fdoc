@@ -3,7 +3,6 @@ module fdoc_input
 use ffmt_fs, only: is_directory, parent_directory, join_path
 use ffmt_walk, only: collect_files
 use fregex, only: regex_t, regex, re_escape
-use fdoc_fypp, only: fypp_process
 use fdoc_util
 use fdoc_settings, only: settings_t
 use fdoc_progress, only: warn
@@ -11,7 +10,7 @@ use fdoc_shell, only: quoted, quoted_path, temporary_directory, run_command
 implicit none
 private
 
-public :: find_sources, load_source, expand_includes, needs_fypp, runs_command
+public :: find_sources, load_source, expand_includes, runs_command
 
 integer, parameter :: MAX_INCLUDE_DEPTH = 32
 
@@ -24,20 +23,11 @@ pure function extension_of(path) result(ext)
     ext = path(len(path) - len(ext) + 1:)
 end function extension_of
 
-!> True if `path` goes through Fypp, which is Python, so that [[fdoc_fypp]] takes its place.
-logical function needs_fypp(s, path)
-    type(settings_t), intent(in) :: s       !! the settings
-    character(len=*), intent(in) :: path    !! the file
-    needs_fypp = s%preprocess .and. starts_word(s%preprocessor, 'fypp') .and. &
-                 contains_string(s%fpp_extensions, extension_of(path))
-end function needs_fypp
-
 !> True if reading `path` runs an external preprocessor.
 logical function runs_command(s, path)
     type(settings_t), intent(in) :: s       !! the settings
     character(len=*), intent(in) :: path    !! the file
-    runs_command = s%preprocess .and. contains_string(s%fpp_extensions, extension_of(path)) .and. &
-                   .not. needs_fypp(s, path)
+    runs_command = s%preprocess .and. contains_string(s%fpp_extensions, extension_of(path))
 end function runs_command
 
 !> The source files of the project, sorted, without those excluded. Fixed-form files are left out
@@ -112,28 +102,8 @@ subroutine load_source(s, path, raw, text, stat, errmsg)
     call read_whole_file(path, raw, stat, errmsg)
     if (stat /= 0) return
     text = raw
-    if (needs_fypp(s, path)) then
-        call fypp_source(s, path, text)
-    else if (s%preprocess .and. contains_string(s%fpp_extensions, extension_of(path))) then
-        call preprocess(s, path, text)
-    end if
+    if (runs_command(s, path)) call preprocess(s, path, text)
 end subroutine load_source
-
-!> Replace `text` by the output of Fypp for `path`, or keep it if that fails.
-subroutine fypp_source(s, path, text)
-    type(settings_t), intent(in) :: s                       !! the settings
-    character(len=*), intent(in) :: path                    !! the file
-    character(len=:), allocatable, intent(inout) :: text    !! the text
-    character(len=:), allocatable :: result, errmsg
-    integer :: stat
-
-    call fypp_process(path, s%macro, s%include, result, stat, errmsg)
-    if (stat == 0) then
-        call move_alloc(result, text)
-    else
-        call warn('preprocessing failed, reverting to the file itself: '//path//': '//errmsg)
-    end if
-end subroutine fypp_source
 
 !> The preprocessor command for `path`. FORD's default of `pcpp` is Python, so it is replaced.
 function preprocessor_command(s, path) result(command)
