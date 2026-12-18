@@ -72,3 +72,5 @@ Testing/
 *.pyc
 
 __cmake_systeminformation/
+
+.rumdl_cache/
