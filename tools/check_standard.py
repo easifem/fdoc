@@ -1,8 +1,8 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """Check that fdoc is standard Fortran, with no compiler extensions, so that it can build with others.
 
 Each source file is compiled with ``-std=f2018``, using the modules of an existing build. Lines over 132
-characters are errors there too. Run in the pixi env: ``pixi run check-standard``.
+characters are errors there too. Run with ``python3 tools/check_standard.py``.
 """
 
 import subprocess
@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 def main():
     builds = sorted({path.parent for path in ROOT.glob("build/gfortran_*/*.mod")}, key=lambda p: p.stat().st_mtime)
     if not any((build / "fdoc_util.mod").exists() for build in builds):
-        sys.exit("build fdoc first: pixi run build")
+        sys.exit("build fdoc first: fpm build --profile release")
     if not any((build / "testdrive.mod").exists() for build in builds):
-        sys.exit("build the tests first: pixi run test")
+        sys.exit("build the tests first: fpm test")
     problems = 0
     with tempfile.TemporaryDirectory() as scratch:
         includes = [f"-I{build}" for build in reversed(builds)]

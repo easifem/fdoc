@@ -1,8 +1,8 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """Check that every routine and argument of fdoc is documented.
 
 A routine needs an ``!>`` block before it, and each argument an inline ``!!`` on its declaration
-(or a ``!!`` line straight after it). Run in the pixi env: ``pixi run check-docs``.
+(or a ``!!`` line straight after it). Run with ``python3 tools/check_docs.py``.
 """
 
 import re

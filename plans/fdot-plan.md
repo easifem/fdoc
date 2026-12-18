@@ -5,7 +5,11 @@ uses. fdoc calls it directly with nodes and edges, and gets an SVG drawing back 
 no DOT language, no plugins, no files and no external process.
 
 Reference: Graphviz at https://gitlab.com/graphviz/graphviz/, commit `c83e61e` (2026-11-01). Sizes in
-this plan come from that commit. fdoc's pixi env has `dot` 14.1.2, which is what results are compared to.
+this plan come from that commit. Results are compared to `dot` 14.1.2, which was in fdoc's pixi env when this plan was written.
+
+> **Note (2026-12-13).** fdoc no longer draws graphs and no longer uses pixi, so this plan is on hold.
+> If it is taken up again, `dot` comes from the system's Graphviz (Homebrew on macOS), and fdot's own
+> tests run with gfortran and fpm from the system.
 
 ## 1. Requirements
 
@@ -19,7 +23,7 @@ this plan come from that commit. fdoc's pixi env has `dot` 14.1.2, which is what
 - Safe to call from several threads at once, on different graphs: no module variables, no `save`, no
   internal `read` or `write`, and no function returning a deferred-length string.
 - The same input gives the same output, on every platform and with any number of threads.
-- All tests run in the project's pixi env, which is the configuration that counts.
+- All tests run with gfortran and fpm from the system, which is the configuration that counts.
 
 Not goals: being a general replacement for Graphviz, reading DOT files, or byte-identical output.
 
@@ -136,7 +140,7 @@ call g%write_svg(svg)
 
 Byte-for-byte comparison with `dot` is impossible, and not wanted: `dot` here measures text with Pango
 and the port with a table, so node widths differ, and everything after follows from those. So results
-are compared by what makes a drawing good. `dot` stays in the pixi env as a development tool for this.
+are compared by what makes a drawing good. `dot`, from the system's Graphviz, stays a development tool for this.
 
 - **Corpus:** the graphs fdoc generates for the four projects in section 3, about 6,800 in all.
 - **Validity, which must always hold:** nodes do not overlap, each edge starts and ends at its nodes,
@@ -154,7 +158,7 @@ are compared by what makes a drawing good. `dot` stays in the pixi env as a deve
 
 ## 7. Milestones
 
-**M0. Foundation.** New repository, fpm package, pixi env, CI on three platforms, and a `check-standard`
+**M0. Foundation.** New repository, fpm package, CI on three platforms, and a `check-standard`
 step. `graph_t` with `add_node`, `add_edge` and `write_dot`. A tool in fdoc to export its graphs as the
 corpus, and the checker for section 6 in place before there is anything to check.
 
@@ -184,7 +188,7 @@ Release a first version.
 **M9. Use in fdoc.** Add it as an fpm dependency, behind a setting, with `dot` still the default. Compare
 sites over `test-projects`. Then make it the default, and remove `fdoc_dot`, `fdoc_svg` and the `usleep`
 binding. `graph_dir` then has no files to keep, so it is accepted and ignored, with a warning. Keep
-`graphviz` in the pixi env only as a development tool.
+Graphviz on the system only as a development tool.
 
 M1 to M3 give a usable check of whether the port is on track, before the expensive parts. Each
 milestone is compared with `dot` as it lands, so differences are found near their cause.

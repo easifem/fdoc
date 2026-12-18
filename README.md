@@ -248,16 +248,18 @@ A few things to keep in mind:
 
 ## Development
 
-CMake builds and installs fdoc. Until the code settles, the tests run with [fpm](https://fpm.fortran-lang.org), which builds from the same sources, and pixi provides the tools:
+CMake builds and installs fdoc. Until the code settles, the tests run with [fpm](https://fpm.fortran-lang.org), which builds from the same sources. You need gfortran (15 or later), fpm 0.14 and Python 3:
 
 ```
-pixi run build           # build fdoc with fpm
-pixi run test            # run the tests
-pixi run doc             # generate fdoc's own documentation in ./doc
-pixi run check-docs      # check that every routine and argument is documented
-pixi run check-threads   # check that code running in parallel is thread-safe
-pixi run check-standard  # check that the code is standard Fortran, with no extensions
+fpm build --profile release       # build fdoc with fpm
+fpm test                          # run the tests
+fpm run fdoc --profile release -- # generate fdoc's own documentation in ./doc
+python3 tools/check_docs.py       # check that every routine and argument is documented
+python3 tools/check_threads.py    # check that code running in parallel is thread-safe
+python3 tools/check_standard.py   # check that the code is standard Fortran, with no extensions
 ```
+
+`check_threads.py` reads the objects of an fpm build, and `check_standard.py` the modules of both a build and the tests, so run `fpm build` and `fpm test` first.
 
 Every routine has an `!>` block and every argument an inline `!!`, which `check-docs` enforces.
 

@@ -1,9 +1,9 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """Check that code running in parallel has no static string lengths.
 
 gfortran keeps the length of a deferred-length function result in a static ``slen.N`` variable, which
 threads share (see ``example/slen_race.f90``). The objects of modules used in parallel loops must have
-none. Run in the pixi env: ``pixi run check-threads``.
+none. Run with ``python3 tools/check_threads.py``.
 """
 
 import subprocess

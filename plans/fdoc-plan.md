@@ -1,5 +1,12 @@
 # fdoc: a FORD replacement in modern Fortran
 
+> **Note (2026-12-13).** This is the original plan. Since then fdoc has become a Markdown-only
+> generator for EASIFEM's Hugo sites (HTML, graphs, JSON and TOML were removed), and pixi was dropped:
+> fdoc builds with CMake, and with fpm for the tests, using gfortran, fpm, Python 3 and rumdl from
+> the system (Homebrew on macOS). The milestone records below keep the `pixi run ...` commands they
+> were run with; several of those tools (`compare`, `bench`, `check-links`, `gen-assets`,
+> `test-projects`) were removed with the HTML output.
+
 Scope: **free-form Fortran only for now.** Fixed-form input is deferred (see M8).
 
 **Requirement: fdoc must run on Windows, macOS and Linux.** This applies to the program, its tests and
@@ -8,8 +15,8 @@ must not depend on POSIX-only functions unless a tested alternative exists for e
 stands in the way is listed in M9.
 
 **Requirement: portable, standard Fortran.** fdoc must be able to build with other compilers, such as
-ifx, though only gfortran is tested for now. Compiler extensions are not used, which `pixi run
-check-standard` checks with `-std=f2018`. C library routines are used only for what has no Fortran
+ifx, though only gfortran is tested for now. Compiler extensions are not used, which
+`python3 tools/check_standard.py` checks with `-std=f2018`. C library routines are used only for what has no Fortran
 equivalent: detecting a terminal (`isatty`), and in fformat listing directories
 (`opendir`, `readdir`, `closedir`) and the current directory (`getcwd`).
 
@@ -19,14 +26,15 @@ All Fortran I/O that can run on threads, including writing to the terminal, is i
 section `file_io`, which keeps libgfortran 16 from crashing. Two runs with the same `output_dir` are the
 exception, as they write the same site.
 
-**Requirement: test in the pixi env.** The pixi env is what users run, so results count only from
-that configuration, with the exact compiler and runtime in `pixi.lock`.
+**Requirement: test with the supported toolchain.** Results count only from gfortran 15 or later with
+its own runtime (libgfortran), fpm 0.14 and Python 3, as installed on the system (Homebrew on macOS).
+There is no lock file, so note the compiler version when a result depends on it.
 
 Goal: `fdoc ford.md` takes the same project file, flags and doc comments as FORD and produces a
 clean, modern HTML site, fast. It runs from a single Fortran binary with no Python at runtime.
 
-All commands run in the pixi env and everything builds with fpm: `pixi run fpm build`,
-`pixi run fpm test`. Dependency sources live in `build/dependencies/`.
+fdoc builds with CMake (`cmake -S . -B build/cmake`), and with fpm for the tests: `fpm build`,
+`fpm test`. fpm fetches test-drive into `build/dependencies/`.
 
 ## 1. What was measured
 
@@ -283,8 +291,8 @@ predefined variables such as `_LINE_`, and any Python beyond the expressions and
 What is not supported stops with an error naming it, and the file is read as it is, with a warning.
 
 - Measured on macOS arm64 with `example/io_race.f90`: Fortran file I/O from several threads, on
-  separate units, crashes in `check_for_recursive` with libgfortran 16.2, which is what the pixi env
-  uses (51 of 949 runs). File statements in parallel code go inside `!$omp critical (file_io)`.
+  separate units, crashes in `check_for_recursive` with libgfortran 16.2, which is what the
+  supported gfortran 16 uses (51 of 949 runs). File statements in parallel code go inside `!$omp critical (file_io)`.
 
 ### M9. Parity and handover
 
@@ -292,8 +300,9 @@ What is not supported stops with an error naming it, and the file is read as it 
 - README: migration notes and the differences in section 7.
 - Parity bar for swapping: every corpus project builds, no missing entities, no broken internal
   links (checked by script), accepted differences listed.
-- After that, move `ford` and `python` in `pixi.toml` to a `compare` feature, so the default env
-  has no Python. Provide `ford` as a pixi task or symlink for scripts that call it by name.
+- After that, keep FORD and Python only as development tools for comparisons, not as something users
+  need. (Done differently: pixi was removed on 2026-12-13, and Python is needed only for the checks in
+  `tools/`.)
 - Platforms: Windows, macOS and Linux are all required, and the bar for swapping includes the tests
   and `pixi run test-projects` on each, in CI, where Windows does not count yet. Known work:
   - File system commands are in `fdoc_shell`, which picks the command for the platform at run time, as
@@ -335,6 +344,6 @@ Targets, not results. `pixi run bench` tracks them from M2 on.
 | Corpus is mostly one author's style | Add third-party projects (stdlib, fpm, toml-f) at M2 |
 | Fypp sources aren't valid Fortran, and Fypp is Python | `fdoc_fypp` ports what stdlib needs; what it lacks is reported as an error (see M8) |
 | Scaling past 4 threads is unknown; earlier numbers were affected by the defect | Reuse buffers in parallel stages; measure at M4 |
-| gfortran-only behavior | Only gfortran is supported through the pixi env for v1 |
-| Windows is required but untested: `win-64` is in `pixi.toml`, but `ffmt_fs` binds POSIX `opendir`/`readdir` | Test at M0. If it fails, drop `win-64` until v1 or fix upstream |
+| gfortran-only behavior | Only gfortran (15 or later) is supported for v1 |
+| Windows is required but untested: `ffmt_fs` binds POSIX `opendir`/`readdir` | Test on Windows before v1. If it fails, fix it in the vendored fformat or upstream |
 | gfortran deferred-length defect reaches a parallel stage | A `check-threads` tool (with M4, the first parallel code) fails if parallel modules contain `slen.` symbols; retest `slen_race` on compiler upgrades |
